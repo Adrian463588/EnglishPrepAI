@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (DevSecOps Signing Hygiene & Secret Scan Fix) - 2026-11-26
+### Security & DevSecOps (`specs/011-devsecops-signing-hygiene`)
+- **Secret Monitoring Alert `#40142167` Remediation (`app/build.gradle.kts`)**: Audited `0442d5a` and full Git history (`0` actual credentials or keystore files ever committed). Replaced bare `storePass`/`keyPass` identifier assignments in `signingConfigs` with shared `resolveReleaseConfig(...)` and `loadReleaseSigningValues(...)` helpers supporting CI environment variables first (`ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`), Gradle properties second, and untracked `keystore.properties` third (`resolvedFile.isFile`).
+- **Unified CI/Local DevSecOps Gate (`tools/devsecops_scan.py`, `.gitguardian.yml`)**: Extracted shared offline scanner checking `gradlew` mode `100755`, secret patterns, literal/bare-identifier signing password assignments, manifest/R8 flags, and offline pack/material bank integrity into `tools/devsecops_scan.py` and wired it directly into `.github/workflows/android-devsecops.yml`. Added `.gitguardian.yml` (`secret.show_secrets: false`) without blinding `Generic Password` detection.
+- **Verification**: `SecurityHardeningTest` (`5/5`) + `testDebugUnitTest` (`48/48` passing, `0` skipped), `lintDebug` (`0` errors, `81` warnings), R8 `assembleRelease` (`aapt2` verified `0` `INTERNET`/`debuggable`), and `python tools/devsecops_scan.py` (`0` alerts).
+
 ## 1.2.0 (UI/UX Redesign & FigCraft Convergence) - 2026-11-17
 ### Fixed & Improved (`specs/ui-redesign`)
 - **Official FigCraft Design Source (`design/`)**: Authored `design/tokens.json` (`v1.3.0`, Light `#FAF9F6` / Dark `#111415` Deep Teal collections), built 16-page `design/EnglishPrepAI-Redesign.figcraft` (`43,258` bytes) with shared component library & auto-layout constraints, and exported `design/exports/00-foundations.png`..`15-states-accessibility.png`.

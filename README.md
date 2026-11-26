@@ -86,6 +86,7 @@ EnglishPrepAI/
 │   ├── 008-material-bank-full-packs/      # Spec, plan, tasks, acceptance: Bank Materi PDF, 30 modul, 1.725 soal
 │   ├── 009-uiux-responsive-icon-polish/   # Spec, plan, tasks, acceptance: Audit UI/UX responsif & ikon adaptif aplikasi
 │   ├── 010-devsecops-ci-hardening-release/# Spec, plan, tasks, acceptance: Perbaikan CI/CD DevSecOps, R8 & guard ML offline
+│   ├── 011-devsecops-signing-hygiene/     # Spec, plan, tasks, acceptance: Perbaikan DevSecOps signing hygiene & alert #40142167
 │   ├── ui-ux-redesign/                    # Audit awal anti-AI-slop, perbaikan Light status bar & ModelManager (`v1.2.0`)
 │   └── ui-redesign/                       # Spec Kit audit Mobile MCP & FigCraft (`M-01..M-08`, IME & status bar fix)
 ├── design/
@@ -119,6 +120,7 @@ EnglishPrepAI/
 │   ├── bank_itp/ bank_ibt/ bank_ielts/    # Generator bank soal modular 1.725 butir
 │   ├── packs_itp.py / packs_ibt.py / packs_ielts.py
 │   ├── generate_app_icon.py               # Generator ikon launcher adaptif + monochrome + 5 densitas mipmap
+│   ├── devsecops_scan.py                  # Pemindai terpadu rahasia, signing hygiene, manifest, R8 & aset offline
 │   └── generate_assets.py                 # Generator 390 berkas audio IMA-ADPCM & sinkronisasi aset
 └── app/
     ├── build.gradle.kts                   # Konfigurasi Android SDK 35, R8 release minify, signing opsional
@@ -154,7 +156,7 @@ EnglishPrepAI/
         │           ├── feature/           # 10 layar + ViewModel UDF (home, learn, practice, exam, results, chat, progress, profile + ModelManager)
         │           ├── navigation/        # Type-safe Compose Navigation routes
         │           └── theme/             # Palette deep teal, Tokens (MotionTokens, AppSpacing), Theme
-        └── test/                          # 47 unit & Robolectric integration/UI accessibility tests
+        └── test/                          # 48 unit & Robolectric integration/UI accessibility tests
 ```
 
 ---
@@ -193,7 +195,7 @@ Prasyarat: **JDK 17**, Android SDK (Compile SDK 35), dan Python 3 (opsional bila
 git clone https://github.com/Adrian463588/EnglishPrepAI.git
 cd EnglishPrepAI
 
-# 2. Jalankan seluruh unit test & Robolectric Compose UI test (47 tests)
+# 2. Jalankan seluruh unit test & Robolectric Compose UI test (48 tests)
 ./gradlew testDebugUnitTest
 
 # 3. Jalankan pemeriksaan Android Lint
@@ -206,15 +208,17 @@ cd EnglishPrepAI
 ./gradlew assembleRelease
 ```
 
-Untuk menandatangani build **Release** dengan keystore produksi Anda sendiri (jangan pernah commit `.jks` atau `keystore.properties` ke Git):
+Untuk menandatangani build **Release** dengan keystore produksi Anda sendiri secara aman (utamakan variabel lingkungan CI atau simpan `keystore.properties` di luar Git; jangan pernah commit `.jks` atau `keystore.properties`):
 
-```properties
-# Simpan sebagai keystore.properties di root project (otomatis diabaikan .gitignore)
-storeFile=path/to/release-key.jks
-storePassword=YOUR_STORE_PASSWORD
-keyAlias=YOUR_KEY_ALIAS
-keyPassword=YOUR_KEY_PASSWORD
-expectedReleaseSha256=YOUR_CERT_SHA256_UPPERCASE_HEX
+```bash
+# Opsi 1 (Direkomendasikan untuk CI/CD): inject via environment variables
+export ANDROID_KEYSTORE_PATH="/path/to/release-key.jks"
+export ANDROID_KEY_ALIAS="<release-alias>"
+export EXPECTED_RELEASE_SIGNING_SHA256="<cert-sha256-hex>"
+# Set ANDROID_KEYSTORE_PASSWORD & ANDROID_KEY_PASSWORD di GitHub Actions Secrets / shell lokal
+
+# Opsi 2 (Lokal): buat file keystore.properties (diabaikan .gitignore) dengan key:
+# storeFile, storePassword, keyAlias, keyPassword, expectedReleaseSha256
 ```
 
 Untuk meregenerasi ulang konten 30 modul, 15 paket soal (1.725 item), dan 390 berkas audio WAV IMA-ADPCM offline:
@@ -292,8 +296,8 @@ Dokumen rinci tersedia pada [VERIFICATION_CHECKLIST.md](docs/VERIFICATION_CHECKL
 - [x] **Bank Materi PDF, 30 Modul & 15 Paket Penuh (1.725 Soal)**: 17 PDF Material Bank (`31` entri studi + indeks FTS4 pada `[Bacaan OER]`), 30 modul (dengan bookmark & last-read), 90 drill interaktif, 15 paket soal berstatus `READY` penuh (`5x140` ITP, `5x120` iBT 2026, `5x85` IELTS Academic), serta 390 berkas audio MS IMA-ADPCM offline (`57.00 MB`).
 - [x] **Mesin Inti Aplikasi**: `QuizGradingEngine` (10 tipe tugas + normalisasi `TFNG`/`YNNG`), `PackIntegrityValidator` (15 paket penuh valid), `ExamScoreEstimator` (skor mentah deterministik non-resmi `v1.1-raw-deterministic`), `Media3AudioEngine` (ExoPlayer `1.5.1` IMA-ADPCM + kontinuitas audio antarmulti-soal), `QuestionNavigatorSheetContent` (navigator terfilter 140 item + legenda), `WavAudioRecorder` + hapus rekaman, `WhisperOnnxSpeechEngine` (ORT `1.22.0`), `LiteRtLmGemma4Engine` (`0.13.1`), FTS4 RAG fallback (dengan lock Strict Mode), Room `@Upsert` DB upgrade non-destruktif + DataStore, `SafSecurityValidator`, dan `ModelManagerScreen`.
 - [x] **UI/UX Editorial Anti-AI-Slop & Redesain FigCraft (`specs/ui-redesign`)**: Sumber desain resmi FigCraft (`design/EnglishPrepAI-Redesign.figcraft` + `design/tokens.json` + 16 ekspor), perbaikan P0 double IME collapse pada `ChatScreen` & `Writing` saat keyboard aktif (`MainActivity.kt`), penghapusan dead gap TopAppBar sekunder, resolusi judul modul asli di `ProgressScreen` (`ProgressViewModel.kt`), pemendekan aksi bottom bar (`Kembali`/`Periksa`/`Lanjut`/`Selesai`), banner Reading tonal + single-row Navigator `LazyRow` + `Panduan Rubrik` opsional, serta ikon adaptif + monochrome (`docs/screenshots/app-icon-512.png`).
-- [x] **DevSecOps, R8 & RASP**: `isMinifyEnabled = true`, `isShrinkResources = true`, `isDebuggable = false`, `vcsInfo.include = false`, `usesCleartextTraffic="false"`, `allowBackup="false"`, ProGuard hardening, ECDSA & AES-GCM, serta Workflow CI GitHub Actions (`.github/workflows/android-devsecops.yml`) dengan pemindai kebocoran kredensial, guard ML offline, dan inspeksi `aapt2` pada Release APK.
-- [x] **Pengujian Terverifikasi**: 47/47 unit, DB migration/upgrade & Robolectric Compose UI tests lulus (`testDebugUnitTest`, 21 tes UI/a11y), `lintDebug` 0 error (`81` warning), `assembleDebug` & R8 `assembleRelease` sukses (`mapping.txt` terverifikasi, `aapt2` bebas `INTERNET`/`debuggable`), dan QA fisik `v1.2.0` Light + Dark Mode + Keyboard Open pada `SM-G988B` dengan nol crash di `logcat`.
+- [x] **DevSecOps, R8 & RASP**: `isMinifyEnabled = true`, `isShrinkResources = true`, `isDebuggable = false`, `vcsInfo.include = false`, `usesCleartextTraffic="false"`, `allowBackup="false"`, ProGuard hardening, ECDSA & AES-GCM, signing env-first (`loadReleaseSigningValues` tanpa variabel password telanjang), `.gitguardian.yml`, `tools/devsecops_scan.py`, serta Workflow CI GitHub Actions (`.github/workflows/android-devsecops.yml`) dengan pemindai rahasia, guard ML offline, dan inspeksi `aapt2` pada Release APK.
+- [x] **Pengujian Terverifikasi**: 48/48 unit, DB migration/upgrade, security (`5/5`) & Robolectric Compose UI tests lulus (`testDebugUnitTest`, 21 tes UI/a11y), `lintDebug` 0 error (`81` warning), `assembleDebug` & R8 `assembleRelease` sukses (`mapping.txt` terverifikasi, `aapt2` bebas `INTERNET`/`debuggable`), dan QA fisik `v1.2.0` Light + Dark Mode + Keyboard Open pada `SM-G988B` dengan nol crash di `logcat`.
 - [x] **Distribusi GitHub CLI**: Repository publik `Adrian463588/EnglishPrepAI`, deskripsi, topics, `README.md` dengan tautan unduhan & 16 tangkapan layar real-time (Dark + Light Mode) + ikon aplikasi, serta GitHub Release `v1.2.0`.
 
 ---

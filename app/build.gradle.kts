@@ -12,16 +12,34 @@ plugins {
 
 val keystorePropsFile = rootProject.file("keystore.properties")
 val keystoreProps = Properties().apply {
-    if (keystorePropsFile.exists()) {
+    if (keystorePropsFile.isFile) {
         keystorePropsFile.inputStream().use(::load)
     }
 }
+
+fun resolveReleaseConfig(
+    props: Properties,
+    propertyName: String,
+    envVarName: String,
+): String? =
+    providers.environmentVariable(envVarName).orNull?.takeIf { it.isNotBlank() }
+        ?: providers.gradleProperty(envVarName).orNull?.takeIf { it.isNotBlank() }
+        ?: providers.gradleProperty(propertyName).orNull?.takeIf { it.isNotBlank() }
+        ?: props.getProperty(propertyName)?.takeIf { it.isNotBlank() }
+
+fun loadReleaseSigningValues(props: Properties): Map<String, String> = mapOf(
+    "storeFile" to (resolveReleaseConfig(props, "storeFile", "ANDROID_KEYSTORE_PATH") ?: ""),
+    "storePassword" to (resolveReleaseConfig(props, "storePassword", "ANDROID_KEYSTORE_PASSWORD") ?: ""),
+    "keyAlias" to (resolveReleaseConfig(props, "keyAlias", "ANDROID_KEY_ALIAS") ?: ""),
+    "keyPassword" to (resolveReleaseConfig(props, "keyPassword", "ANDROID_KEY_PASSWORD") ?: ""),
+).filterValues { it.isNotBlank() }
+
 val expectedReleaseSha256: String = (
-    keystoreProps.getProperty("expectedReleaseSha256")
-        ?: providers.gradleProperty("EXPECTED_RELEASE_SIGNING_SHA256").orNull
-        ?: System.getenv("EXPECTED_RELEASE_SIGNING_SHA256")
+    resolveReleaseConfig(keystoreProps, "expectedReleaseSha256", "EXPECTED_RELEASE_SIGNING_SHA256")
         ?: ""
     ).replace("\"", "")
+
+val releaseSigningValues = loadReleaseSigningValues(keystoreProps)
 
 android {
     namespace = "com.englishprep.ai"
@@ -40,18 +58,15 @@ android {
     }
 
     signingConfigs {
-        val storePath = keystoreProps.getProperty("storeFile")
-        val storePass = keystoreProps.getProperty("storePassword")
-        val alias = keystoreProps.getProperty("keyAlias")
-        val keyPass = keystoreProps.getProperty("keyPassword")
-        if (!storePath.isNullOrBlank() && !storePass.isNullOrBlank() && !alias.isNullOrBlank() && !keyPass.isNullOrBlank()) {
-            val resolvedFile = rootProject.file(storePath)
-            if (resolvedFile.exists()) {
+        val requiredKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+        if (requiredKeys.all { it in releaseSigningValues }) {
+            val resolvedFile = rootProject.file(releaseSigningValues.getValue("storeFile"))
+            if (resolvedFile.isFile) {
                 create("release") {
                     storeFile = resolvedFile
-                    storePassword = storePass
-                    keyAlias = alias
-                    keyPassword = keyPass
+                    storePassword = releaseSigningValues.getValue("storePassword")
+                    keyAlias = releaseSigningValues.getValue("keyAlias")
+                    keyPassword = releaseSigningValues.getValue("keyPassword")
                 }
             }
         }

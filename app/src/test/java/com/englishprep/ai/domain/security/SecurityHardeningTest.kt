@@ -87,4 +87,19 @@ class SecurityHardeningTest {
         val corrupted = sealed.copyOf().also { it[it.lastIndex] = (it.last().toInt() xor 0xFF).toByte() }
         assertNull("Tampered ciphertext must fail authentication tag check", AesGcmCodec.decrypt(corrupted, key))
     }
+
+    @Test
+    fun `posture evaluator leaves signature check null when expected sha256 is unset or blank`() {
+        val posture = SecurityPostureEvaluator.evaluate(
+            isDebuggable = false,
+            isDebuggerAttached = false,
+            signingSha256 = "ab:cd:ef:01:23:45",
+            expectedReleaseSha256 = "   ",
+            rootIndicatorsFound = false,
+            allowBackupEnabled = false,
+        )
+
+        assertNull("Unpinned build must not claim signature mismatch or hardcode placeholder", posture.signatureMatchesExpected)
+        assertTrue(posture.advisoryWarnings.isEmpty())
+    }
 }
