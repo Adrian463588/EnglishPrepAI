@@ -39,79 +39,11 @@ jobs:
         with:
           cache-provider: basic
 
-      - name: Secret, Credential & Manifest Hygiene Check
+      - name: Secret, Credential & Offline Hygiene Check
         run: |
           set -euo pipefail
           chmod +x gradlew
-          if ! git ls-files --stage gradlew | grep -q '^100755'; then
-            echo "ERROR: gradlew must carry executable mode 100755 in Git index!"
-            exit 1
-          fi
-          if git ls-files | grep -E '\.(jks|keystore|p12|pem|key)$|(^|/)(keystore|local)\.properties$'; then
-            echo "ERROR: Signing keystore or local credential file tracked in Git!"
-            exit 1
-          fi
-          python3 - <<'PY'
-          import re, subprocess, sys
-          files = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
-          patterns = [
-              ('AWS Access Key', re.compile(r'AKIA[0-9A-Z]{16}')),
-              ('GitHub Token', re.compile(r'(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}')),
-              ('HuggingFace Token', re.compile(r'hf_[A-Za-z0-9]{20,}')),
-              ('Google API Key', re.compile(r'AIza[0-9A-Za-z\-_]{35}')),
-              ('API Secret Key', re.compile(r'sk-[A-Za-z0-9]{20,}')),
-              ('Private Key Block', re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----')),
-              ('Bearer Header Secret', re.compile(r'Authorization\s*[:=]\s*["\x27]?Bearer\s+[A-Za-z0-9._\-]{16,}')),
-          ]
-          hits = []
-          for f in files:
-              if f.endswith(('.png', '.wav', '.pdf', '.jar', '.bin', '.webp')):
-                  continue
-              with open(f, 'r', encoding='utf-8', errors='ignore') as fh:
-                  text = fh.read()
-              for label, pat in patterns:
-                  for m in pat.finditer(text):
-                      hits.append(f'{label} in {f}: {m.group(0)[:20]}...')
-          if hits:
-              print('\n'.join(hits))
-              sys.exit(1)
-          print(f'Secret hygiene scan passed across {len(files)} tracked files (0 leaks).')
-          PY
-          if grep -q 'android.permission.INTERNET' app/src/main/AndroidManifest.xml; then
-            echo "ERROR: Unexpected INTERNET permission found in AndroidManifest.xml!"
-            exit 1
-          fi
-          if grep -q 'android:debuggable="true"' app/src/main/AndroidManifest.xml; then
-            echo "ERROR: android:debuggable=\"true\" must never appear in AndroidManifest.xml!"
-            exit 1
-          fi
-          grep -q 'android:allowBackup="false"' app/src/main/AndroidManifest.xml
-          grep -q 'android:usesCleartextTraffic="false"' app/src/main/AndroidManifest.xml
-          grep -q 'isMinifyEnabled = true' app/build.gradle.kts
-          grep -q 'isShrinkResources = true' app/build.gradle.kts
-          grep -q 'isDebuggable = false' app/build.gradle.kts
-          grep -q -- '-repackageclasses' app/proguard-rules.pro
-          grep -q 'android.util.Log' app/proguard-rules.pro
-
-      - name: Offline AI/ML & Content Integrity Hygiene Check
-        run: |
-          set -euo pipefail
-          if git ls-files | grep -E '\.(litertlm|onnx|gguf|tflite)$|^material_bank/official_reference_pdfs/.*\.pdf$'; then
-            echo "ERROR: Large raw ML weights or copyrighted reference PDFs must stay outside Git!"
-            exit 1
-          fi
-          python3 - <<'PY'
-          import json
-          idx = json.load(open('packs/index.json', encoding='utf-8'))
-          packs = idx['packs'] if isinstance(idx, dict) else idx
-          assert len(packs) == 15, f'Expected 15 packs, found {len(packs)}'
-          ready = [p for p in packs if p.get('status') == 'READY']
-          assert len(ready) == 15, f'Expected 15 READY packs, found {len(ready)}'
-          bank = json.load(open('app/src/main/assets/material_bank/material_bank.json', encoding='utf-8'))
-          entries = bank['entries'] if isinstance(bank, dict) else bank
-          assert len(entries) >= 30, f'Expected >=30 material bank entries, found {len(entries)}'
-          print(f'Verified {len(ready)} READY packs and {len(entries)} Material Bank digests.')
-          PY
+          python3 tools/devsecops_scan.py
 
       - name: Run Unit & Robolectric Compose Tests
         run: ./gradlew testDebugUnitTest --console=plain

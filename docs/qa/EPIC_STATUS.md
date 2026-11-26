@@ -3,7 +3,7 @@
 - **Project**: English Prep AI (`com.englishprep.ai`, `v1.2.0`, `versionCode = 4`)
 - **Audit Date**: `2026-11-17`
 - **Tested Hardware**: Samsung Galaxy `SM-G988B` (`RRCN3008VYE`, Android 13, `arm64-v8a`, `1080x2400`) & audit Mobile MCP awal pada `QSWSEMRKNFZ9LJRC` (Android 16, `1220x2712`)
-- **Automated Verification**: `47/47` JVM/Robolectric tests pass (`0` skipped), `lintDebug` (`0` errors, `81` warnings), R8 `assembleRelease` (`mapping.txt` `62,316,644` bytes, `181.13 MB` / `189,925,386` bytes, `aapt2` verified `versionCode=4`, `versionName=1.2.0`, `0` `INTERNET`, `0` `application-debuggable`).
+- **Automated Verification**: `48/48` JVM/Robolectric tests pass (`0` skipped), `lintDebug` (`0` errors, `81` warnings), R8 `assembleRelease` (`aapt2` verified `versionCode=4`, `versionName=1.2.0`, `0` `INTERNET`, `0` `application-debuggable`), `python tools/devsecops_scan.py` (`0` alerts).
 
 > Rule: Items requiring user-imported multi-GB `.litertlm`/`.onnx` weights, independent physical Switch Access sessions, or human linguistic/psychometric peer review across authored items remain `[ ]` (`PARTIAL` / `BLOCKED_EXTERNAL`) until those external artifacts or human reviews are completed.
 
@@ -93,5 +93,5 @@
 
 ### EPIC-20 & EPIC-21 - Design System, Anti-AI-Slop & DevSecOps Release
 - [x] **E20-01..10**: Editorial Material 3 tokens (`design/tokens.json`, `docs/ui-ux/design-system.md`, `Tokens.kt`, `Theme.kt`), FigCraft 16-page `design/EnglishPrepAI-Redesign.figcraft` + `design/exports/*.png`, perbaikan P0 double IME & TopAppBar insets (`MainActivity.kt`, `ExamScreen.kt`, `ChatScreen.kt`), resolusi judul modul asli di `ProgressScreen`, tata letak adaptif `320dp @ 2.0x` hingga tablet `960dp`, pembersihan kartu bersarang & ID internal, filter horizontal `LazyRow` 1 baris, dedicated `ModelManagerScreen`, `UiAndAccessibilityTest` (`21/21`), 8 dokumen `docs/ui-ux/`, serta 19 screenshot pasca-redesain di `docs/screenshots/redesign/`.
-- [x] **E21-01..03,05..09**: Airplane-mode core P0 verified, `47/47` tes + `lintDebug` (`0` error, `81` warning) + `assembleRelease` R8 (`181.13 MB` / `189,925,386` bytes, `mapping.txt`, `-repackageclasses 'o'`, log stripping, `allowBackup=false`, ECDSA/Keystore `SecurityHardeningTest`), `aapt2` verified zero `INTERNET` / `debuggable`, secret scan `0` hits across `310` text files, zero crash di `logcat`.
+- [x] **E21-01..03,05..09**: Airplane-mode core P0 verified, `48/48` tes (`SecurityHardeningTest` `5/5`, `UiAndAccessibilityTest` `21/21`) + `lintDebug` (`0` error, `81` warning) + `assembleRelease` R8 (`-repackageclasses 'o'`, log stripping, `allowBackup=false`, env-first signing via `loadReleaseSigningValues` tanpa variabel `storePass`/`keyPass`, `.gitguardian.yml`, `tools/devsecops_scan.py`), `aapt2` verified zero `INTERNET` / `debuggable`, zero crash di `logcat`.
 - [ ] **E21-04 (Manual Switch Access / physical external TalkBack device pass)**: Otomasi Compose accessibility (`48dp`, semantics `heading()`, `Role`, `contentDescription`, `fontScale = 2.0f`) lulus di JVM/Robolectric, sedangkan audit manual Switch Access fisik belum dijalankan sebagai sesi terpisah.
