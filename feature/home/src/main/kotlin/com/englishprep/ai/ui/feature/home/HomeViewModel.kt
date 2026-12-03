@@ -12,6 +12,9 @@ import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamMode
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
+import com.englishprep.ai.scoring.IndonesianTargetPreset
+import com.englishprep.ai.scoring.ItpConversionTable
+import com.englishprep.ai.scoring.ItpLevel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +41,12 @@ data class HomeUiState(
     val completedSessionCount: Int = 0,
     val llmState: LlmModelState = LlmModelState.Unloaded,
     val showExamSwitcher: Boolean = false,
+    val itpTargetPreset: String = IndonesianTargetPreset.LPDP_MAGISTER_DN.name,
+    val itpTargetScore: Int = IndonesianTargetPreset.LPDP_MAGISTER_DN.defaultScore,
+    val itpTargetPresetLabel: String = IndonesianTargetPreset.LPDP_MAGISTER_DN.label,
+    val latestItpFullScore: Int? = null,
+    val latestItpCefrLabel: String? = null,
+    val showTargetSheet: Boolean = false,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -50,14 +59,16 @@ class HomeViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val showSwitcher = MutableStateFlow(false)
+    private val showTargetSheet = MutableStateFlow(false)
 
     private val coreDataFlow = combine(
         preferences.settingsFlow,
         sessionRepository.observeLatestActiveSession(),
         llmEngine.state,
     ) { settings, activeSession, llmState ->
-        Triple(settings.selectedExam, activeSession, llmState)
-    }.flatMapLatest { (examId, activeSession, llmState) ->
+        Triple(settings, activeSession, llmState)
+    }.flatMapLatest { (settings, activeSession, llmState) ->
+        val examId = settings.selectedExam
         val matchingActive = activeSession?.takeIf { it.examId == examId.name }
         val activeAnswersFlow = if (matchingActive != null) {
             sessionRepository.observeAnswers(matchingActive.id)
@@ -85,6 +96,16 @@ class HomeViewModel @Inject constructor(
             } ?: 0
             val answeredCount = activeAnswers.count { it.answerJson.isNotBlank() }
 
+            val latestFullItpEval = if (examId == ExamId.ITP_L1) {
+                evaluations.filter {
+                    it.section == "OVERALL" &&
+                        it.rawTotal == ItpLevel.LEVEL_1.listeningCount + ItpLevel.LEVEL_1.structureCount + ItpLevel.LEVEL_1.readingCount &&
+                        it.scaledScore?.toIntOrNull() != null
+                }.maxByOrNull { it.createdAt }
+            } else null
+            val latestFullItpScore = latestFullItpEval?.scaledScore?.toIntOrNull()
+            val targetPreset = IndonesianTargetPreset.fromKeyOrDefault(settings.itpTargetPreset)
+
             HomeUiState(
                 isLoading = false,
                 selectedExam = examId,
@@ -97,6 +118,11 @@ class HomeViewModel @Inject constructor(
                 averageAccuracyPercent = avgAccuracy,
                 completedSessionCount = completedSessions.size,
                 llmState = llmState,
+                itpTargetPreset = targetPreset.name,
+                itpTargetScore = settings.itpTargetScore,
+                itpTargetPresetLabel = targetPreset.label,
+                latestItpFullScore = latestFullItpScore,
+                latestItpCefrLabel = latestFullItpScore?.let { ItpConversionTable.cefrForLevel1Score(it).labelId },
             )
         }
     }
@@ -104,8 +130,9 @@ class HomeViewModel @Inject constructor(
     val uiState: StateFlow<HomeUiState> = combine(
         coreDataFlow,
         showSwitcher,
-    ) { core, switcherOpen ->
-        core.copy(showExamSwitcher = switcherOpen)
+        showTargetSheet,
+    ) { core, switcherOpen, targetOpen ->
+        core.copy(showExamSwitcher = switcherOpen, showTargetSheet = targetOpen)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000L),
@@ -114,6 +141,17 @@ class HomeViewModel @Inject constructor(
 
     fun setSwitcherVisible(visible: Boolean) {
         showSwitcher.value = visible
+    }
+
+    fun setTargetSheetVisible(visible: Boolean) {
+        showTargetSheet.value = visible
+    }
+
+    fun selectItpTarget(presetKey: String, score: Int) {
+        viewModelScope.launch {
+            preferences.setItpTarget(presetKey, score)
+            showTargetSheet.value = false
+        }
     }
 
     fun selectExam(examId: ExamId) {

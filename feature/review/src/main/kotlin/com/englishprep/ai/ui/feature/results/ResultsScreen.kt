@@ -1,5 +1,7 @@
 package com.englishprep.ai.ui.feature.results
 
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,6 +55,7 @@ import com.englishprep.ai.ui.components.SectionHeading
 import com.englishprep.ai.ui.components.tabular
 import com.englishprep.ai.ui.theme.AppSpacing
 import com.englishprep.ai.ui.theme.LocalSemanticStatusColors
+import com.englishprep.ai.ui.theme.MotionTokens
 
 @Composable
 fun ResultsRoute(
@@ -74,6 +77,7 @@ private enum class ResultFilter(val label: String) {
     ALL("Semua"),
     WRONG("Salah"),
     SKIPPED("Dilewati"),
+    FLAGGED("Ditandai"),
     CORRECT("Benar"),
 }
 
@@ -133,6 +137,7 @@ fun ResultsScreen(
                         is GradingOutcome.Objective -> out.isSkipped
                         is GradingOutcome.SubjectivePending -> row.userAnswer.isBlank() && !out.hasAudioRecording
                     }
+                    ResultFilter.FLAGGED -> row.isFlagged
                     ResultFilter.CORRECT -> (row.outcome as? GradingOutcome.Objective)?.isCorrect == true
                 }
             }
@@ -157,8 +162,41 @@ fun ResultsScreen(
                                 modifier = Modifier.semantics { heading() },
                             )
                             Spacer(modifier = Modifier.height(AppSpacing.xs))
+                            val itpReport = state.itpScoreReport
                             val overall = state.overallEstimate
-                            if (overall != null) {
+                            val scaledTotal = itpReport?.totalScaled
+                            if (itpReport != null && scaledTotal != null) {
+                                val scoreAnimMs = if (statusColors.reduceMotion) 0 else MotionTokens.ScreenTransitionMs
+                                val displayedScaled by animateIntAsState(
+                                    targetValue = scaledTotal,
+                                    animationSpec = tween(durationMillis = scoreAnimMs),
+                                    label = "itpScaledScoreCounter",
+                                )
+                                Text(
+                                    text = "$displayedScaled",
+                                    style = MaterialTheme.typography.headlineLarge.tabular(),
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                val cefrTxt = itpReport.cefrLevel?.labelId
+                                val targetLabelTxt = state.itpTargetLabel ?: "Target"
+                                val deltaTxt = itpReport.targetDelta?.let { delta ->
+                                    if (delta >= 0) "+$delta di atas $targetLabelTxt (${itpReport.targetScore})"
+                                    else "Kurang ${-delta} poin dari $targetLabelTxt (${itpReport.targetScore})"
+                                }
+                                Text(
+                                    text = listOfNotNull(cefrTxt, deltaTxt).joinToString(" • "),
+                                    style = MaterialTheme.typography.titleSmall.tabular(),
+                                    color = if (itpReport.meetsTarget) statusColors.success else MaterialTheme.colorScheme.onSurface,
+                                )
+                                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                                val rawLine = overall?.primaryEstimateLabel
+                                    ?: "${itpReport.totalRawCorrect} dari ${itpReport.totalRawQuestions} benar"
+                                Text(
+                                    text = "$rawLine\n${itpReport.disclaimer}",
+                                    style = MaterialTheme.typography.bodyMedium.tabular(),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            } else if (overall != null) {
                                 Text(
                                     text = overall.primaryEstimateLabel,
                                     style = MaterialTheme.typography.headlineSmall.tabular(),

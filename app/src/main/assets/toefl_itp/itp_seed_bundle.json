@@ -1,0 +1,260 @@
+{
+  "exam": "ITP_L1",
+  "forms": [
+    {
+      "durationMinutes": 115,
+      "itemCount": 140,
+      "license": "Original",
+      "packId": "ITP-L1-01",
+      "sections": {
+        "LISTENING": 50,
+        "READING": 50,
+        "STRUCTURE": 40
+      },
+      "status": "READY",
+      "title": "ITP Paket 1 — Campus Routines & Natural Systems"
+    },
+    {
+      "durationMinutes": 115,
+      "itemCount": 140,
+      "license": "Original",
+      "packId": "ITP-L1-02",
+      "sections": {
+        "LISTENING": 50,
+        "READING": 50,
+        "STRUCTURE": 40
+      },
+      "status": "READY",
+      "title": "ITP Paket 2 — History, Architecture & Urban Ecology"
+    },
+    {
+      "durationMinutes": 115,
+      "itemCount": 140,
+      "license": "Original",
+      "packId": "ITP-L1-03",
+      "sections": {
+        "LISTENING": 50,
+        "READING": 50,
+        "STRUCTURE": 40
+      },
+      "status": "READY",
+      "title": "ITP Paket 3 — Engineering, Acoustics & Glacial Systems"
+    },
+    {
+      "durationMinutes": 115,
+      "itemCount": 140,
+      "license": "Original",
+      "packId": "ITP-L1-04",
+      "sections": {
+        "LISTENING": 50,
+        "READING": 50,
+        "STRUCTURE": 40
+      },
+      "status": "READY",
+      "title": "ITP Paket 4 — Marine Conservation & Monetary History"
+    },
+    {
+      "durationMinutes": 115,
+      "itemCount": 140,
+      "license": "Original",
+      "packId": "ITP-L1-05",
+      "sections": {
+        "LISTENING": 50,
+        "READING": 50,
+        "STRUCTURE": 40
+      },
+      "status": "READY",
+      "title": "ITP Paket 5 — Astronomy, Scripts & Urban Policy"
+    }
+  ],
+  "formsCount": 5,
+  "masteryTopics": [
+    {
+      "difficulty": "B1-B2",
+      "drillCount": 3,
+      "estimatedMinutes": 15,
+      "id": "ITP-MOD-01",
+      "license": "Original",
+      "section": "LISTENING",
+      "title": "Listening Part A: Idioms, Negatives & Implied Meaning"
+    },
+    {
+      "difficulty": "B2",
+      "drillCount": 3,
+      "estimatedMinutes": 20,
+      "id": "ITP-MOD-02",
+      "license": "Original",
+      "section": "LISTENING",
+      "title": "Listening Part B & C: Extended Dialogues & Academic Lectures"
+    },
+    {
+      "difficulty": "B1-B2",
+      "drillCount": 3,
+      "estimatedMinutes": 20,
+      "id": "ITP-MOD-03",
+      "license": "Original",
+      "section": "STRUCTURE",
+      "title": "Structure: Clauses, Inversion & Subject-Verb Agreement"
+    },
+    {
+      "difficulty": "B2-C1",
+      "drillCount": 3,
+      "estimatedMinutes": 20,
+      "id": "ITP-MOD-04",
+      "license": "Original",
+      "section": "STRUCTURE",
+      "title": "Written Expression: Word Forms, Pronouns & Comparisons"
+    },
+    {
+      "difficulty": "B2-C1",
+      "drillCount": 3,
+      "estimatedMinutes": 25,
+      "id": "ITP-MOD-05",
+      "license": "Original",
+      "section": "READING",
+      "title": "Reading Comprehension: Main Idea, Inference & Vocabulary"
+    },
+    {
+      "difficulty": "B1-B2",
+      "drillCount": 3,
+      "estimatedMinutes": 10,
+      "id": "ITP-MOD-06",
+      "license": "Original",
+      "section": "READING",
+      "title": "ITP Level 1 Pacing & Non-Penalty Answering Strategy"
+    },
+    {
+      "difficulty": "B2",
+      "drillCount": 3,
+      "estimatedMinutes": 18,
+      "id": "ITP-MOD-07",
+      "license": "CC BY 4.0 / Original",
+      "section": "LISTENING",
+      "title": "Listening Part A: Conditionals, Wishes, Advice & Passive Reversals"
+    },
+    {
+      "difficulty": "B2",
+      "drillCount": 3,
+      "estimatedMinutes": 22,
+      "id": "ITP-MOD-08",
+      "license": "CC BY 4.0 / OER",
+      "section": "STRUCTURE",
+      "title": "Structure: Gerunds, Infinitives, Modals & Participial Reductions"
+    },
+    {
+      "difficulty": "B2-C1",
+      "drillCount": 3,
+      "estimatedMinutes": 20,
+      "id": "ITP-MOD-09",
+      "license": "OER / Original",
+      "section": "STRUCTURE",
+      "title": "Written Expression: Prepositional Idioms, Determiners & Parallel Clauses"
+    },
+    {
+      "difficulty": "B2-C1",
+      "drillCount": 3,
+      "estimatedMinutes": 25,
+      "id": "ITP-MOD-10",
+      "license": "Public Domain / Original",
+      "section": "READING",
+      "title": "Reading Academic Synthesis: Science Processes & Author Organization"
+    }
+  ],
+  "masteryTopicsCount": 10,
+  "oerDigests": [
+    {
+      "excerpt": "This text is disseminated via the Open Education Resource (OER) LibreTexts Project (https://LibreTexts.org) and like the thousands of other texts available within this powerful platform, it is freely available for reading, printing, and \"consuming.\" The LibreTexts mission is to bring together students, faculty, and scholars in a collaborative effort to provide an accessible, and comprehensive platform that empowers o",
+      "fileName": "libretexts_academic_grammar_esl_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 3,
+      "skill": "STRUCTURE",
+      "sourceId": "MB-OER-GRAM-01",
+      "title": "High-Intermediate Academic Grammar for ESL Students"
+    },
+    {
+      "excerpt": "TABLE OF CONTENTS Licensing Unit 1: Psychology Chapter 1: Dreams 1.1: Discussion 1.2: Listening-Why Do We Dream? 1.3: Reading-The Story Behind Dreams 1.4: Grammar Presentation-Simple Present, Simple Past, and Present Perfect Tenses 1.5: Applying Grammar to Reading 1.6: Communication Practice Chapter 2: Coping 2.1: Discussion 2.2: Listening-5 Unhealthy Coping Mechanisms You Shouldn’t Ignore 2.3: Reading-Coping Mechani",
+      "fileName": "libretexts_academic_grammar_esl_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 4,
+      "skill": "STRUCTURE",
+      "sourceId": "MB-OER-GRAM-01",
+      "title": "High-Intermediate Academic Grammar for ESL Students"
+    },
+    {
+      "excerpt": "Listening & Speaking for Beginning English Language Learners (2023) Maria Antonini de Pino, Ph.D. Erika Bourne Lawson, M.A. Kelly N. M.A. Nguyễn-Jardin, Huong Pham, Ed.D. Rebecca Kallen Reddy, M.A.",
+      "fileName": "libretexts_listening_speaking_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 2,
+      "skill": "LISTENING",
+      "sourceId": "MB-OER-LSPK-01",
+      "title": "Listening and Speaking Strategies for English Language Learners"
+    },
+    {
+      "excerpt": "TABLE OF CONTENTS Licensing About the Book Preface 1: Greetings and Introductions 1.1: Listening and Speaking 1.2: Pronunciation 1.3: Grammar 1.4: Vocabulary 2: Places and People 2.1: Listening and Speaking 2.2: Pronunciation 2.3: Grammar 2.4: Vocabulary 3: Everyday Activities and Weekly Routines 3.1: Listening and Speaking 3.2: Pronunciation 3.3: Grammar 3.4: Vocabulary 4: Home and Workplaces 4.1: Listening and Spea",
+      "fileName": "libretexts_listening_speaking_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 4,
+      "skill": "LISTENING",
+      "sourceId": "MB-OER-LSPK-01",
+      "title": "Listening and Speaking Strategies for English Language Learners"
+    },
+    {
+      "excerpt": "Modern American Journal of Linguistics, Education, and Pedagogy ISSN (E): 3067-7874 Volume 01, Issue 02, May, 2025 Website: usajournals.org This work is Licensed under CC BY 4.0 a Creative Commons Attribution 4.0 International License. __________________________________________________________________________________ STRATEGIES FOR DEVELOPING LISTENING SKILLS IN FOREIGN LANGUAGE LEARNERS Mansurov O‘lmas Fazliddinovic",
+      "fileName": "usajournals_listening_strategies_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 1,
+      "skill": "LISTENING",
+      "sourceId": "MB-OER-LST-02",
+      "title": "Strategies for Developing Listening Skills in Academic Contexts"
+    },
+    {
+      "excerpt": "Modern American Journal of Linguistics, Education, and Pedagogy ISSN (E): 3067-7874 Volume 01, Issue 02, May, 2025 Website: usajournals.org This work is Licensed under CC BY 4.0 a Creative Commons Attribution 4.0 International License. __________________________________________________________________________________ Methods This study employs a qualitative approach, reviewing existing literature and empirical studie",
+      "fileName": "usajournals_listening_strategies_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 2,
+      "skill": "LISTENING",
+      "sourceId": "MB-OER-LST-02",
+      "title": "Strategies for Developing Listening Skills in Academic Contexts"
+    },
+    {
+      "excerpt": "University of Kansas ESL 304 Intermediate High ESL - Santa Ana College, SCE by Gizelle Ponzillo Gillian Weatherley, Clarisse Barbier Lee, Christina Lord, Jacob Hendrix, Ousmane Lecoq Diop, Danielle Schablitsky, et Kristen Cypret",
+      "fileName": "libretexts_esl304_reading_vocab_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 2,
+      "skill": "READING",
+      "sourceId": "MB-OER-READ-01",
+      "title": "ESL 304: Intermediate-High Academic Reading & Vocabulary"
+    },
+    {
+      "excerpt": "TABLE OF CONTENTS Licensing 12: Community Resources and Volunteer Engagement (EL Civics Objective #25) 12.1: Module 12 Overview Start Here! 12.2: Vocabulary 12.3: Pre-Reading Activities 12.4: Reading Comprehension 12.5: Post-Reading Analysis 12.6: Grammar- Past Perfect and Future Progressive Questions 12.7: Grammar Practice with Answer Key 12.8: Module 12 Summary 13: Consumer Economics - Banking and Financial Service",
+      "fileName": "libretexts_esl304_reading_vocab_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 4,
+      "skill": "READING",
+      "sourceId": "MB-OER-READ-01",
+      "title": "ESL 304: Intermediate-High Academic Reading & Vocabulary"
+    },
+    {
+      "excerpt": "MODULE 1: OVERVIEW OF ACADEMIC WRITING COURSES Course Orientation COURSE ORIENTATION: OVERVIEW AND TO- DO LIST Overview Let's learn about this course! Objective This introduction to the course will give you an orientation so you know what the course is about and how to go through it. To-Do List Below are the tasks you need to complete in the Course Orientation with the recommended time as a guide. These time guidelin",
+      "fileName": "iastate_academic_writing_mod1_ccby.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 2,
+      "skill": "WRITING",
+      "sourceId": "MB-OER-WRITE-01",
+      "title": "Developing & Teaching Academic Writing Courses (Module 1)"
+    },
+    {
+      "excerpt": "This text is disseminated via the Open Education Resource (OER) LibreTexts Project (https://LibreTexts.org) and like the thousands of other texts available within this powerful platform, it is freely available for reading, printing, and \"consuming.\" The LibreTexts mission is to bring together students, faculty, and scholars in a collaborative effort to provide and accessible, and comprehensive platform that empowers",
+      "fileName": "libretexts_intermediate_reading_writing.pdf",
+      "license": "CC BY 4.0",
+      "pageNumber": 3,
+      "skill": "WRITING",
+      "sourceId": "MB-OER-WRRD-01",
+      "title": "Intermediate Academic Reading and Writing Workbook"
+    }
+  ],
+  "oerDigestsCount": 10,
+  "schemaVersion": 1,
+  "totalFormItems": 700,
+  "totalMasteryDrills": 30
+}

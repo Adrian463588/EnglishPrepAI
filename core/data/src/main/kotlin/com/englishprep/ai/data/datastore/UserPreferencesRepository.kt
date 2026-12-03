@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.englishprep.ai.domain.models.ExamId
+import com.englishprep.ai.scoring.IndonesianTargetPreset
+import com.englishprep.ai.scoring.ItpLevel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -47,6 +49,8 @@ data class UserSettings(
     val fontScaleBoost: Boolean = false,
     val bookmarkedModuleIds: Set<String> = emptySet(),
     val lastReadModuleId: String? = null,
+    val itpTargetPreset: String = IndonesianTargetPreset.LPDP_MAGISTER_DN.name,
+    val itpTargetScore: Int = IndonesianTargetPreset.LPDP_MAGISTER_DN.defaultScore,
 )
 
 @Singleton
@@ -68,6 +72,8 @@ class UserPreferencesRepository @Inject constructor(
         val FONT_SCALE_BOOST = booleanPreferencesKey("font_scale_boost")
         val BOOKMARKED_MODULES = stringSetPreferencesKey("bookmarked_module_ids")
         val LAST_READ_MODULE = stringPreferencesKey("last_read_module_id")
+        val ITP_TARGET_PRESET = stringPreferencesKey("itp_target_preset")
+        val ITP_TARGET_SCORE = intPreferencesKey("itp_target_score")
     }
 
     val settingsFlow: Flow<UserSettings> = context.userSettingsDataStore.data.map { prefs ->
@@ -89,6 +95,9 @@ class UserPreferencesRepository @Inject constructor(
             fontScaleBoost = prefs[Keys.FONT_SCALE_BOOST] ?: false,
             bookmarkedModuleIds = prefs[Keys.BOOKMARKED_MODULES] ?: emptySet(),
             lastReadModuleId = prefs[Keys.LAST_READ_MODULE],
+            itpTargetPreset = IndonesianTargetPreset.fromKeyOrDefault(prefs[Keys.ITP_TARGET_PRESET]).name,
+            itpTargetScore = (prefs[Keys.ITP_TARGET_SCORE] ?: IndonesianTargetPreset.LPDP_MAGISTER_DN.defaultScore)
+                .coerceIn(ItpLevel.LEVEL_1.totalRange),
         )
     }
 
@@ -150,6 +159,15 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun setLastReadModule(moduleId: String) {
         context.userSettingsDataStore.edit { prefs ->
             prefs[Keys.LAST_READ_MODULE] = moduleId
+        }
+    }
+
+    suspend fun setItpTarget(preset: String, score: Int) {
+        val validPreset = IndonesianTargetPreset.fromKeyOrDefault(preset)
+        val clampedScore = score.coerceIn(ItpLevel.LEVEL_1.totalRange)
+        context.userSettingsDataStore.edit { prefs ->
+            prefs[Keys.ITP_TARGET_PRESET] = validPreset.name
+            prefs[Keys.ITP_TARGET_SCORE] = clampedScore
         }
     }
 }

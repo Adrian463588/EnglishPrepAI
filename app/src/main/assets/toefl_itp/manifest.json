@@ -1,0 +1,12 @@
+{
+  "bundleFile": "itp_seed_bundle.json",
+  "bundleSha256": "e9a52c39c04a2821a6ae904c55cf9ed741d42db56932789cd7061c309b329038",
+  "duplicatePromptCollisions": 0,
+  "formsCount": 5,
+  "masteryTopicsCount": 10,
+  "oerDigestsCount": 10,
+  "schemaVersion": 1,
+  "totalFormItems": 700,
+  "totalMasteryDrills": 30,
+  "verifiedAudioFiles": 175
+}

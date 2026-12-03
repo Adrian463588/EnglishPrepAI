@@ -34,6 +34,9 @@ import com.englishprep.ai.domain.models.ExamSection
 import com.englishprep.ai.domain.models.SessionState
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
+import com.englishprep.ai.scoring.ItpScoringEngine
+import com.englishprep.ai.scoring.ItpSectionRawInput
+import com.englishprep.ai.scoring.ItpSectionType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -105,6 +108,7 @@ class ExamViewModel @Inject constructor(
     private val preferences: UserPreferencesRepository,
     private val gradingEngine: QuizGradingEngine,
     private val scoreEstimator: ExamScoreEstimator,
+    private val itpScoringEngine: ItpScoringEngine,
     private val speakingAnalyzer: SpeakingMetricsAnalyzer,
     private val rubricAnalyzer: RubricFeedbackAnalyzer,
     private val audioPlayer: AudioPlayer,
@@ -560,6 +564,7 @@ class ExamViewModel @Inject constructor(
                     val groupedBySection = st.questions.groupBy { it.section }
                     val evaluations = mutableListOf<EvaluationEntity>()
                     val moduleStats = mutableMapOf<String, Pair<Int, Int>>()
+                    val itpRawBySection = mutableMapOf<ExamSection, ItpSectionRawInput>()
                     var totalObjCorrect = 0
                     var totalObjCount = 0
                     var totalObjSkipped = 0
@@ -599,6 +604,18 @@ class ExamViewModel @Inject constructor(
                                 },
                             )
                         }
+                        if (st.examId == ExamId.ITP_L1 && secObjTotal > 0) {
+                            val secType = when (section) {
+                                ExamSection.LISTENING -> ItpSectionType.LISTENING
+                                ExamSection.STRUCTURE -> ItpSectionType.STRUCTURE
+                                ExamSection.READING -> ItpSectionType.READING
+                                else -> null
+                            }
+                            if (secType != null) {
+                                val secWrong = (secObjTotal - secCorrect - secSkipped).coerceAtLeast(0)
+                                itpRawBySection[section] = ItpSectionRawInput(secType, secCorrect, secWrong, secSkipped)
+                            }
+                        }
                         val secEstimate = if (secObjTotal > 0) {
                             scoreEstimator.estimate(st.examId, secCorrect, secObjTotal, secSkipped)
                         } else null
@@ -616,6 +633,35 @@ class ExamViewModel @Inject constructor(
                         )
                     }
 
+                    val targetScore = preferences.settingsFlow.first().itpTargetScore
+                    val itpReport = if (st.examId == ExamId.ITP_L1) {
+                        itpScoringEngine.scoreSessionIfComplete(
+                            listening = itpRawBySection[ExamSection.LISTENING],
+                            structure = itpRawBySection[ExamSection.STRUCTURE],
+                            reading = itpRawBySection[ExamSection.READING],
+                            targetScore = targetScore,
+                        )
+                    } else null
+
+                    if (itpReport != null) {
+                        for (idx in evaluations.indices) {
+                            val sec = ExamSection.entries.firstOrNull { it.name == evaluations[idx].section }
+                            val itpSecType = when (sec) {
+                                ExamSection.LISTENING -> ItpSectionType.LISTENING
+                                ExamSection.STRUCTURE -> ItpSectionType.STRUCTURE
+                                ExamSection.READING -> ItpSectionType.READING
+                                else -> null
+                            }
+                            val secScaled = itpSecType?.let { itpReport.sections[it]?.scaledScore }
+                            if (secScaled != null) {
+                                evaluations[idx] = evaluations[idx].copy(
+                                    scaledScore = secScaled.toString(),
+                                    estimateMethod = "${itpReport.methodVersion} | ${itpReport.disclaimer}",
+                                )
+                            }
+                        }
+                    }
+
                     if (totalObjCount > 0) {
                         val overall = scoreEstimator.estimate(st.examId, totalObjCorrect, totalObjCount, totalObjSkipped)
                         evaluations += EvaluationEntity(
@@ -624,9 +670,9 @@ class ExamViewModel @Inject constructor(
                             section = "OVERALL",
                             rawCorrect = totalObjCorrect,
                             rawTotal = totalObjCount,
-                            scaledScore = overall.primaryEstimateLabel,
+                            scaledScore = itpReport?.totalScaled?.toString() ?: overall.primaryEstimateLabel,
                             officialEquivalent = false,
-                            estimateMethod = overall.secondaryNote,
+                            estimateMethod = itpReport?.let { "${it.methodVersion} | ${it.disclaimer}" } ?: overall.secondaryNote,
                             aiFeedbackJson = null,
                             createdAt = now,
                         )

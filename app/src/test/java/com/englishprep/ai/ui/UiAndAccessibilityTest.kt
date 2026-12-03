@@ -2,6 +2,10 @@ package com.englishprep.ai.ui
 
 import android.app.Application
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -9,11 +13,15 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.englishprep.ai.data.datastore.ThemeMode
@@ -32,7 +40,11 @@ import com.englishprep.ai.domain.models.PassageItem
 import com.englishprep.ai.domain.models.QuestionItem
 import com.englishprep.ai.domain.models.TaskType
 import com.englishprep.ai.domain.security.SecurityPostureEvaluator
+import com.englishprep.ai.scoring.ItpScoringEngine
+import com.englishprep.ai.scoring.ItpSectionRawInput
+import com.englishprep.ai.scoring.ItpSectionType
 import com.englishprep.ai.ui.components.AppButton
+import com.englishprep.ai.ui.components.parseErrorSegments
 import com.englishprep.ai.ui.feature.chat.ChatScreen
 import com.englishprep.ai.ui.feature.chat.ChatUiState
 import com.englishprep.ai.ui.feature.exam.ExamScreen
@@ -945,8 +957,208 @@ class UiAndAccessibilityTest {
                 }
             }
         }
-        listOf("LLM", "FTS", "OER", "READY", "AI-powered", "Neural", "Model Output", "Syncing Database").forEach { term ->
+        listOf(
+            "LLM",
+            "FTS",
+            "OER",
+            "READY",
+            "AI-powered",
+            "Neural",
+            "Prompt",
+            "Token",
+            "Generated",
+            "JSON",
+            "Model Output",
+            "Syncing Database",
+        ).forEach { term ->
             composeRule.onAllNodes(hasText(term, substring = true, ignoreCase = false)).assertCountEquals(0)
         }
+    }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp")
+    fun `home itp goal readiness hub opens target sheet and selects lpdp doktor 530`() {
+        var selectedPreset = ""
+        var selectedScore = 0
+        composeRule.setContent {
+            var showSheet by remember { mutableStateOf(false) }
+            EnglishPrepTheme(reduceMotion = true) {
+                HomeScreen(
+                    state = HomeUiState(
+                        isLoading = false,
+                        selectedExam = ExamId.ITP_L1,
+                        itpTargetPreset = "LPDP_MAGISTER_DN",
+                        itpTargetPresetLabel = "LPDP Magister DN",
+                        itpTargetScore = 500,
+                        latestItpFullScore = 543,
+                        latestItpCefrLabel = "CEFR B2",
+                        showTargetSheet = showSheet,
+                    ),
+                    onOpenSwitcher = {},
+                    onDismissSwitcher = {},
+                    onSelectExam = {},
+                    onPrimaryAction = {},
+                    onOpenModule = {},
+                    onOpenPractice = {},
+                    onOpenChat = {},
+                    onOpenProfileAi = {},
+                    onOpenTargetSheet = { showSheet = true },
+                    onDismissTargetSheet = { showSheet = false },
+                    onSelectTarget = { key, score ->
+                        selectedPreset = key
+                        selectedScore = score
+                        showSheet = false
+                    },
+                )
+            }
+        }
+        composeRule.onNodeWithText("543").assertIsDisplayed()
+        composeRule.onNodeWithText("LPDP Magister DN • Target 500").assertIsDisplayed()
+        composeRule.onNodeWithText("CEFR B2 • +43 di atas target").assertIsDisplayed()
+        composeRule.onNodeWithText("Ubah target").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Target Skor TOEFL ITP").assertIsDisplayed()
+        composeRule.onNodeWithText("LPDP Doktor DN")
+            .assertHeightIsAtLeast(48.dp)
+            .performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        assertEquals("LPDP_DOKTOR_DN", selectedPreset)
+        assertEquals(530, selectedScore)
+    }
+
+    @Test
+    fun `written expression parses and highlights inline underlined error segments`() {
+        val prompt = "Migratory whales [A] rely on calls [B] to coordinate feeding, [C] avoid reefs, and [D] finding mates."
+        val options = listOf(
+            "[A] rely on calls",
+            "[B] to coordinate feeding,",
+            "[C] avoid reefs, and",
+            "[D] finding mates",
+        )
+        val spans = parseErrorSegments(prompt, options)
+        assertEquals(4, spans.size)
+        assertEquals("[D] finding mates", spans[3].optionValue)
+        assertTrue(prompt.substring(spans[3].start, spans[3].end).contains("finding mates"))
+
+        var chosen = ""
+        composeRule.setContent {
+            EnglishPrepTheme {
+                ExamScreen(
+                    state = ExamUiState(
+                        isLoading = false,
+                        examId = ExamId.ITP_L1,
+                        mode = ExamMode.PRACTICE,
+                        questions = persistentListOf(
+                            QuestionItem(
+                                id = "ITP-L1-01-Q066",
+                                packId = "ITP-L1-01",
+                                section = ExamSection.STRUCTURE,
+                                taskType = TaskType.ERROR_IDENTIFICATION,
+                                prompt = prompt,
+                                options = options,
+                                answer = "[D] finding mates",
+                                explanation = "Paralelisme infinitif.",
+                                rationaleSource = "ITP-MOD-04",
+                            ),
+                        ),
+                    ),
+                    onBack = {},
+                    onSelectAnswer = { _, ans -> chosen = ans },
+                    onToggleMulti = { _, _ -> },
+                    onSetMatching = { _, _, _ -> },
+                    onAppendSequence = { _, _ -> },
+                    onRemoveLastSequence = {},
+                    onToggleFlag = {},
+                    onCheckPractice = {},
+                    onEvaluateSubjective = {},
+                    onStartPrepCountdown = {},
+                    onStartRecording = { false },
+                    onStopRecording = {},
+                    onPlayOwnRecording = {},
+                    onSpeakTts = {},
+                    onNext = {},
+                    onPrev = {},
+                    onGoTo = {},
+                    onSetNavigator = {},
+                    onSetPassageSheet = {},
+                    onToggleAudio = {},
+                    onReplayAudio = {},
+                    onSeekAudio = {},
+                    onSetAudioSpeed = {},
+                    onSubmit = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("Ketuk frasa bergaris bawah [A]–[D] di atas atau pilih di bawah:").assertIsDisplayed()
+        composeRule.onNodeWithText("[D] finding mates").assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals("[D] finding mates", chosen)
+    }
+
+    @Test
+    fun `results screen renders unofficial itp scaled score with cefr gap and flagged filter`() {
+        val engine = ItpScoringEngine()
+        val report = engine.scoreFullForm(
+            listening = ItpSectionRawInput(ItpSectionType.LISTENING, 30, 20, 0),
+            structure = ItpSectionRawInput(ItpSectionType.STRUCTURE, 25, 15, 0),
+            reading = ItpSectionRawInput(ItpSectionType.READING, 35, 15, 0),
+            targetScore = 500,
+        )
+        val qFlagged = QuestionItem(
+            id = "QF-1",
+            packId = "ITP-L1-01",
+            section = ExamSection.STRUCTURE,
+            taskType = TaskType.CHOICE_SINGLE,
+            prompt = "Flagged solar energy question",
+            options = listOf("convert", "converts", "converting", "converted"),
+            answer = "convert",
+            explanation = "Plural subject.",
+            rationaleSource = "ITP-MOD-03",
+        )
+        val qNormal = qFlagged.copy(id = "QN-1", prompt = "Normal unflagged item")
+
+        composeRule.setContent {
+            EnglishPrepTheme(reduceMotion = true) {
+                ResultsScreen(
+                    state = ResultsUiState(
+                        isLoading = false,
+                        sessionTitle = "ITP Paket 1",
+                        examId = ExamId.ITP_L1,
+                        itpScoreReport = report,
+                        itpTargetLabel = "LPDP Magister DN",
+                        sectionSummaries = listOf(
+                            "Listening" to "30/50 (60%) • Skala 53",
+                            "Structure" to "25/40 (62%) • Skala 54",
+                            "Reading" to "35/50 (70%) • Skala 56",
+                        ),
+                        rows = listOf(
+                            QuestionReviewRow(
+                                question = qFlagged,
+                                userAnswer = "converts",
+                                outcome = GradingOutcome.Objective(false, false, 0, 1, "convert", "Kurang tepat"),
+                                isFlagged = true,
+                            ),
+                            QuestionReviewRow(
+                                question = qNormal,
+                                userAnswer = "convert",
+                                outcome = GradingOutcome.Objective(true, false, 1, 1, "convert", "Benar"),
+                                isFlagged = false,
+                            ),
+                        ),
+                        wrongQuestionIds = listOf("QF-1"),
+                    ),
+                    onBackHome = {},
+                    onOpenModule = {},
+                    onRetryMistakes = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("543").assertIsDisplayed()
+        composeRule.onNodeWithText("CEFR B2 • +43 di atas LPDP Magister DN (500)").assertIsDisplayed()
+        composeRule.onAllNodes(hasText("Perkiraan latihan non-resmi", substring = true)).onFirst().assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Ditandai"))
+        composeRule.onNodeWithText("Ditandai").assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Flagged solar energy question"))
+        composeRule.onNodeWithText("Flagged solar energy question").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Normal unflagged item").assertCountEquals(0)
     }
 }

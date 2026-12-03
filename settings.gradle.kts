@@ -22,5 +22,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "EnglishPrepAI"
 include(":app")
-include(":core:model", ":core:database", ":core:data", ":core:media", ":core:designsystem")
+include(":core:model", ":core:scoring", ":core:database", ":core:data", ":core:media", ":core:designsystem")
 include(":feature:home", ":feature:exam", ":feature:review")

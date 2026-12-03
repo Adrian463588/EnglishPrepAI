@@ -92,3 +92,23 @@ See the [source and license register](specs/012-exam-mate/sources.md), [design s
 - Aksesibilitas TalkBack, font scaling 200%, target sentuh ≥48dp, kontras dan reduced motion diperiksa.
 - Tidak ada klaim nilai resmi, bank soal berhak cipta yang disalin, atau model yang dipalsukan.
 - Dokumentasi, changelog, dan checklist verifikasi diperbarui berdasarkan hasil aktual.
+
+## Sprint 013 — TOEFL ITP Indonesia: Unifikasi Mastery, Simulasi & Skor
+
+### Target & Persona Pengguna Indonesia
+- **Kandidat LPDP & Beasiswa**: Mengejar ambang resmi pendaftaran seperti LPDP Afirmasi (`400`), LPDP Magister Dalam Negeri (`500`), atau LPDP Doktor Dalam Negeri (`530`).
+- **Pelamar BUMN / CPNS & Lulusan Perguruan Tinggi**: Mengejar target `475` hingga `500+` atau target kustom pada rentang `310–677` tanpa ketergantungan akun cloud atau koneksi internet.
+- **Batas Konten Jujur**: Repository saat ini membundel `5` paket lengkap Level 1 orisinal (`700` butir: `5 x 140`), `10` modul TOEFL ITP dwibahasa, dan `31` entri referensi bacaan OER. Target perluasan jangka panjang ke `10` paket terpisah (`1.400` butir simulasi) + `1.600` butir mastery + `3` paket Level 2 (`95` butir masing-masing), peninjauan psikometri oleh pengajar independen, dan tabel konversi resmi berlisensi ETS tetap menjadi gerbang rilis terpisah yang tidak boleh diklaim selesai sebelum terisi dan terverifikasi.
+
+### Matriks Keahlian & Perkakas Teknis
+- **Pengumpulan & Validasi Data**: Python `3.12+`, `httpx` (pengecekan opsional patuh `robots.txt`), `pymupdf` (`import pymupdf`) untuk ekstraksi PDF berlisensi terbuka, `pydantic` (`2.x`) & `jsonschema` untuk validasi ketat 4 opsi unik, kunci jawaban, transkrip audio, dan deteksi duplikasi.
+- **Android Core & UI**: Kotlin `2.3.0`, Coroutines & `StateFlow`, Jetpack Compose BOM `2025.02.00`, Material 3, Type-Safe Navigation Compose, Room (`2.7.2`), DataStore Preferences, Media3 ExoPlayer (`1.5.1`), `kotlinx.collections.immutable`.
+- **Verifikasi**: JUnit 5 (`:core:scoring`, `:core:model`), JUnit 4 + Robolectric + Compose UI Test + Roborazzi (`1.81.0`) untuk `:app`, `lintDebug`, R8 release minification, `tools/devsecops_scan.py`, `aapt2`, serta instrumented tests pada perangkat fisik Android (`RRCN3008VYE`).
+
+### Kriteria Penerimaan Gherkin (Sprint 013)
+- **Pengaturan Target Skor Indonesia**: Given pengguna memilih ujian TOEFL ITP Level 1 di Beranda, when pengguna memilih preset (`LPDP Afirmasi 400`, `BUMN/CPNS 475`, `LPDP Magister 500`, `LPDP Doktor 530`) atau skor kustom `310–677`, then target tersimpan lokal di DataStore dan indikator kesiapan membandingkannya hanya dengan hasil simulasi penuh 140 soal (bukan kuis mini atau placeholder).
+- **Alur Belajar Mastery ke Simulasi**: Given pengguna membuka tab Materi atau Latihan, when pengguna menyelesaikan modul dwibahasa dan drill terkait lalu memulai simulasi TOEFL ITP 140 soal (`50` Listening / `35 mnt`, `40` Structure / `25 mnt`, `50` Reading / `55 mnt`), then progres penguasaan dan histori sesi tersimpan tanpa mengubah histori simulasi lama.
+- **Interaksi Soal Written Expression & Audio**: Given pengguna membuka soal `ERROR_IDENTIFICATION` (bagian `Structure` Q16–40), when pengguna mengetuk frasa bergaris bawah `[A]`..`[D]` di kalimat maupun baris opsi `>=48dp`, then pilihan tersinkronkan dengan umpan balik warna halus dan haptik opsional. Given soal Listening aktif, when mode Latihan aktif maka kontrol kecepatan (`0.85x`, `1.0x`, `1.15x`, `1.25x`), seek, dan transkrip tersedia; in strict simulation replay tetap dibatasi sesuai aturan form.
+- **Restorasi Sesi & Laporan Skor Non-Resmi**: Given pengguna menjawab soal, berpindah aplikasi, memutar layar, atau proses dimatikan oleh sistem, when aplikasi dibuka ulang, then jawaban, penanda ragu (`isFlagged`), bagian aktif, dan sisa waktu pulih secara deterministik. When simulasi penuh 140 soal dikumpulkan, then laporan menampilkan skor perkiraan terkalibrasi-internal (`ESTIMATE_V1`, rentang `310–677` melalui `(10 * (L + S + R) + 1) / 3`), level CEFR (`A2 343+`, `B1 433+`, `B2 543+`, `C1 620+`), selisih terhadap target pengguna, filter tinjauan termasuk `Ditandai`, dan penyangkalan bahwa hasil tersebut perkiraan latihan non-resmi ETS.
+
+Kontrak terperinci tersedia di [spesifikasi penskoran](specs/toefl-itp-scoring.md), [skema basis pengetahuan](specs/knowledge-base-schema.md), [alur UX dan gerak](specs/ux-flow-and-motion.md), dan [spesifikasi Sprint 013](specs/013-toefl-itp-indonesia/spec.md).

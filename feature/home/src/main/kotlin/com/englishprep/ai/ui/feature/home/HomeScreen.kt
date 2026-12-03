@@ -1,5 +1,8 @@
 package com.englishprep.ai.ui.feature.home
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -26,14 +30,20 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -42,6 +52,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.englishprep.ai.domain.engines.LlmModelState
 import com.englishprep.ai.domain.models.ExamId
+import com.englishprep.ai.scoring.IndonesianTargetPreset
 import com.englishprep.ai.ui.components.AppButton
 import com.englishprep.ai.ui.components.ExamSelector
 import com.englishprep.ai.ui.components.ModuleRow
@@ -51,6 +62,9 @@ import com.englishprep.ai.ui.components.SectionHeading
 import com.englishprep.ai.ui.components.rememberIsExpandedWidth
 import com.englishprep.ai.ui.components.tabular
 import com.englishprep.ai.ui.theme.AppSpacing
+import com.englishprep.ai.ui.theme.LocalSemanticStatusColors
+import com.englishprep.ai.ui.theme.MotionTokens
+import kotlin.math.roundToInt
 
 @Composable
 fun HomeRoute(
@@ -72,6 +86,9 @@ fun HomeRoute(
         onOpenPractice = onOpenPractice,
         onOpenChat = { onOpenChat(null) },
         onOpenProfileAi = onOpenProfileAi,
+        onOpenTargetSheet = { viewModel.setTargetSheetVisible(true) },
+        onDismissTargetSheet = { viewModel.setTargetSheetVisible(false) },
+        onSelectTarget = viewModel::selectItpTarget,
     )
 }
 
@@ -88,6 +105,9 @@ fun HomeScreen(
     onOpenChat: () -> Unit,
     onOpenProfileAi: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenTargetSheet: () -> Unit = {},
+    onDismissTargetSheet: () -> Unit = {},
+    onSelectTarget: (String, Int) -> Unit = { _, _ -> },
 ) {
     if (state.isLoading) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -213,6 +233,18 @@ fun HomeScreen(
                 }
             }
 
+            if (state.selectedExam == ExamId.ITP_L1) {
+                item {
+                    ItpTargetReadinessSection(
+                        targetLabel = state.itpTargetPresetLabel,
+                        targetScore = state.itpTargetScore,
+                        latestFullScore = state.latestItpFullScore,
+                        latestCefrLabel = state.latestItpCefrLabel,
+                        onEditTarget = onOpenTargetSheet,
+                    )
+                }
+            }
+
             state.recommendedModule?.let { module ->
                 item {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
@@ -309,6 +341,181 @@ fun HomeScreen(
                 }
                 Spacer(modifier = Modifier.height(AppSpacing.lg))
             }
+        }
+    }
+
+    if (state.showTargetSheet) {
+        val targetSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        var customSliderValue by remember(state.itpTargetScore) {
+            mutableFloatStateOf(state.itpTargetScore.toFloat())
+        }
+        val presets = remember {
+            listOf(
+                IndonesianTargetPreset.LPDP_AFIRMASI,
+                IndonesianTargetPreset.BUMN_CPNS,
+                IndonesianTargetPreset.LPDP_MAGISTER_DN,
+                IndonesianTargetPreset.LPDP_DOKTOR_DN,
+            )
+        }
+        ModalBottomSheet(
+            sheetState = targetSheetState,
+            onDismissRequest = onDismissTargetSheet,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+            ) {
+                SectionHeading(text = "Target Skor TOEFL ITP")
+                Text(
+                    text = "Pilih ambang beasiswa, karier, atau atur skor kustom (310–677).",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                presets.forEach { preset ->
+                    val active = state.itpTargetPreset == preset.name && state.itpTargetScore == preset.defaultScore
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = if (active) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f) else MaterialTheme.colorScheme.surface,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .defaultMinSize(minHeight = AppSpacing.minTouchTarget)
+                            .semantics(mergeDescendants = true) {}
+                            .clickable { onSelectTarget(preset.name, preset.defaultScore) },
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = preset.label,
+                                style = MaterialTheme.typography.titleSmall,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                text = preset.defaultScore.toString(),
+                                style = MaterialTheme.typography.titleSmall.tabular(),
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                }
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = AppSpacing.xs),
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+                )
+                val roundedCustom = customSliderValue.roundToInt().coerceIn(310, 677)
+                Text(
+                    text = "Target kustom: $roundedCustom",
+                    style = MaterialTheme.typography.titleSmall.tabular(),
+                )
+                Slider(
+                    value = customSliderValue,
+                    onValueChange = { customSliderValue = it },
+                    valueRange = 310f..677f,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                AppButton(
+                    text = "Simpan target $roundedCustom",
+                    onClick = { onSelectTarget(IndonesianTargetPreset.CUSTOM.name, roundedCustom) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.lg))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ItpTargetReadinessSection(
+    targetLabel: String,
+    targetScore: Int,
+    latestFullScore: Int?,
+    latestCefrLabel: String?,
+    onEditTarget: () -> Unit,
+) {
+    val statusColors = LocalSemanticStatusColors.current
+    val targetFraction = if (latestFullScore != null && targetScore > 0) {
+        (latestFullScore.toFloat() / targetScore.toFloat()).coerceIn(0f, 1f)
+    } else 0f
+    val animMs = if (statusColors.reduceMotion) 0 else MotionTokens.ScreenTransitionMs
+    val animatedFraction by animateFloatAsState(
+        targetValue = targetFraction,
+        animationSpec = tween(durationMillis = animMs),
+        label = "itpReadinessGauge",
+    )
+    val trackColor = MaterialTheme.colorScheme.outlineVariant
+    val activeColor = if (latestFullScore != null && latestFullScore >= targetScore) {
+        statusColors.success
+    } else {
+        MaterialTheme.colorScheme.primary
+    }
+
+    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+    Spacer(modifier = Modifier.height(AppSpacing.md))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
+    ) {
+        Box(
+            modifier = Modifier.size(60.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val stroke = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
+                drawArc(
+                    color = trackColor,
+                    startAngle = -90f,
+                    sweepAngle = 360f,
+                    useCenter = false,
+                    style = stroke,
+                )
+                if (animatedFraction > 0f) {
+                    drawArc(
+                        color = activeColor,
+                        startAngle = -90f,
+                        sweepAngle = 360f * animatedFraction,
+                        useCenter = false,
+                        style = stroke,
+                    )
+                }
+            }
+            Text(
+                text = latestFullScore?.toString() ?: "—",
+                style = MaterialTheme.typography.titleSmall.tabular(),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "$targetLabel • Target $targetScore",
+                style = MaterialTheme.typography.titleSmall.tabular(),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            val detailText = if (latestFullScore != null) {
+                val delta = latestFullScore - targetScore
+                val gapText = if (delta >= 0) "+$delta di atas target" else "Kurang ${-delta} poin lagi"
+                listOfNotNull(latestCefrLabel, gapText).joinToString(" • ")
+            } else {
+                "Belum ada simulasi penuh (140 soal)"
+            }
+            Text(
+                text = detailText,
+                style = MaterialTheme.typography.bodyMedium.tabular(),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        TextButton(
+            onClick = onEditTarget,
+            modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+        ) {
+            Text("Ubah target")
         }
     }
 }

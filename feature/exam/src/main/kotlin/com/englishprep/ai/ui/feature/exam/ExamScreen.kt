@@ -91,6 +91,7 @@ import com.englishprep.ai.domain.models.TaskType
 import com.englishprep.ai.ui.components.AppButton
 import com.englishprep.ai.ui.components.AudioPlayerBar
 import com.englishprep.ai.ui.components.ExamTopBar
+import com.englishprep.ai.ui.components.InteractiveErrorSentence
 import com.englishprep.ai.ui.components.PassageReader
 import com.englishprep.ai.ui.components.InlineFeedback
 import com.englishprep.ai.ui.components.QuestionCard
@@ -615,11 +616,37 @@ private fun QuestionBodyPane(
         item {
             QuestionCard(
                 headerLabel = null,
-                prompt = q.prompt,
+                prompt = if (q.taskType == TaskType.ERROR_IDENTIFICATION) "" else q.prompt,
             ) {
                 when (q.taskType) {
-                    TaskType.CHOICE_SINGLE,
+                    TaskType.CHOICE_SINGLE -> {
+                        q.options.forEach { opt ->
+                            val selected = userAnswer == opt
+                            SelectableOptionRow(
+                                selected = selected,
+                                label = opt,
+                                role = Role.RadioButton,
+                                onClick = { onSelectAnswer(q.id, opt) },
+                            ) {
+                                RadioButton(selected = selected, onClick = null)
+                            }
+                        }
+                    }
+
                     TaskType.ERROR_IDENTIFICATION -> {
+                        InteractiveErrorSentence(
+                            prompt = q.prompt,
+                            options = q.options,
+                            selectedOption = userAnswer,
+                            onSelectOption = { opt -> onSelectAnswer(q.id, opt) },
+                        )
+                        Spacer(modifier = Modifier.height(AppSpacing.xs))
+                        Text(
+                            text = "Ketuk frasa bergaris bawah [A]–[D] di atas atau pilih di bawah:",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(modifier = Modifier.height(AppSpacing.md))
                         q.options.forEach { opt ->
                             val selected = userAnswer == opt
                             SelectableOptionRow(

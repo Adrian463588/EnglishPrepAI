@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "approvedCount": 11,
+  "referenceOnlyCount": 4,
+  "excludedCount": 8,
+  "sources": [
+    {
+      "source_id": "EXCL-WRITE-IMPROVE-2024",
+      "title": "Cambridge Write & Improve Corpus 2024",
+      "url": "https://researchdatasets.cambridge.org/datasets/write-and-improve-corpus-2024",
+      "content_type": "dataset",
+      "license": "Restricted (No onward redistribution)",
+      "rights_status": "EXCLUDED_RESTRICTED",
+      "intended_use": "Excluded from bundled app bank per rights review",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "MB-OER-GRAM-01",
+      "title": "High-Intermediate Academic Grammar for ESL Students",
+      "url": "https://batch.libretexts.org/print/Letter/Finished/human-308196/Full.pdf",
+      "content_type": "application/pdf",
+      "license": "CC BY 4.0",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/libretexts_academic_grammar_esl_ccby.pdf",
+      "sha256": "6753225bf1606fe7d31444061f75020127b939cf2301d67b3dc7d3afd0d4c0d2"
+    },
+    {
+      "source_id": "MB-OER-GRAM-02",
+      "title": "ESOL Advanced Grammar (Academic Clauses & Inversion)",
+      "url": "https://batch.libretexts.org/print/Letter/Finished/human-273114/Full.pdf",
+      "content_type": "application/pdf",
+      "license": "CC BY-NC-SA 4.0",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/libretexts_esol_advanced_grammar_oer.pdf",
+      "sha256": "92e2b00b1214a593a596ba8482c5a3affd15be1f7ef34b1d839656b242ae380e"
+    },
+    {
+      "source_id": "MB-OER-GRAM-03",
+      "title": "ESL Grammar The Way You Like It (Sentence Mastery)",
+      "url": "https://batch.libretexts.org/print/Letter/Finished/human-108047/Full.pdf",
+      "content_type": "application/pdf",
+      "license": "CC BY-NC-SA 4.0",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/libretexts_esl_grammar_way_you_like_it.pdf",
+      "sha256": "b048604e956aa3d80a260481155540ad67b8790466f8f6f08dd453007620b02c"
+    },
+    {
+      "source_id": "MB-OER-LSPK-01",
+      "title": "Listening and Speaking Strategies for English Language Learners",
+      "url": "https://batch.libretexts.org/print/Letter/Finished/human-172143/Full.pdf",
+      "content_type": "application/pdf",
+      "license": "CC BY 4.0",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/libretexts_listening_speaking_ccby.pdf",
+      "sha256": "002310c58f83ad812c1fb8cdc2af7fb61bf22bbcbdbb238a591fac6c24b0e145"
+    },
+    {
+      "source_id": "MB-OER-LST-02",
+      "title": "Strategies for Developing Listening Skills in Academic Contexts",
+      "url": "https://usajournals.org/index.php/6/article/download/60/90/148",
+      "content_type": "application/pdf",
+      "license": "CC BY 4.0",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/usajournals_listening_strategies_ccby.pdf",
+      "sha256": "b7a70b9c7d7b1173c86a31b35e53533df93c5b79cb058022419a751429218d36"
+    },
+    {
+      "source_id": "MB-OER-READ-01",
+      "title": "ESL 304: Intermediate-High Academic Reading & Vocabulary",
+      "url": "https://batch.libretexts.org/print/Letter/Finished/human-296503/Full.pdf",
+      "content_type": "application/pdf",
+      "license": "CC BY 4.0",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/libretexts_esl304_reading_vocab_ccby.pdf",
+      "sha256": "9226f7695b9ca404099fe6fd9b299c03f5a6c9709f18fc93f25007a1f988ec8d"
+    },
+    {
+      "source_id": "MB-OER-SCI-01",
+      "title": "Deep-Sea Corals Fact Sheet (Public Domain Science Source)",
+      "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/deep-sea-corals-fact-sheet.pdf",
+      "content_type": "application/pdf",
+      "license": "Public Domain (US Gov)",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/noaa_deep_sea_corals_factsheet_pd.pdf",
+      "sha256": "0c7e4435f349c52a1ae337e1092d072bda4675f50c110c6e2746be3b69476477"
+    },
+    {
+      "source_id": "MB-OER-SCI-02",
+      "title": "Glacier Ice Mass Fluctuations & Fault Activity Summary",
+      "url": "https://ntrs.nasa.gov/api/citations/20040030573/downloads/20040030573.pdf?attachment=true",
+      "content_type": "application/pdf",
+      "license": "Public Domain (US Gov / NASA)",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/nasa_glacier_ice_mass_fluctuations_pd.pdf",
+      "sha256": "31955ad06c07796adaec992fefcd36081adf206c081bcb7fbf4b8bfa23612587"
+    },
+    {
+      "source_id": "MB-OER-WRITE-01",
+      "title": "Developing & Teaching Academic Writing Courses (Module 1)",
+      "url": "https://s3.us-east-1.amazonaws.com/resources.aeeteacher.org/COP/Teaching%20English%20Academic%20Writing%20MOOC%20Module%20Packets/TEAW%20Mod%201_Downloadable%20Packet.pdf",
+      "content_type": "application/pdf",
+      "license": "CC BY 4.0",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/iastate_academic_writing_mod1_ccby.pdf",
+      "sha256": "5e59cc20f59474c7877c49e6879b598881d4a5758ce726d9076bb8ee28cf087d"
+    },
+    {
+      "source_id": "MB-OER-WRRD-01",
+      "title": "Intermediate Academic Reading and Writing Workbook",
+      "url": "https://batch.libretexts.org/print/Letter/Finished/human-112829/Full.pdf",
+      "content_type": "application/pdf",
+      "license": "CC BY 4.0",
+      "rights_status": "APPROVED_CC_BY",
+      "intended_use": "Offline cleared OER extraction via pymupdf",
+      "local_path": "material_bank/open_oer_pdfs/libretexts_intermediate_reading_writing.pdf",
+      "sha256": "969a4a75dd232b466a8aaecd3f5cb9e12e1ca2b710ab487191d27aab5185d5f6"
+    },
+    {
+      "source_id": "MB-REF-IBT-01",
+      "title": "TOEFL iBT Test: 2026 Update Specifications & Blueprint",
+      "url": "https://www.pt.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf",
+      "content_type": "application/pdf",
+      "license": "ETS Reference Only (All Rights Reserved)",
+      "rights_status": "EXCLUDED_RESTRICTED",
+      "intended_use": "Local/copyrighted reference excluded from redistribution",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "MB-REF-IBT-02",
+      "title": "Updated TOEFL iBT Test Overview & 1-6 Scoring Concordance",
+      "url": "https://www.eu.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf",
+      "content_type": "application/pdf",
+      "license": "ETS Reference Only (All Rights Reserved)",
+      "rights_status": "EXCLUDED_RESTRICTED",
+      "intended_use": "Local/copyrighted reference excluded from redistribution",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "MB-REF-IBT-03",
+      "title": "TOEFL iBT Technical Manual (TOEFL-RR-106 / ERIC EJ1487502)",
+      "url": "https://files.eric.ed.gov/fulltext/EJ1487502.pdf",
+      "content_type": "application/pdf",
+      "license": "ETS / ERIC Public Research Reference",
+      "rights_status": "EXCLUDED_RESTRICTED",
+      "intended_use": "Local/copyrighted reference excluded from redistribution",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "MB-REF-IELTS-01",
+      "title": "IELTS Writing Band Descriptors (Public Assessment Criteria)",
+      "url": "https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf",
+      "content_type": "application/pdf",
+      "license": "IELTS Official Public Guide (Reference Only)",
+      "rights_status": "EXCLUDED_RESTRICTED",
+      "intended_use": "Local/copyrighted reference excluded from redistribution",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "MB-REF-IELTS-02",
+      "title": "IELTS Speaking Band Descriptors (Public Assessment Criteria)",
+      "url": "https://ielts.org/cdn/ielts-guides/ielts-speaking-band-descriptors.pdf",
+      "content_type": "application/pdf",
+      "license": "IELTS Official Public Guide (Reference Only)",
+      "rights_status": "EXCLUDED_RESTRICTED",
+      "intended_use": "Local/copyrighted reference excluded from redistribution",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "MB-REF-IELTS-03",
+      "title": "IELTS Academic & TOEFL iBT Score Concordance (Cushing 2026)",
+      "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-research/ielts-research-reports/ielts-academic-toefl-ibt-score-concordance-content-comparison-cushing-2026.pdf",
+      "content_type": "application/pdf",
+      "license": "IELTS Official Public Research (Reference Only)",
+      "rights_status": "EXCLUDED_RESTRICTED",
+      "intended_use": "Local/copyrighted reference excluded from redistribution",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "MB-REF-ITP-01",
+      "title": "TOEFL ITP Test Taker Handbook",
+      "url": "https://www.ets.org/pdfs/toefl-itp-test-taker-handbook.pdf",
+      "content_type": "application/pdf",
+      "license": "ETS Reference Only (All Rights Reserved)",
+      "rights_status": "EXCLUDED_RESTRICTED",
+      "intended_use": "Local/copyrighted reference excluded from redistribution",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "ORIG-ITP-L1-PACKS",
+      "title": "English Prep Original TOEFL ITP Level 1 Forms 01-05 & Modules 01-10",
+      "url": "local://app/src/main/assets/packs/ITP-L1-01..05.json",
+      "content_type": "application/json",
+      "license": "Original",
+      "rights_status": "APPROVED_ORIGINAL",
+      "intended_use": "Offline 5x140 practice exams, 390 audio assets & 10 mastery lessons",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "REF-BREHE-GRAMMAR",
+      "title": "Brehe's Grammar Anatomy (CC BY-SA 4.0 OER Reference)",
+      "url": "https://collection.bccampus.ca/resource/gzgRcPDb/",
+      "content_type": "application/pdf",
+      "license": "CC BY-SA 4.0",
+      "rights_status": "REFERENCE_ONLY",
+      "intended_use": "Grammar curriculum topic structure reference",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "REF-ETS-ITP-CONTENT",
+      "title": "ETS TOEFL ITP Test Content & Timing Specification",
+      "url": "https://www.ets.org/toefl/itp/test-content.html",
+      "content_type": "text/html",
+      "license": "ETS Copyright (Reference Only)",
+      "rights_status": "REFERENCE_ONLY",
+      "intended_use": "Authoritative Level 1/2 section counts & timer specification reference",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "REF-ETS-ITP-SCORING",
+      "title": "ETS TOEFL ITP Score Interpretation & Reporting",
+      "url": "https://www.ets.org/toefl/itp/scoring.html",
+      "content_type": "text/html",
+      "license": "ETS Copyright (Reference Only)",
+      "rights_status": "REFERENCE_ONLY",
+      "intended_use": "Score scale (310-677 / 200-500) & CEFR mapping reference",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "source_id": "REF-IIEF-ID",
+      "title": "IIEF Indonesia Official TOEFL ITP Benchmark Reference",
+      "url": "https://www.iief.or.id/toefl-family-of-assessments/toefl-itp-assessment-series",
+      "content_type": "text/html",
+      "license": "IIEF / ETS Copyright (Reference Only)",
+      "rights_status": "REFERENCE_ONLY",
+      "intended_use": "Indonesian scholarship & institutional target reference",
+      "local_path": null,
+      "sha256": null
+    }
+  ]
+}

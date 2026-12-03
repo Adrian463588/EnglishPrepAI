@@ -1,6 +1,6 @@
 # Checklist Verifikasi Implementasi - English Prep AI
 
-Status: Diverifikasi aktual pada **2026-12-04** (`v1.2.0` / `versionCode = 4`, Sprint 012 Multi-Module — `:core:model:test` + `:app:testDebugUnitTest` + Roborazzi 8 baselines + Lint + Debug APK + R8 Release APK + `:app:connectedDebugAndroidTest` & QA langsung `SM-G988B` Android 13 `arm64-v8a` tanpa crash).
+Status: Diverifikasi aktual pada **2026-12-04** (`v1.2.0` / `versionCode = 4`, Sprint 013 TOEFL ITP Indonesia — `:core:scoring:test` + `:core:model:test` + `:app:testDebugUnitTest` + Roborazzi 10 baselines + Lint + Debug APK + R8 Release APK + `:app:connectedDebugAndroidTest` & QA langsung `SM-G988B` Android 13 `arm64-v8a` tanpa crash).
 
 ## 1. Spec-Driven Development & Arsitektur
 - [x] **Spec Kit** terpasang & terisi: `.specify/memory/constitution.md`, `specs/001`..`012` (`specs/012-exam-mate/{spec,plan,tasks,acceptance,sources}.md`) + `specs/ui-ux-redesign`.
@@ -43,14 +43,15 @@ Status: Diverifikasi aktual pada **2026-12-04** (`v1.2.0` / `versionCode = 4`, S
 - [x] **Perbaikan P0 Keyboard (IME) & Double Top Inset (`M-01`, `M-02`)**: Pemisahan `contentWindowInsets` per rute di `MainActivity.kt` mencegah double status bar band (`y=95` bersih di seluruh 5 layar sekunder) dan mencegah keyboard menutup area pesan/esai pada `ChatScreen` (`chat-ime-reply.png`) serta `ExamScreen` Writing (`exam-writing-ime.png`).
 - [x] **Editorial Anti-AI-Slop, FigCraft & Tap Budget**: Sumber desain resmi `design/EnglishPrepAI-Redesign.figcraft` + `design/tokens.json` + 16 ekspor `design/exports/*.png`; Home rata kiri `16dp` + `ExamSelector` semantik gabungan, aksi bottom bar ringkas (`Kembali`/`Periksa`/`Lanjut`/`Selesai`), banner Reading tonal + single-row `LazyRow` Navigator, resolusi judul modul asli di `ProgressScreen`, `Panduan Rubrik` opsional Writing, serta jalur model `Profil > Kelola Model AI`.
 - [x] **Dokumentasi & Bukti Visual Redesign**: 8 deliverable di `docs/ui-ux/` (`audit.md`..`acceptance-checklist.md`), `specs/ui-redesign/*`, `docs/reviews/bmad-ui-redesign.md`, arsip `docs/screenshots/before/`, 16 screenshot `docs/screenshots/*.png`, dan 19 tangkapan layar regresi pasca-perbaikan di `docs/screenshots/redesign/`.
-- [x] **Hasil Pengujian Terakhir (Sprint 012)**:
-  - `python -m unittest scripts.test_ingest_datasets`: **3/3 lulus**; `python tools/devsecops_scan.py`: **843 berkas terindeks**, **0 temuan**.
+- [x] **Hasil Pengujian Terakhir (Sprint 013)**:
+  - `python -m unittest scripts.test_ingest_datasets scripts.toefl_itp_pipeline.test_pipeline`: **7/7 lulus**; `python tools/devsecops_scan.py`: **865 berkas terindeks**, **0 temuan**.
+  - `.\gradlew.bat :core:scoring:test --console=plain`: **19/19 lulus** (`0` gagal, `0` error, `0` dilewati — golden vectors ETS + uji menyeluruh `106,641` L1 & `33,046` L2).
   - `.\gradlew.bat :core:model:test --console=plain`: **2/2 lulus** (`0` gagal, `0` error, `0` dilewati).
-  - `.\gradlew.bat :app:testDebugUnitTest --console=plain`: **57/57 lulus** (`0` gagal, `0` error, `0` dilewati — mencakup `SecurityHardeningTest`, `UiAndAccessibilityTest` termasuk uji bebas jargon teknis, dan 8 snapshot Roborazzi).
-  - `.\gradlew.bat :app:verifyRoborazziDebug --console=plain`: **8/8 baseline visual lulus** (`app/src/test/snapshots/`).
+  - `.\gradlew.bat :app:testDebugUnitTest --console=plain`: **62/62 lulus** (`0` gagal, `0` error, `0` dilewati — mencakup `SecurityHardeningTest`, `UiAndAccessibilityTest` Goal Hub / Written Expression `[A]–[D]` / ITP Score Report / bebas jargon, dan 10 snapshot Roborazzi).
+  - `.\gradlew.bat :app:verifyRoborazziDebug --console=plain`: **10/10 baseline visual lulus** (`app/src/test/snapshots/`).
   - `.\gradlew.bat :app:connectedDebugAndroidTest --console=plain` pada `SM-G988B` (`RRCN3008VYE`, Android 13): **5/5 lulus** (`ExamMateJourneyTest` 4 uji perjalanan & ergonomi `>=48dp`/lembar teks/navigator + `ExamMateMigrationTest`).
   - `.\gradlew.bat :app:lintDebug --console=plain`: **0 error**, `81` warning.
-  - `.\gradlew.bat :app:assembleDebug :app:assembleRelease --console=plain`: `app-debug.apk` (`210,549,174` byte) & `app-release-unsigned.apk` (`189,964,662` byte + `mapping.txt` `63,230,635` byte) **sukses**; `aapt2` verified `versionCode='4' versionName='1.2.0'`, `0` `INTERNET`, `0` `application-debuggable`; inspeksi langsung `mobile-mcp` across Beranda, Materi (`Bacaan Referensi`), Latihan, dan Profil (`Kurangi Animasi`) mencatat `0` crash di `logcat`.
+  - `.\gradlew.bat :app:assembleDebug :app:assembleRelease --console=plain`: `app-debug.apk` (`210,882,905` byte) & `app-release-unsigned.apk` (`190,000,861` byte + `mapping.txt` `64,118,826` byte) **sukses**; `aapt2` verified `versionCode='4' versionName='1.2.0'`, `0` `INTERNET`, `0` `application-debuggable`; inspeksi langsung `mobile-mcp` menguji Goal Hub & pengubahan target (`LPDP Magister DN 500` -> `LPDP Doktor DN 530`) dengan `0` crash di `logcat`.
 
 ## 7. Repository GitHub, README & Release (`specs/006`, `specs/ui-ux-redesign`)
 - [x] **Repository GitHub (`gh`)**: `https://github.com/Adrian463588/EnglishPrepAI`, deskripsi & topics lengkap, 16 screenshot aktual + `app-icon-512.png`, serta `README.md` versi `v1.2.0`.

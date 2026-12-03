@@ -10,6 +10,7 @@ android { buildFeatures.compose = true }
 
 dependencies {
     implementation(project(":core:model"))
+    implementation(project(":core:scoring"))
     implementation(project(":core:database"))
     implementation(project(":core:data"))
     implementation(project(":core:designsystem"))

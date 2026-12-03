@@ -21,6 +21,9 @@ import com.englishprep.ai.domain.models.PassageItem
 import com.englishprep.ai.domain.models.QuestionItem
 import com.englishprep.ai.domain.models.ScoreEstimate
 import com.englishprep.ai.domain.models.TaskType
+import com.englishprep.ai.scoring.ItpScoringEngine
+import com.englishprep.ai.scoring.ItpSectionRawInput
+import com.englishprep.ai.scoring.ItpSectionType
 import com.englishprep.ai.ui.components.tabular
 import com.englishprep.ai.ui.feature.exam.ExamScreen
 import com.englishprep.ai.ui.feature.exam.ExamUiState
@@ -229,6 +232,102 @@ class ExamMateScreenshotTest {
         }
     }
 
+    @Test
+    @Config(qualifiers = "w412dp-h915dp")
+    fun exam_written_expression_light() {
+        val q = QuestionItem(
+            id = "ITP-L1-01-Q066",
+            packId = "ITP-L1-01",
+            section = ExamSection.STRUCTURE,
+            taskType = TaskType.ERROR_IDENTIFICATION,
+            prompt = "Migratory whales [A] rely on low-frequency calls [B] to coordinate feeding, [C] avoid reefs, and [D] finding distant mates.",
+            options = listOf(
+                "[A] rely on low-frequency calls",
+                "[B] to coordinate feeding,",
+                "[C] avoid reefs, and",
+                "[D] finding distant mates",
+            ),
+            answer = "[D] finding distant mates",
+            explanation = "Paralelisme infinitif sesudah 'to' menuntut 'find distant mates'.",
+            rationaleSource = "ITP-MOD-04",
+        )
+        capture("exam_written_expression_light") {
+            EnglishPrepTheme(reduceMotion = true) {
+                SampleExam(
+                    state = ExamUiState(
+                        isLoading = false,
+                        examId = ExamId.ITP_L1,
+                        mode = ExamMode.PRACTICE,
+                        questions = persistentListOf(q),
+                        answers = mapOf("ITP-L1-01-Q066" to "[D] finding distant mates"),
+                    ),
+                    timerLabel = "24:18",
+                )
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp")
+    fun results_itp_score_report_light() {
+        val report = ItpScoringEngine().scoreFullForm(
+            listening = ItpSectionRawInput(ItpSectionType.LISTENING, 30, 20, 0),
+            structure = ItpSectionRawInput(ItpSectionType.STRUCTURE, 25, 15, 0),
+            reading = ItpSectionRawInput(ItpSectionType.READING, 35, 15, 0),
+            targetScore = 500,
+        )
+        val qFlagged = QuestionItem(
+            id = "ITP-Q1",
+            packId = "ITP-L1-01",
+            section = ExamSection.STRUCTURE,
+            taskType = TaskType.ERROR_IDENTIFICATION,
+            prompt = "Migratory whales [A] rely on low-frequency calls [B] to coordinate feeding, [C] avoid reefs, and [D] finding distant mates.",
+            options = listOf("[A] rely on low-frequency calls", "[B] to coordinate feeding,", "[C] avoid reefs, and", "[D] finding distant mates"),
+            answer = "[D] finding distant mates",
+            explanation = "Paralelisme infinitif menuntut 'find distant mates'.",
+            rationaleSource = "ITP-MOD-04",
+        )
+        capture("results_itp_score_report_light") {
+            EnglishPrepTheme(reduceMotion = true) {
+                ResultsScreen(
+                    state = ResultsUiState(
+                        isLoading = false,
+                        sessionTitle = "ITP Paket 1 — Campus Routines & Natural Systems",
+                        examId = ExamId.ITP_L1,
+                        overallEstimate = ScoreEstimate(
+                            examId = ExamId.ITP_L1,
+                            rawCorrect = 90,
+                            rawTotal = 140,
+                            skippedCount = 0,
+                            accuracyPercent = 64,
+                            primaryEstimateLabel = "90 dari 140 benar (64%)",
+                            secondaryNote = "Perkiraan latihan non-resmi (ESTIMATE_V1) • Bukan skor resmi ETS.",
+                        ),
+                        itpScoreReport = report,
+                        itpTargetLabel = "LPDP Magister DN",
+                        sectionSummaries = listOf(
+                            "Listening" to "30/50 (60%) • Skala 53",
+                            "Structure" to "25/40 (62%) • Skala 54",
+                            "Reading" to "35/50 (70%) • Skala 56",
+                        ),
+                        rows = listOf(
+                            QuestionReviewRow(
+                                question = qFlagged,
+                                userAnswer = "[B] to coordinate feeding,",
+                                outcome = GradingOutcome.Objective(false, false, 0, 1, "[D] finding distant mates", "Kurang tepat"),
+                                isFlagged = true,
+                            ),
+                        ),
+                        wrongQuestionIds = listOf("ITP-Q1"),
+                    ),
+                    onBackHome = {},
+                    onOpenModule = {},
+                    onRetryMistakes = {},
+                )
+            }
+        }
+    }
+
     private fun capture(name: String, content: @Composable () -> Unit) {
         composeRule.setContent(content)
         composeRule.onRoot().captureRoboImage(filePath = "src/test/snapshots/$name.png")
@@ -246,6 +345,10 @@ class ExamMateScreenshotTest {
                 activeSessionTotalCount = 140,
                 averageAccuracyPercent = 78,
                 completedSessionCount = 2,
+                itpTargetPresetLabel = "LPDP Magister DN",
+                itpTargetScore = 500,
+                latestItpFullScore = 543,
+                latestItpCefrLabel = "CEFR B2",
             ),
             onOpenSwitcher = {},
             onDismissSwitcher = {},

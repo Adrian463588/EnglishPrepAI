@@ -4,15 +4,22 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.englishprep.ai.data.datastore.UserPreferencesRepository
 import com.englishprep.ai.data.room.SessionDao
 import com.englishprep.ai.domain.grading.ExamScoreEstimator
 import com.englishprep.ai.domain.grading.QuizGradingEngine
 import com.englishprep.ai.domain.models.ExamId
+import com.englishprep.ai.domain.models.ExamSection
 import com.englishprep.ai.domain.models.GradingOutcome
 import com.englishprep.ai.domain.models.QuestionItem
 import com.englishprep.ai.domain.models.ScoreEstimate
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
+import com.englishprep.ai.scoring.IndonesianTargetPreset
+import com.englishprep.ai.scoring.ItpScoreReport
+import com.englishprep.ai.scoring.ItpScoringEngine
+import com.englishprep.ai.scoring.ItpSectionRawInput
+import com.englishprep.ai.scoring.ItpSectionType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +34,7 @@ data class QuestionReviewRow(
     val userAnswer: String,
     val outcome: GradingOutcome,
     val transcript: String? = null,
+    val isFlagged: Boolean = false,
 )
 
 @Immutable
@@ -35,6 +43,8 @@ data class ResultsUiState(
     val sessionTitle: String = "",
     val examId: ExamId = ExamId.ITP_L1,
     val overallEstimate: ScoreEstimate? = null,
+    val itpScoreReport: ItpScoreReport? = null,
+    val itpTargetLabel: String? = null,
     val sectionSummaries: List<Pair<String, String>> = emptyList(),
     val rows: List<QuestionReviewRow> = emptyList(),
     val wrongQuestionIds: List<String> = emptyList(),
@@ -45,10 +55,12 @@ data class ResultsUiState(
 class ResultsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val sessionDao: SessionDao,
+    private val preferences: UserPreferencesRepository,
     private val catalogRepository: ExamCatalogRepository,
     private val sessionRepository: SessionProgressRepository,
     private val gradingEngine: QuizGradingEngine,
     private val scoreEstimator: ExamScoreEstimator,
+    private val itpScoringEngine: ItpScoringEngine,
 ) : ViewModel() {
 
     private val sessionId: String = checkNotNull(savedStateHandle["sessionId"])
@@ -78,31 +90,74 @@ class ResultsViewModel @Inject constructor(
             var objCorrect = 0
             var objTotal = 0
             var objSkipped = 0
+            val itpRawBySection = mutableMapOf<ExamSection, Triple<Int, Int, Int>>()
 
             bundle.questions.forEach { q ->
-                val ansText = answers[q.id]?.answerJson.orEmpty()
+                val answerEntity = answers[q.id]
+                val ansText = answerEntity?.answerJson.orEmpty()
                 val rec = sessionRepository.getLatestRecordingTranscript(sessionId, q.id)
                 val outcome = gradingEngine.grade(q, ansText, hasAudioRecording = rec != null)
                 if (outcome is GradingOutcome.Objective) {
                     objTotal++
                     if (outcome.isSkipped) objSkipped++
                     if (outcome.isCorrect) objCorrect++ else if (!outcome.isSkipped) wrongIds.add(q.id)
+
+                    val prev = itpRawBySection[q.section] ?: Triple(0, 0, 0)
+                    itpRawBySection[q.section] = Triple(
+                        prev.first + if (outcome.isCorrect) 1 else 0,
+                        prev.second + if (!outcome.isCorrect && !outcome.isSkipped) 1 else 0,
+                        prev.third + if (outcome.isSkipped) 1 else 0,
+                    )
                 }
-                rows += QuestionReviewRow(q, ansText, outcome, q.audioAssetId?.let { bundle.assets[it]?.caption })
+                rows += QuestionReviewRow(
+                    question = q,
+                    userAnswer = ansText,
+                    outcome = outcome,
+                    transcript = q.audioAssetId?.let { bundle.assets[it]?.caption },
+                    isFlagged = answerEntity?.isFlagged == true,
+                )
             }
 
             val examId = ExamId.valueOf(session.examId)
             val evals = sessionDao.getEvaluationsForSession(sessionId)
             val overall = if (objTotal > 0) scoreEstimator.estimate(examId, objCorrect, objTotal, objSkipped) else null
+            val settings = preferences.settingsFlow.first()
+            val itpReport = if (examId == ExamId.ITP_L1) {
+                fun toRawInput(sec: ExamSection, itpType: ItpSectionType): ItpSectionRawInput? {
+                    val t = itpRawBySection[sec] ?: return null
+                    if (t.first + t.second + t.third <= 0) return null
+                    return ItpSectionRawInput(itpType, t.first, t.second, t.third)
+                }
+                itpScoringEngine.scoreSessionIfComplete(
+                    listening = toRawInput(ExamSection.LISTENING, ItpSectionType.LISTENING),
+                    structure = toRawInput(ExamSection.STRUCTURE, ItpSectionType.STRUCTURE),
+                    reading = toRawInput(ExamSection.READING, ItpSectionType.READING),
+                    targetScore = settings.itpTargetScore,
+                )
+            } else null
+            val itpPresetLabel = if (itpReport != null) {
+                IndonesianTargetPreset.fromKeyOrDefault(settings.itpTargetPreset).label
+            } else null
+
             val sections = evals.filter { it.section != "OVERALL" }.map {
-                val secEnum = com.englishprep.ai.domain.models.ExamSection.entries.firstOrNull { s -> s.name == it.section }
+                val secEnum = ExamSection.entries.firstOrNull { s -> s.name == it.section }
                 val secName = when {
-                    secEnum == com.englishprep.ai.domain.models.ExamSection.STRUCTURE -> "Structure"
+                    secEnum == ExamSection.STRUCTURE -> "Structure"
                     secEnum != null -> secEnum.label
                     else -> it.section
                 }
                 val pct = if (it.rawTotal > 0) (it.rawCorrect * 100f / it.rawTotal).toInt() else null
-                val ratio = if (it.rawTotal > 0 && pct != null) "${it.rawCorrect}/${it.rawTotal} ($pct%)" else "Tugas subyektif"
+                val itpSecScaled = when (secEnum) {
+                    ExamSection.LISTENING -> itpReport?.sections?.get(ItpSectionType.LISTENING)?.scaledScore
+                    ExamSection.STRUCTURE -> itpReport?.sections?.get(ItpSectionType.STRUCTURE)?.scaledScore
+                    ExamSection.READING -> itpReport?.sections?.get(ItpSectionType.READING)?.scaledScore
+                    else -> null
+                }
+                val ratio = when {
+                    itpSecScaled != null -> "${it.rawCorrect}/${it.rawTotal} ($pct%) • Skala $itpSecScaled"
+                    it.rawTotal > 0 && pct != null -> "${it.rawCorrect}/${it.rawTotal} ($pct%)"
+                    else -> "Tugas subyektif"
+                }
                 secName to ratio
             }
 
@@ -112,6 +167,8 @@ class ResultsViewModel @Inject constructor(
                     sessionTitle = session.title,
                     examId = examId,
                     overallEstimate = overall,
+                    itpScoreReport = itpReport,
+                    itpTargetLabel = itpPresetLabel,
                     sectionSummaries = sections,
                     rows = rows,
                     wrongQuestionIds = wrongIds,

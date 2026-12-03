@@ -40,6 +40,10 @@
 
 ---
 
+## TOEFL ITP Indonesia (Sprint 013)
+
+Unifikasi alur belajar TOEFL ITP Level 1 berorientasi target beasiswa dan karier Indonesia (`LPDP Afirmasi 400`, `BUMN / CPNS 475`, `LPDP Magister DN 500`, `LPDP Doktor DN 530`, atau target kustom `310-677`). Paket modul murni `:core:scoring` mengimplementasikan konversi integer dan pembulatan bertahap `(10 * (L + S + R) + 1) / 3`, ambang CEFR (`A2 343`, `B1 433`, `B2 543`, `C1 620`), penolak skor parsial, dan label eksplisit perkiraan latihan non-resmi (`ESTIMATE_V1`). Jalur pipeline `scripts/toefl_itp_pipeline/` memvalidasi `5` paket 140 soal (`700` butir), `175` berkas audio, `10` modul penguasaan (`30` drill), dan `10` intisari OER ke `app/src/main/assets/toefl_itp/`. Layar `Beranda`, `Ujian` (termasuk ketuk frasa `[A]-[D]` bergaris bawah inline dan opsi kecepatan audio `0.85x-1.25x`), dan `Hasil` terverifikasi melalui `./gradlew :core:scoring:test :core:model:test :app:testDebugUnitTest :app:verifyRoborazziDebug` (`19` tes penskoran, `2` tes penjadwalan, `62` tes app, `10` snapshot Roborazzi) serta `5/5` uji perangkat fisik `SM-G988B` Android 13.
+
 ## Exam Mate (Sprint 012)
 
 Latihan offline untuk TOEFL ITP Level 1, TOEFL iBT 2026, dan IELTS Academic. Simulasi baru menggunakan batas waktu per bagian. Jawaban, tanda soal, posisi soal, dan riwayat mendengarkan tersimpan di perangkat. Tinjauan menampilkan jumlah jawaban benar, pembahasan, transkrip, dan kriteria respons. Simulasi iBT menggunakan formulir tetap dan hasil latihan memakai skor mentah.

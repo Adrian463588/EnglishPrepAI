@@ -382,12 +382,14 @@ fun QuestionCard(
             )
             Spacer(modifier = Modifier.height(AppSpacing.xs))
         }
-        Text(
-            text = prompt,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Spacer(modifier = Modifier.height(AppSpacing.md))
+        if (prompt.isNotBlank()) {
+            Text(
+                text = prompt,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+        }
         content()
     }
 }
@@ -478,7 +480,7 @@ fun AudioPlayerBar(
                             expanded = speedMenuOpen,
                             onDismissRequest = { speedMenuOpen = false },
                         ) {
-                            listOf(0.85f, 1.0f, 1.25f).forEach { targetSpeed ->
+                            listOf(0.85f, 1.0f, 1.15f, 1.25f).forEach { targetSpeed ->
                                 DropdownMenuItem(
                                     text = {
                                         Text(

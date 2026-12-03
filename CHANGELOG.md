@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — TOEFL ITP Indonesia (Sprint 013)
+
+- Added Sprint 013 spec contracts (`PRD.md`, `specs/{toefl-itp-scoring,knowledge-base-schema,ux-flow-and-motion}.md`, `specs/013-toefl-itp-indonesia/*`).
+- Built reproducible Python pipeline `scripts/toefl_itp_pipeline/` (`pydantic` schemas, `crawl_sources.py` rights ledger across 23 sources, `pymupdf` OER extractor, and deterministic Android seed pack exporter `app/src/main/assets/toefl_itp/` for all 5 bundled 140-item forms / 700 items & 175 verified audio assets).
+- Created pure Kotlin JVM module `:core:scoring` (`ItpScoringEngine`, `ItpConversionTable`, `ItpLevel`, `CefrLevel`, `IndonesianTargetPreset`) implementing integer thirds aggregation `(10*(L+S+R)+1)/3`, `RAW_ONLY`, `AUTHORIZED_FORM_TABLE`, and `ESTIMATE_V1`, verified with `19/19` JUnit 5 tests (golden vectors + `106,641` Level 1 and `33,046` Level 2 combinations).
+- Added Indonesian Goal & Readiness Hub (`LPDP Afirmasi 400`, `BUMN/CPNS 475`, `LPDP Magister DN 500`, `LPDP Doktor DN 530`, custom `310–677`) backed by `UserPreferencesRepository` DataStore persistence, inline tappable underlined `[A]–[D]` Written Expression sentences (`InteractiveErrorSentence`), `1.15x` practice audio speed, and full 140-item Unofficial Score Report with CEFR badge, target delta, `Ditandai` filter chip, and explicit non-official ETS disclaimer.
+- Verified `62/62` `:app:testDebugUnitTest`, `10/10` Roborazzi baselines (`:app:verifyRoborazziDebug`), `5/5` `:app:connectedDebugAndroidTest` + live `mobile-mcp` walkthrough (`0` crashes on `RRCN3008VYE`), `7/7` Python tests, `lintDebug` (`0` errors), R8 `assembleRelease` (`aapt2` verified `0` `INTERNET`/`debuggable`), and `python tools/devsecops_scan.py` (`865` tracked files, `0` alerts). See [`specs/013-toefl-itp-indonesia/acceptance.md`](specs/013-toefl-itp-indonesia/acceptance.md).
+
 ## Unreleased — Exam Mate
 
 - Added 12 attributed QuALITY reading items to three optional offline packs and a reproducible ingestion script (`scripts/ingest_datasets.py`).
