@@ -1,12 +1,12 @@
 # Checklist Verifikasi Implementasi - English Prep AI
 
-Status: Diverifikasi aktual pada **2026-11-17** (`v1.2.0` / `versionCode = 4` - JVM + Robolectric + Lint + Debug APK + R8 Release APK + Perangkat Fisik `SM-G988B` Android 13 `arm64-v8a` dalam Light & Dark Mode).
+Status: Diverifikasi aktual pada **2026-12-04** (`v1.2.0` / `versionCode = 4`, Sprint 012 Multi-Module — `:core:model:test` + `:app:testDebugUnitTest` + Roborazzi 8 baselines + Lint + Debug APK + R8 Release APK + `:app:connectedDebugAndroidTest` & QA langsung `SM-G988B` Android 13 `arm64-v8a` tanpa crash).
 
 ## 1. Spec-Driven Development & Arsitektur
-- [x] **Spec Kit** terpasang & terisi: `.specify/memory/constitution.md`, `specs/001`..`010` + `specs/ui-ux-redesign` (`spec.md`, `audit.md`, `plan.md`, `tasks.md`, `acceptance.md`, `before-after.md`).
+- [x] **Spec Kit** terpasang & terisi: `.specify/memory/constitution.md`, `specs/001`..`012` (`specs/012-exam-mate/{spec,plan,tasks,acceptance,sources}.md`) + `specs/ui-ux-redesign`.
 - [x] **BMAD Reviews**: `docs/reviews/bmad-{analyst-goals,architect-choices,ux-journeys,qa-coverage,security-devsecops,release-docs,epic-closure,material-bank-full-packs,uiux-responsive-icon,devsecops-ci-release,ui-ux-redesign}.md`.
 - [x] **QA & SBOM Traceability Ledger**: `docs/qa/EPIC_STATUS.md` & `docs/qa/LICENSE_AND_SBOM_AUDIT.md` (menilai jujur item terverifikasi vs item yang memerlukan bobot `.litertlm`/`.onnx` eksternal, Switch Access fisik, atau tinjauan ahli manusia untuk bank soal).
-- [x] **Clean MVVM + UDF + Single `:app` Module**: `ui -> domain <- data`, Hilt DI (`DatabaseModule`, `RepositoryModule`), DRY/KISS/SOLID/YAGNI/Ponytail.
+- [x] **Clean Multi-Module MVVM + UDF (`@Immutable` / `ImmutableList`)**: `:core:{model,database,data,media,designsystem}`, `:feature:{home,exam,review}`, dan `:app`, Hilt DI (`DatabaseModule`, `RepositoryModule`), DRY/KISS/SOLID/YAGNI.
 
 ## 2. Material Bank, Materi Lengkap & 15 Paket Soal Tryout Penuh
 - [x] **Bank Materi PDF Offline (`material_bank/`)**: 17 PDF terverifikasi (1.652 halaman, `10` OER CC-BY/Public Domain ter-commit + `7` dokumen referensi resmi ETS/IELTS lokal via `.gitignore`) diekstrak ke `material_bank/extracted/*.md` dan `app/src/main/assets/material_bank/material_bank.json` (`31` entri studi + FTS4 RAG + pembaca di tab **Materi > Bacaan OER**).
@@ -43,11 +43,14 @@ Status: Diverifikasi aktual pada **2026-11-17** (`v1.2.0` / `versionCode = 4` - 
 - [x] **Perbaikan P0 Keyboard (IME) & Double Top Inset (`M-01`, `M-02`)**: Pemisahan `contentWindowInsets` per rute di `MainActivity.kt` mencegah double status bar band (`y=95` bersih di seluruh 5 layar sekunder) dan mencegah keyboard menutup area pesan/esai pada `ChatScreen` (`chat-ime-reply.png`) serta `ExamScreen` Writing (`exam-writing-ime.png`).
 - [x] **Editorial Anti-AI-Slop, FigCraft & Tap Budget**: Sumber desain resmi `design/EnglishPrepAI-Redesign.figcraft` + `design/tokens.json` + 16 ekspor `design/exports/*.png`; Home rata kiri `16dp` + `ExamSelector` semantik gabungan, aksi bottom bar ringkas (`Kembali`/`Periksa`/`Lanjut`/`Selesai`), banner Reading tonal + single-row `LazyRow` Navigator, resolusi judul modul asli di `ProgressScreen`, `Panduan Rubrik` opsional Writing, serta jalur model `Profil > Kelola Model AI`.
 - [x] **Dokumentasi & Bukti Visual Redesign**: 8 deliverable di `docs/ui-ux/` (`audit.md`..`acceptance-checklist.md`), `specs/ui-redesign/*`, `docs/reviews/bmad-ui-redesign.md`, arsip `docs/screenshots/before/`, 16 screenshot `docs/screenshots/*.png`, dan 19 tangkapan layar regresi pasca-perbaikan di `docs/screenshots/redesign/`.
-- [x] **Hasil Pengujian Terakhir**:
-  - `.\gradlew.bat testDebugUnitTest --console=plain`: **48/48 lulus** (`0` gagal, `0` error, `0` dilewati - mencakup `5/5` `SecurityHardeningTest` dan `21/21` Compose UI/a11y tests pada `w320dp @ 2.0f`, `w360dp`, `w412dp`, `w960dp`, Light & Dark mode, `ProgressScreen` weak module title, `Writing` rubric, dan `ChatScreen`).
-  - `.\gradlew.bat lintDebug --console=plain`: **0 error**, `81` warning.
-  - `.\gradlew.bat assembleDebug assembleRelease --console=plain`: `app-debug.apk` (`210,575,501` byte) & `app-release-unsigned.apk` (`189,925,386` byte + `mapping.txt` `62,316,644` byte) **sukses**; `aapt2` verified `versionCode='4' versionName='1.2.0'`, `0` `INTERNET`, `0` `application-debuggable`; secret scan `0` hits across `310` tracked text files.
-  - QA perangkat fisik (`RRCN3008VYE` `SM-G988B`, Android 13 `arm64-v8a` & audit awal `QSWSEMRKNFZ9LJRC` Android 16): R8 Release signed QA diverifikasi di Mode Terang & Gelap serta Keyboard IME terbuka pada Chat & Writing, ITP/IELTS Progress/Results, Navigator & Passage sheet dengan `0` crash di `logcat`.
+- [x] **Hasil Pengujian Terakhir (Sprint 012)**:
+  - `python -m unittest scripts.test_ingest_datasets`: **3/3 lulus**; `python tools/devsecops_scan.py`: **843 berkas terindeks**, **0 temuan**.
+  - `.\gradlew.bat :core:model:test --console=plain`: **2/2 lulus** (`0` gagal, `0` error, `0` dilewati).
+  - `.\gradlew.bat :app:testDebugUnitTest --console=plain`: **57/57 lulus** (`0` gagal, `0` error, `0` dilewati — mencakup `SecurityHardeningTest`, `UiAndAccessibilityTest` termasuk uji bebas jargon teknis, dan 8 snapshot Roborazzi).
+  - `.\gradlew.bat :app:verifyRoborazziDebug --console=plain`: **8/8 baseline visual lulus** (`app/src/test/snapshots/`).
+  - `.\gradlew.bat :app:connectedDebugAndroidTest --console=plain` pada `SM-G988B` (`RRCN3008VYE`, Android 13): **5/5 lulus** (`ExamMateJourneyTest` 4 uji perjalanan & ergonomi `>=48dp`/lembar teks/navigator + `ExamMateMigrationTest`).
+  - `.\gradlew.bat :app:lintDebug --console=plain`: **0 error**, `81` warning.
+  - `.\gradlew.bat :app:assembleDebug :app:assembleRelease --console=plain`: `app-debug.apk` (`210,549,174` byte) & `app-release-unsigned.apk` (`189,964,662` byte + `mapping.txt` `63,230,635` byte) **sukses**; `aapt2` verified `versionCode='4' versionName='1.2.0'`, `0` `INTERNET`, `0` `application-debuggable`; inspeksi langsung `mobile-mcp` across Beranda, Materi (`Bacaan Referensi`), Latihan, dan Profil (`Kurangi Animasi`) mencatat `0` crash di `logcat`.
 
 ## 7. Repository GitHub, README & Release (`specs/006`, `specs/ui-ux-redesign`)
 - [x] **Repository GitHub (`gh`)**: `https://github.com/Adrian463588/EnglishPrepAI`, deskripsi & topics lengkap, 16 screenshot aktual + `app-icon-512.png`, serta `README.md` versi `v1.2.0`.

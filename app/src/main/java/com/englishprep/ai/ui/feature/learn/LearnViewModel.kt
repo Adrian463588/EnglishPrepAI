@@ -1,5 +1,6 @@
 package com.englishprep.ai.ui.feature.learn
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -15,6 +16,15 @@ import com.englishprep.ai.domain.models.MaterialBankEntry
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.collections.immutable.persistentSetOf
+import kotlinx.collections.immutable.toPersistentList
+import kotlinx.collections.immutable.toPersistentMap
+import kotlinx.collections.immutable.toPersistentSet
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,17 +37,18 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@Immutable
 data class LearnUiState(
     val isLoading: Boolean = true,
     val selectedExam: ExamId = ExamId.ITP_L1,
     val selectedSection: ExamSection? = null,
     val bookmarkedOnly: Boolean = false,
     val materialBankOnly: Boolean = false,
-    val bookmarkedIds: Set<String> = emptySet(),
+    val bookmarkedIds: ImmutableSet<String> = persistentSetOf(),
     val lastReadModuleId: String? = null,
-    val modules: List<CourseModuleItem> = emptyList(),
-    val masteryByModuleId: Map<String, Int> = emptyMap(),
-    val materialBankEntries: List<MaterialBankEntry> = emptyList(),
+    val modules: ImmutableList<CourseModuleItem> = persistentListOf(),
+    val masteryByModuleId: ImmutableMap<String, Int> = persistentMapOf(),
+    val materialBankEntries: ImmutableList<MaterialBankEntry> = persistentListOf(),
     val expandedMaterialId: String? = null,
 )
 
@@ -76,11 +87,11 @@ class LearnViewModel @Inject constructor(
                 selectedSection = filter,
                 bookmarkedOnly = onlyBookmarked,
                 materialBankOnly = onlyMaterialBank,
-                bookmarkedIds = settings.bookmarkedModuleIds,
+                bookmarkedIds = settings.bookmarkedModuleIds.toPersistentSet(),
                 lastReadModuleId = settings.lastReadModuleId,
-                modules = filtered,
-                masteryByModuleId = masteryMap,
-                materialBankEntries = filteredMaterials,
+                modules = filtered.toPersistentList(),
+                masteryByModuleId = masteryMap.toPersistentMap(),
+                materialBankEntries = filteredMaterials.toPersistentList(),
                 expandedMaterialId = expandedId,
             )
         }
@@ -112,12 +123,13 @@ class LearnViewModel @Inject constructor(
     }
 }
 
+@Immutable
 data class ModuleDetailUiState(
     val isLoading: Boolean = true,
     val module: CourseModuleItem? = null,
     val isBookmarked: Boolean = false,
-    val drillAnswers: Map<String, String> = emptyMap(),
-    val drillChecked: Map<String, Boolean> = emptyMap(),
+    val drillAnswers: ImmutableMap<String, String> = persistentMapOf(),
+    val drillChecked: ImmutableMap<String, Boolean> = persistentMapOf(),
     val drillSavedMessage: String? = null,
     val audioState: AudioPlaybackState = AudioPlaybackState(),
 )
@@ -172,7 +184,7 @@ class ModuleDetailViewModel @Inject constructor(
     fun answerDrill(questionId: String, value: String) {
         _uiState.update { state ->
             state.copy(
-                drillAnswers = state.drillAnswers + (questionId to value),
+                drillAnswers = (state.drillAnswers + (questionId to value)).toPersistentMap(),
                 drillSavedMessage = null,
             )
         }
@@ -183,7 +195,7 @@ class ModuleDetailViewModel @Inject constructor(
         val candidates = (acceptedVariants + expectedAnswer).map(QuizGradingEngine::normalizeText)
         val ok = current.isNotEmpty() && candidates.any { it == current }
         _uiState.update { state ->
-            val updatedChecks = state.drillChecked + (questionId to ok)
+            val updatedChecks = (state.drillChecked + (questionId to ok)).toPersistentMap()
             state.copy(drillChecked = updatedChecks)
         }
         val mod = _uiState.value.module ?: return

@@ -1,9 +1,9 @@
 # QA & EPIC Traceability Ledger (`ENGLISH_PREP_EPIC_CHECKLIST`)
 
 - **Project**: English Prep AI (`com.englishprep.ai`, `v1.2.0`, `versionCode = 4`)
-- **Audit Date**: `2026-11-17`
+- **Audit Date**: `2026-12-04` (Sprint 012 Multi-Module & UI Verification Closure)
 - **Tested Hardware**: Samsung Galaxy `SM-G988B` (`RRCN3008VYE`, Android 13, `arm64-v8a`, `1080x2400`) & audit Mobile MCP awal pada `QSWSEMRKNFZ9LJRC` (Android 16, `1220x2712`)
-- **Automated Verification**: `48/48` JVM/Robolectric tests pass (`0` skipped), `lintDebug` (`0` errors, `81` warnings), R8 `assembleRelease` (`aapt2` verified `versionCode=4`, `versionName=1.2.0`, `0` `INTERNET`, `0` `application-debuggable`), `python tools/devsecops_scan.py` (`0` alerts).
+- **Automated Verification**: `2/2` `:core:model:test`, `57/57` `:app:testDebugUnitTest` (`0` skipped), `8/8` Roborazzi baselines (`:app:verifyRoborazziDebug`), `5/5` `:app:connectedDebugAndroidTest` on `SM-G988B`, `lintDebug` (`0` errors, `81` warnings), R8 `assembleRelease` (`aapt2` verified `versionCode=4`, `versionName=1.2.0`, `0` `INTERNET`, `0` `application-debuggable`), `python -m unittest scripts.test_ingest_datasets` (`3/3`), `python tools/devsecops_scan.py` (`843` tracked files, `0` alerts).
 
 > Rule: Items requiring user-imported multi-GB `.litertlm`/`.onnx` weights, independent physical Switch Access sessions, or human linguistic/psychometric peer review across authored items remain `[ ]` (`PARTIAL` / `BLOCKED_EXTERNAL`) until those external artifacts or human reviews are completed.
 
@@ -13,8 +13,8 @@
 
 | Epic | Title | Priority | Status | Primary Evidence Path | Tested Env / API | Defects / Remaining Notes |
 |---|---|---|---|---|---|---|
-| EPIC-00 | SDD, Governance & Quality Gates | P0 | VERIFIED | `.specify/memory/constitution.md`, `specs/001`..`010`, `specs/ui-ux-redesign/`, `.github/workflows/android-devsecops.yml`, `docs/qa/LICENSE_AND_SBOM_AUDIT.md` | Windows + JDK 17 + GitHub CI | None |
-| EPIC-01 | Android Foundation & Clean MVVM | P0 | VERIFIED | `app/src/main/java/com/englishprep/ai/**`, `MainActivity.kt` | `SM-G988B` API 33 + JVM | Reactive Light/Dark system bar `SideEffect` added in `MainActivity.kt` |
+| EPIC-00 | SDD, Governance & Quality Gates | P0 | VERIFIED | `.specify/memory/constitution.md`, `specs/001`..`012`, `specs/ui-ux-redesign/`, `.github/workflows/android-devsecops.yml`, `docs/qa/LICENSE_AND_SBOM_AUDIT.md` | Windows + JDK 17 + GitHub CI | Sprint 012 multi-module specs & Roborazzi/device gates complete |
+| EPIC-01 | Android Foundation & Clean MVVM | P0 | VERIFIED | `:core:*`, `:feature:*`, `:app`, `MainActivity.kt`, `@Immutable` UI states | `SM-G988B` API 33 + JVM | Multi-module boundary & `ImmutableList` UDF verified |
 | EPIC-02 | Navigation, Home & Exam Selector | P0 | VERIFIED | `HomeScreen.kt`, `HomeViewModel.kt`, `UiAndAccessibilityTest.kt`, `docs/screenshots/01-home.png`, `02-exam-switcher.png`, `15-home-light.png` | `SM-G988B` API 33 + Robolectric | Editorial Home (`answered/total`), compact pill selector, P0 Light bar contrast resolved |
 | EPIC-03 | Offline Learning Catalog & Lesson Player | P0 | VERIFIED | `LearnScreens.kt`, `LearnViewModel.kt`, `material_bank/`, `docs/screenshots/03-learn-modules.png`, `04-module-detail.png`, `13-material-bank-oer.png` | `SM-G988B` API 33 + Robolectric | Single-row horizontal `LazyRow` filters + `[Bacaan OER]`, zero raw ID headers in reader |
 | EPIC-04 | Materi TOEFL ITP Level 1 | P0 | PARTIAL | `content/CURRICULUM.md`, `packs/ITP-L1-01..05.json`, `docs/screenshots/05-practice-packs.png` | `SM-G988B` API 33 + `AssetSeederAndFtsTest` | All 5 packs full 140 items (`READY`, 700 Qs); awaits human psychometric review |
@@ -33,8 +33,8 @@
 | EPIC-17 | Gemma 4 Local Inference Engine | P1 | PARTIAL | `LiteRtLmGemma4Engine.kt`, `ModelManagerScreen.kt`, `docs/REFERENCES.md` | Compiled `litertlm:0.13.1` + R8 Release | `E17-04`/`E17-05` real `.litertlm` latency/tok-s requires external ~2.6 GB user SAF import |
 | EPIC-18 | AI Tutor Chatbot + Local RAG | P1 | VERIFIED | `ChatViewModel.kt`, `ChatScreen.kt`, `GroundedTutorPromptBuilder.kt`, `RagPromptSanitizerTest.kt`, `docs/screenshots/09-ai-chat-rag.png` | JVM + Robolectric + `SM-G988B` | Prompt injection guard, clean `Sumber:` FTS4 citations, Clear chat, ModelManager link & Strict guard verified |
 | EPIC-19 | Profile, Preferences, Reminders & Privacy | P0/P2 | VERIFIED | `ProfileScreen.kt`, `UserPreferencesRepository.kt`, `StudyReminderWorker.kt`, `docs/screenshots/10-profile-ai-saf.png`, `16-profile-light.png` | Robolectric + `SM-G988B` | Grouped into 4 calm sections (`Preferensi`, `Konten Offline`, `AI Offline`, `Privasi & Data`) + scrollable OSS licenses |
-| EPIC-20 | UI Design System & Anti-AI-Slop Audit | P0 | VERIFIED | `Theme.kt`, `Tokens.kt`, `AppComponents.kt`, `design/EnglishPrepAI-Redesign.figcraft`, `docs/ui-ux/*.md`, `docs/screenshots/redesign/*.png`, `UiAndAccessibilityTest.kt` | Robolectric (`w320dp @ 2.0f`, `360dp`, `412dp`, `w960dp`, light/dark, `48dp`) + `RRCN3008VYE` | Complete FigCraft-driven UI/UX redesign (`specs/ui-redesign/`): P0 IME & TopBar inset fixes, human weak-module titles, single-line exam controls, 19 live captures |
-| EPIC-21 | Security, Privacy, QA & Release | P0/P1 | VERIFIED | `proguard-rules.pro`, `AndroidAppIntegrityInspector.kt`, `SecurityHardeningTest.kt`, `docs/screenshots/11-profile-security-r8.png` | JVM + R8 `assembleRelease` + `SM-G988B` | `allowBackup=false`, zero `INTERNET`, `181.13 MB` R8 APK, `0` crashes in `logcat`; MobSF/Frida pending external setup |
+| EPIC-20 | UI Design System & Anti-AI-Slop Audit | P0 | VERIFIED | `Theme.kt`, `Tokens.kt`, `AppComponents.kt`, `design/EnglishPrepAI-Redesign.figcraft`, `app/src/test/snapshots/`, `UiAndAccessibilityTest.kt`, `ExamMateScreenshotTest.kt`, `ExamMateJourneyTest.kt` | Robolectric (`w320dp @ 2.0f`, tablet `840dp+`, light/dark) + Roborazzi + `RRCN3008VYE` | Jargon scrubbed (`Bacaan Referensi`, `Kurangi Animasi`), dark container `Surface` fixed, 8 Roborazzi baselines & `5/5` connected device tests passing |
+| EPIC-21 | Security, Privacy, QA & Release | P0/P1 | VERIFIED | `proguard-rules.pro`, `AndroidAppIntegrityInspector.kt`, `SecurityHardeningTest.kt`, `tools/devsecops_scan.py` | JVM + R8 `assembleRelease` + `SM-G988B` | `allowBackup=false`, zero `INTERNET`, `181.16 MiB` (`189,964,662` B) R8 APK, `0` crashes in `logcat`; MobSF/Frida pending external setup |
 
 ---
 

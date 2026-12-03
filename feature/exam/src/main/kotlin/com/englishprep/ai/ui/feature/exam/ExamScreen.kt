@@ -613,9 +613,8 @@ private fun QuestionBodyPane(
         }
 
         item {
-            val sectionHeader = if (q.section == ExamSection.STRUCTURE) "Structure" else q.section.label
             QuestionCard(
-                headerLabel = sectionHeader,
+                headerLabel = null,
                 prompt = q.prompt,
             ) {
                 when (q.taskType) {

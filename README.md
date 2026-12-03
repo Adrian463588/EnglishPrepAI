@@ -40,11 +40,11 @@
 
 ---
 
-## Exam Mate — Sprint 012
+## Exam Mate (Sprint 012)
 
 Latihan offline untuk TOEFL ITP Level 1, TOEFL iBT 2026, dan IELTS Academic. Simulasi baru menggunakan batas waktu per bagian. Jawaban, tanda soal, posisi soal, dan riwayat mendengarkan tersimpan di perangkat. Tinjauan menampilkan jumlah jawaban benar, pembahasan, transkrip, dan kriteria respons. Simulasi iBT menggunakan formulir tetap dan hasil latihan memakai skor mentah.
 
-Bank bawaan memiliki 15 formulir latihan lengkap secara struktural (1.725 butir) dan tiga latihan Reading dari QuALITY v1.0.1 (12 butir tambahan). Lisensi dan sumber bacaan tersedia pada halaman paket. [Spesifikasi sprint](specs/012-exam-mate/spec.md), [arsitektur modul](specs/architecture.md), [sumber dan reproduksi paket](specs/012-exam-mate/sources.md), dan [bukti verifikasi](specs/012-exam-mate/acceptance.md).
+Bank bawaan memiliki 15 formulir latihan lengkap secara struktural (1.725 butir) dan tiga latihan Reading dari QuALITY v1.0.1 (12 butir tambahan). Antarmuka bebas istilah teknis bagi pelajar (`Bacaan Referensi`, `Kurangi Animasi`), memakai state `@Immutable` dan snapshot regresi visual 8 layar (`./gradlew :app:verifyRoborazziDebug`). Terverifikasi `2/2` `:core:model:test`, `57/57` `:app:testDebugUnitTest`, `5/5` `:app:connectedDebugAndroidTest` pada perangkat `SM-G988B` Android 13, `lintDebug` (`0` error), dan build R8 Release tanpa izin `INTERNET`. [Spesifikasi sprint](specs/012-exam-mate/spec.md), [arsitektur modul](specs/architecture.md), [sumber dan reproduksi paket](specs/012-exam-mate/sources.md), dan [bukti verifikasi](specs/012-exam-mate/acceptance.md).
 
 ## Tampilan aplikasi secara real-time per menu dan fitur
 
@@ -236,7 +236,9 @@ python tools/generate_assets.py
 
 ---
 
-## Spesifikasi skema database (`english_prep.db` v1 + DataStore)
+## Spesifikasi skema database (`english_prep.db` v2 + DataStore)
+
+Migrasi v1 → v2 menambahkan riwayat pemutaran Listening per sesi simulasi. Definisi tabel terbaru tersedia di [skema Room](app/schemas/com.englishprep.ai.data.room.EnglishPrepDatabase/2.json) dan [kontrak data](DATA_SCHEMA.md). Diagram berikut mendokumentasikan tabel inti yang sudah ada sebelum migrasi.
 
 Basis data lokal dikelola oleh **Room 2.7.2** (`exportSchema = true`, skema tersimpan pada [1.json](app/schemas/com.englishprep.ai.data.room.EnglishPrepDatabase/1.json)) dengan operasi `@Upsert` non-destruktif agar pembaruan status sesi maupun thread percakapan tidak memicu penghapusan `ON DELETE CASCADE` pada anak relasi.
 

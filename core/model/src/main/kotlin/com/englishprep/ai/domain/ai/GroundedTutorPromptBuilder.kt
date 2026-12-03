@@ -56,11 +56,11 @@ class GroundedTutorPromptBuilder @Inject constructor() {
         snippets: List<RagSnippet>,
     ): String {
         if (snippets.isEmpty()) {
-            return "Model Gemma 4 offline belum dipasang, dan belum ada kecocokan langsung di catatan ${examId.title} untuk '${userQuery.take(60)}'. " +
+            return "Tutor tambahan belum terpasang, dan belum ditemukan catatan ${examId.title} yang cocok untuk '${userQuery.take(60)}'. " +
                 "Buka Materi atau atur tutor di Profil."
         }
         return buildString {
-            appendLine("Ringkasan Materi Lokal (${examId.title} · tanpa LLM aktif):")
+            appendLine("Ringkasan Materi (${examId.title}):")
             snippets.forEach { s ->
                 appendLine("• [${s.sourceId}] ${s.title}: ${sanitizeSnippet(s.excerpt)}")
             }

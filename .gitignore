@@ -29,3 +29,6 @@ material_bank/official_reference_pdfs/*.pdf
 
 # Local TTS synthesis cache
 tools/.tts_cache/
+
+# Local sprint prompt attachments
+/docsPRDPROMPT/

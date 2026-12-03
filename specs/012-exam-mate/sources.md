@@ -20,7 +20,7 @@ python -m unittest scripts.test_ingest_datasets
 python scripts/ingest_datasets.py <local-jsonl> --output app/src/main/assets/packs
 ```
 
-The importer uses the exact SHA-256 for the pinned input and the source decisions in `scripts/quality_shortlist.json`. Article text, selected question items and author attribution are distributed under CC BY 4.0. Shortlist explanations are written for this practice edition. The three articles stay intact to preserve question context. They are longer than a typical TOEFL short passage and are offered as supplemental Reading practice.
+The importer uses the exact SHA-256 for the pinned input and the source decisions in `scripts/quality_shortlist.json`. It validates QuALITY's one-based answer index and stores the corresponding answer text used by the app grader. Article text, selected question items and author attribution are distributed under CC BY 4.0. Shortlist explanations are written for this practice edition. The article prose stays intact, with duplicated title lines removed. The articles are longer than a typical TOEFL short passage and are offered as supplemental Reading practice.
 
 | Pack | Article | Author | Questions |
 |---|---|---|---:|

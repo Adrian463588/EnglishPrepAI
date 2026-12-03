@@ -1,5 +1,6 @@
 package com.englishprep.ai.ui.feature.progress
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.englishprep.ai.data.datastore.UserPreferencesRepository
@@ -9,6 +10,9 @@ import com.englishprep.ai.domain.models.ExamSection
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -17,6 +21,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
+@Immutable
 data class SectionAccuracyRow(
     val section: String,
     val correct: Int,
@@ -24,6 +29,7 @@ data class SectionAccuracyRow(
     val percent: Int,
 )
 
+@Immutable
 data class WeakModuleRow(
     val moduleId: String,
     val moduleTitle: String,
@@ -32,14 +38,15 @@ data class WeakModuleRow(
     val percent: Int,
 )
 
+@Immutable
 data class ProgressUiState(
     val isLoading: Boolean = true,
     val selectedExam: ExamId = ExamId.ITP_L1,
     val overallAccuracyPercent: Int? = null,
-    val sectionRows: List<SectionAccuracyRow> = emptyList(),
-    val recentTrendPercents: List<Int> = emptyList(),
-    val recentSessions: List<ExamSessionEntity> = emptyList(),
-    val weakModules: List<WeakModuleRow> = emptyList(),
+    val sectionRows: ImmutableList<SectionAccuracyRow> = persistentListOf(),
+    val recentTrendPercents: ImmutableList<Int> = persistentListOf(),
+    val recentSessions: ImmutableList<ExamSessionEntity> = persistentListOf(),
+    val weakModules: ImmutableList<WeakModuleRow> = persistentListOf(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -104,10 +111,10 @@ class ProgressViewModel @Inject constructor(
                 isLoading = false,
                 selectedExam = exam,
                 overallAccuracyPercent = overallPct,
-                sectionRows = sectionGroups,
-                recentTrendPercents = trend,
-                recentSessions = submitted.take(10),
-                weakModules = weakMods,
+                sectionRows = sectionGroups.toPersistentList(),
+                recentTrendPercents = trend.toPersistentList(),
+                recentSessions = submitted.take(10).toPersistentList(),
+                weakModules = weakMods.toPersistentList(),
             )
         }
     }.stateIn(

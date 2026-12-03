@@ -134,7 +134,7 @@ fun ModelManagerScreen(
                         InlineFeedback(
                             visible = true,
                             isSuccess = state.errorBanner == null,
-                            title = if (state.errorBanner == null) "Status Model" else "Peringatan Impor Model",
+                            title = if (state.errorBanner == null) "Status Pemasangan" else "Peringatan Impor",
                             body = state.errorBanner ?: state.statusBanner.orEmpty(),
                             actionLabel = "Tutup",
                             onAction = onDismissBanner,

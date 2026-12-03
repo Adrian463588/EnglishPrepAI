@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.roborazzi)
 }
 
 val keystorePropsFile = rootProject.file("keystore.properties")
@@ -116,6 +117,10 @@ android {
 
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 
+    roborazzi {
+        outputDir.set(file("src/test/snapshots"))
+    }
+
     packaging {
         resources {
             excludes += listOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")
@@ -168,12 +173,16 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.collections.immutable)
 
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.androidx.room.testing)
     testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
     testImplementation(libs.turbine)
     testImplementation(libs.androidx.compose.ui.test.junit4)
 

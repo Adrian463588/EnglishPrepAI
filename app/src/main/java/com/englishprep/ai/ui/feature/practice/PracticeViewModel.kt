@@ -1,5 +1,6 @@
 package com.englishprep.ai.ui.feature.practice
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.englishprep.ai.data.datastore.UserPreferencesRepository
@@ -11,6 +12,9 @@ import com.englishprep.ai.domain.repositories.AiAndImportRepository
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,10 +26,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@Immutable
 data class PracticeUiState(
     val isLoading: Boolean = true,
     val selectedExam: ExamId = ExamId.ITP_L1,
-    val packs: List<ContentPackSummary> = emptyList(),
+    val packs: ImmutableList<ContentPackSummary> = persistentListOf(),
     val statusMessage: String? = null,
     val errorMessage: String? = null,
 )
@@ -50,7 +55,7 @@ class PracticeViewModel @Inject constructor(
             PracticeUiState(
                 isLoading = false,
                 selectedExam = settings.selectedExam,
-                packs = packs,
+                packs = packs.toPersistentList(),
                 statusMessage = status,
                 errorMessage = err,
             )

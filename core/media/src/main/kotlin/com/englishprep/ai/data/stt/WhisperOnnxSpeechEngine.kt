@@ -170,7 +170,7 @@ class WhisperOnnxSpeechEngine @Inject constructor(
                             SttTranscriptionResult(
                                 transcript = text,
                                 usedWhisperOnnx = true,
-                                note = "Transkrip otomatis lokal (Whisper ONNX) — silakan edit bila diperlukan.",
+                                note = "Transkrip otomatis lokal — silakan edit bila diperlukan.",
                             )
                         }
                     }

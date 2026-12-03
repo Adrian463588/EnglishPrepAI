@@ -3,6 +3,7 @@ package com.englishprep.ai.ui
 import android.app.Application
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
@@ -162,7 +163,7 @@ class UiAndAccessibilityTest {
                     state = PracticeUiState(
                         isLoading = false,
                         selectedExam = ExamId.ITP_L1,
-                        packs = listOf(readyPack, samplePack),
+                        packs = persistentListOf(readyPack, samplePack),
                     ),
                     onStartPractice = {},
                     onStartStrict = {},
@@ -417,7 +418,7 @@ class UiAndAccessibilityTest {
                         isLoading = false,
                         selectedExam = ExamId.ITP_L1,
                         materialBankOnly = true,
-                        materialBankEntries = listOf(sampleEntry),
+                        materialBankEntries = persistentListOf(sampleEntry),
                         expandedMaterialId = sampleEntry.id,
                     ),
                     onSelectSection = {},
@@ -426,7 +427,7 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Bacaan OER (1)").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Bacaan Referensi (1)").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         composeRule.onNodeWithText("Gerunds and Infinitives").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Gerunds are -ing forms of verbs used as nouns.").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Tanya tutor tentang bacaan ini").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
@@ -519,7 +520,7 @@ class UiAndAccessibilityTest {
                     state = PracticeUiState(
                         isLoading = false,
                         selectedExam = ExamId.ITP_L1,
-                        packs = listOf(p1, p2),
+                        packs = persistentListOf(p1, p2),
                     ),
                     onStartPractice = {},
                     onStartStrict = {},
@@ -683,7 +684,7 @@ class UiAndAccessibilityTest {
                 ModelManagerScreen(
                     state = ProfileUiState(
                         settings = UserSettings(themeMode = ThemeMode.DARK),
-                        installedModels = listOf(installed),
+                        installedModels = persistentListOf(installed),
                     ),
                     onBack = {},
                     onImportGemma4 = { gemmaTriggered = true },
@@ -868,7 +869,7 @@ class UiAndAccessibilityTest {
                         isLoading = false,
                         selectedExam = ExamId.ITP_L1,
                         overallAccuracyPercent = 65,
-                        weakModules = listOf(
+                        weakModules = persistentListOf(
                             WeakModuleRow(
                                 moduleId = "ITP-MOD-04",
                                 moduleTitle = "Inversion & Parallel Structure",
@@ -905,5 +906,47 @@ class UiAndAccessibilityTest {
         }
         composeRule.onNodeWithText("Tutor belajar").assertIsDisplayed()
         composeRule.onNodeWithText("Cari materi di perangkat").assertIsDisplayed()
+    }
+
+    @Test
+    fun `primary screens expose zero banned technical or AI jargon to learners`() {
+        composeRule.setContent {
+            EnglishPrepTheme {
+                androidx.compose.foundation.layout.Column {
+                    HomeScreen(
+                        state = HomeUiState(
+                            isLoading = false,
+                            selectedExam = ExamId.ITP_L1,
+                            recommendedPack = ContentPackSummary(
+                                packId = "ITP-L1-01",
+                                examId = ExamId.ITP_L1,
+                                edition = "2026.2",
+                                title = "ITP Paket 1",
+                                theme = "Latihan",
+                                status = PackStatus.READY,
+                                blueprintCount = 140,
+                                availableCount = 140,
+                                durationMinutes = 115,
+                                blueprintDurationMinutes = 115,
+                                license = "Original",
+                                provenance = "Original",
+                                audioBytes = 1024L,
+                            ),
+                        ),
+                        onOpenSwitcher = {},
+                        onDismissSwitcher = {},
+                        onSelectExam = {},
+                        onPrimaryAction = {},
+                        onOpenModule = {},
+                        onOpenPractice = {},
+                        onOpenChat = {},
+                        onOpenProfileAi = {},
+                    )
+                }
+            }
+        }
+        listOf("LLM", "FTS", "OER", "READY", "AI-powered", "Neural", "Model Output", "Syncing Database").forEach { term ->
+            composeRule.onAllNodes(hasText(term, substring = true, ignoreCase = false)).assertCountEquals(0)
+        }
     }
 }

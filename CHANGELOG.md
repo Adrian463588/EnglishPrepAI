@@ -2,11 +2,11 @@
 
 ## Unreleased — Exam Mate
 
-- Added 12 attributed QuALITY reading items to three optional offline packs and a reproducible ingestion script.
-- Split the Android app into shared core and Home, Exam and Review feature libraries.
-- Added fixed-section timing for new simulations, preserved per-attempt Listening playback history, and made submission atomic.
-- Simplified learner copy, made the Reading layout adapt to wide screens, and expanded review with answer keys, rubric criteria and transcripts.
-- Added JUnit 5 timing tests, a Room migration test, and a connected Compose reading journey. See the [sprint evidence](specs/012-exam-mate/acceptance.md).
+- Added 12 attributed QuALITY reading items to three optional offline packs and a reproducible ingestion script (`scripts/ingest_datasets.py`).
+- Split the Android app into shared core (`:core:model`, `:core:database`, `:core:data`, `:core:media`, `:core:designsystem`) and `:feature:home`, `:feature:exam`, and `:feature:review` libraries.
+- Added fixed-section timing for new simulations, preserved per-attempt Listening playback history (Room schema `2.json`), and made submission atomic.
+- Scrubbed remaining learner-facing technical/AI jargon across `LearnScreens`, `ProfileScreen` (`Kurangi Animasi`), `ModelManagerScreen`, `ChatScreen`, `GroundedTutorPromptBuilder`, `QuizGradingEngine`, and `WhisperOnnxSpeechEngine`, added `@Immutable` + `kotlinx-collections-immutable` on `:app` UI states, and fixed standalone Dark Mode surface background in `ResponsiveScreenContainer`.
+- Added Roborazzi `1.81.0` 8-screen snapshot baselines (`app/src/test/snapshots/`, `:app:verifyRoborazziDebug`), hardened `ExamMateJourneyTest` state restoration, added `accessibilityAndPassageErgonomicsOnDevice`, and verified `57/57` `:app:testDebugUnitTest`, `2/2` `:core:model:test`, `5/5` `:app:connectedDebugAndroidTest` + live `mobile-mcp` QA (`0` logcat crashes) on `SM-G988B`, `lintDebug` (`0` errors, `81` warnings), R8 `assembleRelease` (`aapt2` verified `0` `INTERNET`/`debuggable`), and `python tools/devsecops_scan.py` (`0` alerts). See the [sprint evidence](specs/012-exam-mate/acceptance.md).
 
 ## 1.2.0 (DevSecOps Signing Hygiene & Secret Scan Fix) - 2026-11-26
 ### Security & DevSecOps (`specs/011-devsecops-signing-hygiene`)

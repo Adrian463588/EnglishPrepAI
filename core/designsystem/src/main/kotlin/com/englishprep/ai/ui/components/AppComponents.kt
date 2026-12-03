@@ -93,16 +93,21 @@ fun ResponsiveScreenContainer(
     maxWidth: Dp = 760.dp,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    Box(
+    Surface(
         modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.TopCenter,
+        color = MaterialTheme.colorScheme.background,
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .widthIn(max = maxWidth),
-            content = content,
-        )
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = maxWidth),
+                content = content,
+            )
+        }
     }
 }
 

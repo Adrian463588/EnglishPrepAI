@@ -248,7 +248,7 @@ fun ChatScreen(
                             )
                             Spacer(modifier = Modifier.height(AppSpacing.xs))
                             Text(
-                                text = "Tanyakan aturan tata bahasa, struktur IELTS Writing, strategi Listening, atau konsep modul apa pun. Jawaban merujuk basis data materi lokal di perangkat.",
+                                text = "Tanyakan aturan tata bahasa, struktur IELTS Writing, strategi Listening, atau konsep modul apa pun. Jawaban merujuk materi belajar yang tersimpan di perangkat.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

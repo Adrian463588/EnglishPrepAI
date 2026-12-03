@@ -47,6 +47,10 @@ def normalize(rows, selection):
                 and row["article"] == article["article"], f"inconsistent attribution: {article_id}")
     require(article["title"].strip() and article["article"].strip()
             and selection["publisher"].strip(), "missing passage or attribution")
+    passage_body = article["article"].strip()
+    first_line, separator, rest = passage_body.partition("\n")
+    if separator and rest.strip() and fingerprint(first_line) == fingerprint(article["title"]):
+        passage_body = rest.lstrip()
     pack_id = f"QUALITY-{exam}-{article_id}-1"
     passage_id = f"{pack_id}-P1"
     questions = {}
@@ -73,20 +77,20 @@ def normalize(rows, selection):
         require(prompt_key not in seen_prompts, f"duplicate question: {question_id}")
         seen_prompts.add(prompt_key)
         items.append(dict(id=f"{pack_id}-{question_id}", section="READING", taskType="CHOICE_SINGLE",
-                          prompt=prompt, options=options, answer="ABCD"[key - 1], explanation=explanation,
+                          prompt=prompt, options=options, answer=options[key - 1], explanation=explanation,
                           rationaleSource=f"QuALITY:{question_id}", difficulty="Unrated", sortIndex=index,
                           passageId=passage_id, license=LICENSE))
     attribution = (
         f"{article['title'].strip()} — {article['author']}, {selection['publisher']}. "
         f"{article['url']} · QuALITY v1.0.1 (Pang et al.), https://nyu-mll.github.io/quality/. "
-        "Plain-text edition, question whitespace trimmed, explanations added. "
+        "Plain-text edition, repeated heading and question whitespace trimmed, explanations added. "
         "CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
     )
     count, minutes = BLUEPRINTS[exam]
     return dict(schemaVersion=1, exam=exam, edition="2026.2", packId=pack_id, title=article["title"].strip(),
                 theme="Latihan Reading", status="SAMPLE", blueprintCount=count, availableCount=len(items),
                 durationMinutes=18, blueprintDurationMinutes=minutes, license=LICENSE, provenance=attribution,
-                passages=[dict(id=passage_id, title=article["title"].strip(), body=article["article"].strip(),
+                passages=[dict(id=passage_id, title=article["title"].strip(), body=passage_body,
                                sourceLicense=LICENSE)], assets=[], items=items)
 
 

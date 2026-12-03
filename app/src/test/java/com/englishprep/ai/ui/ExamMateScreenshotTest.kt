@@ -1,0 +1,362 @@
+package com.englishprep.ai.ui
+
+import android.app.Application
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.Density
+import com.englishprep.ai.domain.engines.AudioPlaybackState
+import com.englishprep.ai.domain.models.ContentPackSummary
+import com.englishprep.ai.domain.models.ExamId
+import com.englishprep.ai.domain.models.ExamMode
+import com.englishprep.ai.domain.models.ExamSection
+import com.englishprep.ai.domain.models.GradingOutcome
+import com.englishprep.ai.domain.models.MediaAssetItem
+import com.englishprep.ai.domain.models.PackStatus
+import com.englishprep.ai.domain.models.PassageItem
+import com.englishprep.ai.domain.models.QuestionItem
+import com.englishprep.ai.domain.models.ScoreEstimate
+import com.englishprep.ai.domain.models.TaskType
+import com.englishprep.ai.ui.components.tabular
+import com.englishprep.ai.ui.feature.exam.ExamScreen
+import com.englishprep.ai.ui.feature.exam.ExamUiState
+import com.englishprep.ai.ui.feature.home.HomeScreen
+import com.englishprep.ai.ui.feature.home.HomeUiState
+import com.englishprep.ai.ui.feature.practice.PracticeScreen
+import com.englishprep.ai.ui.feature.practice.PracticeUiState
+import com.englishprep.ai.ui.feature.results.QuestionReviewRow
+import com.englishprep.ai.ui.feature.results.ResultsScreen
+import com.englishprep.ai.ui.feature.results.ResultsUiState
+import com.englishprep.ai.ui.theme.EnglishPrepTheme
+import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.collections.immutable.persistentListOf
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = Application::class, sdk = [34])
+class ExamMateScreenshotTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun home_light_compact() {
+        capture("home_light_compact") {
+            EnglishPrepTheme(darkTheme = false, reduceMotion = true) {
+                SampleHome()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun home_dark_compact() {
+        capture("home_dark_compact") {
+            EnglishPrepTheme(darkTheme = true, reduceMotion = true) {
+                SampleHome()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp")
+    fun practice_light_compact() {
+        capture("practice_light_compact") {
+            EnglishPrepTheme(darkTheme = false, reduceMotion = true) {
+                PracticeScreen(
+                    state = PracticeUiState(
+                        isLoading = false,
+                        selectedExam = ExamId.ITP_L1,
+                        packs = persistentListOf(
+                            samplePack("ITP-L1-01", "ITP Paket 1 — Campus Routines & Natural Systems", PackStatus.READY, 140, 115, false),
+                            samplePack("QUALITY-ITP_L1-99905-1", "Going off track", PackStatus.SAMPLE, 4, 18, true),
+                        ),
+                    ),
+                    onStartPractice = {},
+                    onStartStrict = {},
+                    onDismissMessage = {},
+                )
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun exam_reading_light_compact() {
+        capture("exam_reading_light_compact") {
+            EnglishPrepTheme(darkTheme = false, reduceMotion = true) {
+                SampleReadingExam()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h720dp")
+    fun exam_reading_expanded_tablet() {
+        capture("exam_reading_expanded_tablet") {
+            EnglishPrepTheme(darkTheme = false, reduceMotion = true) {
+                SampleReadingExam()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun exam_reading_font200() {
+        capture("exam_reading_font200") {
+            val baseDensity = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(baseDensity.density, 2.0f)) {
+                EnglishPrepTheme(darkTheme = false, reduceMotion = true) {
+                    SampleReadingExam()
+                }
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp")
+    fun exam_listening_dark() {
+        val asset = MediaAssetItem(
+            id = "AST-L1",
+            packId = "ITP-L1-01",
+            relativePathOrUri = "asset://audio/ITP01-A01.wav",
+            kind = "AUDIO",
+            sha256 = "abc",
+            byteSize = 1024L,
+            durationMs = 11_000L,
+            caption = "Conversation about laboratory schedule",
+        )
+        val q = QuestionItem(
+            id = "Q-L1",
+            packId = "ITP-L1-01",
+            section = ExamSection.LISTENING,
+            taskType = TaskType.CHOICE_SINGLE,
+            prompt = "What will the two students likely do before the lab closes?",
+            options = listOf(
+                "Submit their preliminary report",
+                "Calibrate the spectrometer",
+                "Schedule an afternoon review",
+                "Collect spare safety goggles",
+            ),
+            answer = "Calibrate the spectrometer",
+            explanation = "Both speakers agree the optical bench needs calibration first.",
+            rationaleSource = "ITP-MOD-01",
+            audioAssetId = "AST-L1",
+        )
+        capture("exam_listening_dark") {
+            EnglishPrepTheme(darkTheme = true, reduceMotion = true) {
+                SampleExam(
+                    state = ExamUiState(
+                        isLoading = false,
+                        examId = ExamId.ITP_L1,
+                        mode = ExamMode.PRACTICE,
+                        questions = persistentListOf(q, q.copy(id = "Q-L2")),
+                        assets = mapOf("AST-L1" to asset),
+                        answers = mapOf("Q-L1" to "Calibrate the spectrometer"),
+                        audioState = AudioPlaybackState(
+                            currentTitle = "Part A • Short Conversation",
+                            isPlaying = false,
+                            positionMs = 4_000L,
+                            durationMs = 11_000L,
+                            assetPath = "asset://audio/ITP01-A01.wav",
+                        ),
+                    ),
+                    timerLabel = "34:52",
+                )
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp")
+    fun results_review_dark() {
+        val q1 = QuestionItem(
+            id = "Q1",
+            packId = "QUALITY-ITP_L1-99905-1",
+            section = ExamSection.READING,
+            taskType = TaskType.CHOICE_SINGLE,
+            prompt = "What did Britain decide to build instead of a maglev track?",
+            options = listOf("A conventional high-speed rail", "An atmospheric railway"),
+            answer = "A conventional high-speed rail",
+            explanation = "The closing discussion gives Britain's response as investment in conventional high-speed rail.",
+            rationaleSource = "QuALITY:99905_q1",
+        )
+        val q2 = q1.copy(
+            id = "Q2",
+            prompt = "How did Andy Jones end up with a Maglev car?",
+            answer = "He purchased it online",
+            explanation = "The article describes Jones finding the old railcar for sale on eBay.",
+        )
+        capture("results_review_dark") {
+            EnglishPrepTheme(darkTheme = true, reduceMotion = true) {
+                ResultsScreen(
+                    state = ResultsUiState(
+                        isLoading = false,
+                        sessionTitle = "Going off track",
+                        examId = ExamId.ITP_L1,
+                        overallEstimate = ScoreEstimate(
+                            examId = ExamId.ITP_L1,
+                            rawCorrect = 1,
+                            rawTotal = 4,
+                            skippedCount = 2,
+                            accuracyPercent = 25,
+                            primaryEstimateLabel = "1 dari 4 benar (25%)",
+                            secondaryNote = "Hasil latihan TOEFL ITP. Skala resmi ETS 310–677.",
+                        ),
+                        sectionSummaries = listOf("Reading" to "1/4 (25%)"),
+                        rows = listOf(
+                            QuestionReviewRow(q1, "A conventional high-speed rail", GradingOutcome.Objective(true, false, 1, 1, "A conventional high-speed rail", "Benar")),
+                            QuestionReviewRow(q2, "", GradingOutcome.Objective(false, true, 0, 1, "", "Belum dijawab")),
+                        ),
+                        wrongQuestionIds = listOf("Q2"),
+                    ),
+                    onBackHome = {},
+                    onOpenModule = {},
+                    onRetryMistakes = {},
+                )
+            }
+        }
+    }
+
+    private fun capture(name: String, content: @Composable () -> Unit) {
+        composeRule.setContent(content)
+        composeRule.onRoot().captureRoboImage(filePath = "src/test/snapshots/$name.png")
+    }
+
+    @Composable
+    private fun SampleHome() {
+        HomeScreen(
+            state = HomeUiState(
+                isLoading = false,
+                selectedExam = ExamId.ITP_L1,
+                activeSessionId = "SES-1",
+                activeSessionTitle = "ITP Paket 1 — Campus Routines & Natural Systems",
+                activeSessionAnsweredCount = 35,
+                activeSessionTotalCount = 140,
+                averageAccuracyPercent = 78,
+                completedSessionCount = 2,
+            ),
+            onOpenSwitcher = {},
+            onDismissSwitcher = {},
+            onSelectExam = {},
+            onPrimaryAction = {},
+            onOpenModule = {},
+            onOpenPractice = {},
+            onOpenChat = {},
+            onOpenProfileAi = {},
+        )
+    }
+
+    @Composable
+    private fun SampleReadingExam() {
+        val passage = PassageItem(
+            id = "PAS-99905",
+            packId = "QUALITY-ITP_L1-99905-1",
+            title = "Going off track",
+            body = "The story of Britain's first magnetic levitation trains starts in the 1960s, when engineers " +
+                "tested experimental linear induction motors along test tracks in the East Midlands.\n\n" +
+                "Decades later, municipal planners turned back toward conventional high-speed rail corridors " +
+                "because existing urban junctions could be upgraded incrementally.",
+        )
+        val q = QuestionItem(
+            id = "Q-R1",
+            packId = "QUALITY-ITP_L1-99905-1",
+            section = ExamSection.READING,
+            taskType = TaskType.CHOICE_SINGLE,
+            prompt = "What did Britain decide to build instead of a maglev track?",
+            options = listOf(
+                "A conventional high-speed rail",
+                "An atmospheric railway",
+                "A suburban monorail loop",
+                "More regional airports",
+            ),
+            answer = "A conventional high-speed rail",
+            explanation = "The passage notes a pivot back to conventional high-speed rail corridors.",
+            rationaleSource = "QuALITY:99905_q1",
+            passageId = "PAS-99905",
+        )
+        SampleExam(
+            state = ExamUiState(
+                isLoading = false,
+                examId = ExamId.ITP_L1,
+                mode = ExamMode.PRACTICE,
+                questions = persistentListOf(q, q.copy(id = "Q-R2")),
+                passages = mapOf("PAS-99905" to passage),
+                answers = mapOf("Q-R1" to "A conventional high-speed rail"),
+            ),
+            timerLabel = "17:45",
+        )
+    }
+
+    @Composable
+    private fun SampleExam(state: ExamUiState, timerLabel: String) {
+        ExamScreen(
+            state = state,
+            onBack = {},
+            onSelectAnswer = { _, _ -> },
+            onToggleMulti = { _, _ -> },
+            onSetMatching = { _, _, _ -> },
+            onAppendSequence = { _, _ -> },
+            onRemoveLastSequence = {},
+            onToggleFlag = {},
+            onCheckPractice = {},
+            onEvaluateSubjective = {},
+            onStartPrepCountdown = {},
+            onStartRecording = { false },
+            onStopRecording = {},
+            onPlayOwnRecording = {},
+            onSpeakTts = {},
+            onNext = {},
+            onPrev = {},
+            onGoTo = {},
+            onSetNavigator = {},
+            onSetPassageSheet = {},
+            onToggleAudio = {},
+            onReplayAudio = {},
+            onSeekAudio = {},
+            onSetAudioSpeed = {},
+            onSubmit = {},
+            timer = {
+                Text(
+                    text = timerLabel,
+                    style = MaterialTheme.typography.titleMedium.tabular(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
+        )
+    }
+
+    private fun samplePack(
+        id: String,
+        title: String,
+        status: PackStatus,
+        count: Int,
+        minutes: Int,
+        supplemental: Boolean,
+    ) = ContentPackSummary(
+        packId = id,
+        examId = ExamId.ITP_L1,
+        edition = "2026.2",
+        title = title,
+        theme = if (supplemental) "Latihan Reading" else "Campus dialogues, passive solar & clause grammar",
+        status = status,
+        blueprintCount = if (supplemental) 140 else count,
+        availableCount = count,
+        durationMinutes = minutes,
+        blueprintDurationMinutes = 115,
+        license = if (supplemental) "CC BY 4.0" else "Original",
+        provenance = if (supplemental) "Christopher Beanland / QuALITY (CC BY 4.0)" else "Original",
+        audioBytes = if (supplemental) 0L else 4_200_000L,
+    )
+}

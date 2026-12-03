@@ -1,5 +1,6 @@
 package com.englishprep.ai.ui.feature.chat
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,6 +15,9 @@ import com.englishprep.ai.domain.repositories.AiAndImportRepository
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,10 +31,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@Immutable
 data class ChatUiState(
     val selectedExam: ExamId = ExamId.ITP_L1,
     val threadId: String? = null,
-    val messages: List<ChatMessageEntity> = emptyList(),
+    val messages: ImmutableList<ChatMessageEntity> = persistentListOf(),
     val streamingReply: String = "",
     val isGenerating: Boolean = false,
     val llmState: LlmModelState = LlmModelState.Unloaded,
@@ -74,7 +79,7 @@ class ChatViewModel @Inject constructor(
         ChatUiState(
             selectedExam = settings.selectedExam,
             threadId = activeThreadId.value,
-            messages = msgs,
+            messages = msgs.toPersistentList(),
             streamingReply = stream,
             isGenerating = isGen,
             llmState = llm,

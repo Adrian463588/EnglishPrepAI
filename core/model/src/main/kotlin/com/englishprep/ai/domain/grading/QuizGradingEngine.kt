@@ -173,7 +173,7 @@ class QuizGradingEngine @Inject constructor() {
             val pct = ((metrics.overlapRatioWithReference ?: 0.0) * 100).toInt()
             "Kemiripan transkrip lokal: $pct% terhadap teks acuan (estimasi non-resmi)."
         } else if (hasAudioRecording) {
-            "Rekaman Listen & Repeat tersimpan; aktifkan Whisper ONNX untuk transkrip otomatis atau edit manual."
+            "Rekaman Listen & Repeat tersimpan; aktifkan transkrip otomatis di Profil atau edit catatan secara manual."
         } else {
             "Belum ada rekaman suara."
         }

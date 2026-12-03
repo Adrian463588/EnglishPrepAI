@@ -214,7 +214,7 @@ fun ProfileScreen(
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
                 ToggleRow("Perbesar Skala Teks Bacaan", state.settings.fontScaleBoost, onToggleFontBoost)
-                ToggleRow("Kurangi Animasi (Reduce Motion)", state.settings.reduceMotion, onToggleReduceMotion)
+                ToggleRow("Kurangi Animasi", state.settings.reduceMotion, onToggleReduceMotion)
                 ToggleRow("Getar Haptik Saat Selesai", state.settings.hapticsEnabled, onToggleHaptics)
                 ToggleRow("Pengingat Belajar Harian (Lokal)", state.settings.reminderEnabled, onToggleReminder)
             }
@@ -305,7 +305,7 @@ fun ProfileScreen(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
                 PreferenceRow(
                     title = "Lihat Lisensi Open-Source & Pihak Ketiga",
-                    subtitle = "1.725 butir READY, OER PDF & audio orisinal • Skor non-resmi",
+                    subtitle = "1.725 soal latihan, bacaan referensi & audio lokal • Skor latihan non-resmi",
                     onClick = { showOssLicenses = true },
                 )
             }

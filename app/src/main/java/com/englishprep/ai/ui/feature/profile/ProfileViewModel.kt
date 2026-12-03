@@ -2,6 +2,7 @@ package com.englishprep.ai.ui.feature.profile
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.englishprep.ai.data.datastore.AppLanguage
@@ -21,6 +22,9 @@ import com.englishprep.ai.domain.security.SecurityPosture
 import com.englishprep.ai.domain.security.SecurityPostureInspector
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -31,10 +35,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
+@Immutable
 data class ProfileUiState(
     val settings: UserSettings = UserSettings(),
-    val installedModels: List<ModelInstallEntity> = emptyList(),
-    val importJobs: List<ImportJobEntity> = emptyList(),
+    val installedModels: ImmutableList<ModelInstallEntity> = persistentListOf(),
+    val importJobs: ImmutableList<ImportJobEntity> = persistentListOf(),
     val llmState: LlmModelState = LlmModelState.Unloaded,
     val sttState: SttModelState = SttModelState.Unloaded,
     val securityPosture: SecurityPosture? = null,
@@ -73,8 +78,8 @@ class ProfileViewModel @Inject constructor(
     ) { settings, models, jobs, (llm, stt), (isBusy, msg, sec) ->
         ProfileUiState(
             settings = settings,
-            installedModels = models,
-            importJobs = jobs,
+            installedModels = models.toPersistentList(),
+            importJobs = jobs.toPersistentList(),
             llmState = llm,
             sttState = stt,
             securityPosture = sec,

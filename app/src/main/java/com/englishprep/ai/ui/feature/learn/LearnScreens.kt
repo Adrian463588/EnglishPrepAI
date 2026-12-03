@@ -167,7 +167,7 @@ fun LearnScreen(
                                 FilterChip(
                                     selected = state.materialBankOnly,
                                     onClick = onSelectMaterialBank,
-                                    label = { Text("Bacaan OER (${state.materialBankEntries.size})") },
+                                    label = { Text("Bacaan Referensi (${state.materialBankEntries.size})") },
                                     modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
                                 )
                             }

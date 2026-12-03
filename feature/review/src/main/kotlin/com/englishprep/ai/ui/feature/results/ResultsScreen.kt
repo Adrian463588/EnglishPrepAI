@@ -230,7 +230,11 @@ fun ResultsScreen(
                     val objective = row.outcome as? GradingOutcome.Objective
                     val isCorrect = objective?.isCorrect == true
                     val statusMsg = when (val out = row.outcome) {
-                        is GradingOutcome.Objective -> out.feedbackMessage
+                        is GradingOutcome.Objective -> when {
+                            out.isSkipped -> "Belum dijawab"
+                            out.isCorrect -> "Benar"
+                            else -> "Kurang tepat"
+                        }
                         is GradingOutcome.SubjectivePending -> out.feedbackMessage
                     }
                     val tintColor = when {
@@ -264,12 +268,14 @@ fun ResultsScreen(
                             )
                         }
                         Text(text = q.prompt, style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            text = "Jawaban Anda: ${q.displayAnswer(row.userAnswer)}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        if (objective != null) {
+                        if (row.userAnswer.isNotBlank()) {
+                            Text(
+                                text = "Jawaban Anda: ${q.displayAnswer(row.userAnswer)}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (objective != null && !objective.isCorrect) {
                             Text("Kunci jawaban: ${q.displayAnswer(q.answer.ifBlank {
                                 q.acceptedAnswers.joinToString(" / ")
                             })}", style = MaterialTheme.typography.bodyMedium)
