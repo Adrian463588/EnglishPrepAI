@@ -146,7 +146,7 @@ class ChatViewModel @Inject constructor(
                 }.onFailure { err ->
                     if (full.isEmpty()) {
                         full.append(promptBuilder.buildFallbackOfflineReply(exam, query, snippets))
-                        full.append("\n(Info runtime: ${err.message})")
+                        full.append("\nTutor belum dapat melanjutkan jawaban. Coba lagi.")
                     }
                 }
                 val finalAnswer = full.toString().ifBlank {

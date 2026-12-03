@@ -4,7 +4,6 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,7 +20,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -108,7 +106,7 @@ fun ModelManagerScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Model AI Offline") },
+                title = { Text("Tutor dan transkrip") },
                 navigationIcon = {
                     IconButton(
                         onClick = onBack,
@@ -147,19 +145,19 @@ fun ModelManagerScreen(
                 item {
                     SectionHeading(text = "Terpasang")
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    val llmText = when (val l = state.llmState) {
-                        is LlmModelState.Ready -> "Gemma 4 aktif: ${l.modelName}"
-                        is LlmModelState.Loading -> "Memuat ${l.modelName}..."
-                        is LlmModelState.Error -> l.message
-                        LlmModelState.Unloaded -> "LLM belum dimuat (FTS offline aktif)"
+                    val llmText = when (state.llmState) {
+                        is LlmModelState.Ready -> "Tutor siap digunakan"
+                        is LlmModelState.Loading -> "Menyiapkan tutor…"
+                        is LlmModelState.Error -> "Tutor belum dapat dibuka"
+                        LlmModelState.Unloaded -> "Pencarian materi tersedia"
                     }
-                    val sttText = when (val s = state.sttState) {
-                        is SttModelState.Ready -> "Whisper STT aktif: ${s.modelName}"
-                        is SttModelState.Error -> s.message
-                        SttModelState.Unloaded -> "Whisper STT belum dimuat"
+                    val sttText = when (state.sttState) {
+                        is SttModelState.Ready -> "Transkrip otomatis tersedia"
+                        is SttModelState.Error -> "Transkrip belum dapat dibuka"
+                        SttModelState.Unloaded -> "Transkrip otomatis belum terpasang"
                     }
                     OfflineModelState(
-                        modelLabel = "Status Runtime Lokal",
+                        modelLabel = "Ketersediaan",
                         isReady = state.llmState is LlmModelState.Ready || state.sttState is SttModelState.Ready,
                         detail = "$llmText\n$sttText",
                     )
@@ -178,13 +176,13 @@ fun ModelManagerScreen(
                 item {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    SectionHeading(text = "Model yang Tersedia")
+                    SectionHeading(text = "Pilihan unduhan")
                 }
 
                 items(HuggingFaceCatalog.recommendedModels, key = { it.id }) { entry ->
                     val shortHint = when (entry.id) {
                         "HF-GEMMA4-E2B" -> "Direkomendasikan untuk mayoritas perangkat • ${entry.minDiskGb}"
-                        "HF-GEMMA4-E4B" -> "Untuk perangkat RAM besar • ${entry.minDiskGb}"
+                        "HF-GEMMA4-E4B" -> "Untuk perangkat dengan memori lebih besar • ${entry.minDiskGb}"
                         else -> "Transkripsi Speaking offline • ${entry.minDiskGb}"
                     }
                     PreferenceRow(
@@ -206,7 +204,7 @@ fun ModelManagerScreen(
                 item {
                     Spacer(modifier = Modifier.height(AppSpacing.xs))
                     AppButton(
-                        text = "Impor model dari perangkat",
+                        text = "Pilih berkas dari perangkat",
                         onClick = { showImportPickerDialog = true },
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -223,9 +221,8 @@ fun ModelManagerScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
                     Text(text = entry.notes, style = MaterialTheme.typography.bodyMedium)
                     Spacer(modifier = Modifier.height(AppSpacing.xs))
-                    Text(text = "Runtime: ${entry.runtime}", style = MaterialTheme.typography.labelMedium)
                     Text(text = "Berkas: ${entry.expectedFiles}", style = MaterialTheme.typography.labelMedium)
-                    Text(text = "Penyimpanan: ${entry.minDiskGb} • RAM: ${entry.minRamGb}", style = MaterialTheme.typography.labelMedium)
+                    Text(text = "Penyimpanan: ${entry.minDiskGb} · Memori: ${entry.minRamGb}", style = MaterialTheme.typography.labelMedium)
                 }
             },
             confirmButton = {
@@ -247,7 +244,7 @@ fun ModelManagerScreen(
     if (showImportPickerDialog) {
         AlertDialog(
             onDismissRequest = { showImportPickerDialog = false },
-            title = { Text("Pilih Jenis Model (SAF)") },
+            title = { Text("Pilih jenis berkas") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
                     Surface(
@@ -262,8 +259,8 @@ fun ModelManagerScreen(
                             },
                     ) {
                         Column(modifier = Modifier.padding(AppSpacing.md)) {
-                            Text("Gemma 4 (.litertlm)", style = MaterialTheme.typography.titleSmall)
-                            Text("Pilih satu berkas model Chatbot & Coach", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Asisten belajar", style = MaterialTheme.typography.titleSmall)
+                            Text("Pilih satu berkas unduhan tutor", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     Surface(
@@ -278,8 +275,8 @@ fun ModelManagerScreen(
                             },
                     ) {
                         Column(modifier = Modifier.padding(AppSpacing.md)) {
-                            Text("Folder Whisper ONNX", style = MaterialTheme.typography.titleSmall)
-                            Text("Pilih folder encoder/decoder/vocab untuk Speaking", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Transkrip Speaking", style = MaterialTheme.typography.titleSmall)
+                            Text("Pilih folder unduhan transkrip", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -298,7 +295,6 @@ private fun InstalledModelRow(
     onActivate: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    var showTechDetails by remember { mutableStateOf(false) }
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = AppSpacing.xs)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -322,33 +318,6 @@ private fun InstalledModelRow(
                     onClick = onDelete,
                     modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
                 ) { Text("Hapus", color = MaterialTheme.colorScheme.error) }
-            }
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .defaultMinSize(minHeight = AppSpacing.minTouchTarget)
-                .clickable { showTechDetails = !showTechDetails },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = if (showTechDetails) "Sembunyikan detail teknis" else "Detail teknis",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Spacer(modifier = Modifier.width(AppSpacing.xs))
-            Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-        }
-        AnimatedVisibility(visible = showTechDetails) {
-            Column(
-                modifier = Modifier.padding(bottom = AppSpacing.sm),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text("Runtime: ${model.runtime} • Format: ${model.format}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("Keluarga: ${model.family} (${model.modelVariant})", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (model.sha256.isNotBlank()) {
-                    Text("SHA-256: ${model.sha256.take(16)}…", style = MaterialTheme.typography.labelSmall.tabular(), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
             }
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))

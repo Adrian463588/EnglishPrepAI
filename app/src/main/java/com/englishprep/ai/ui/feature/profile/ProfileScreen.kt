@@ -175,7 +175,7 @@ fun ProfileScreen(
                     InlineFeedback(
                         visible = true,
                         isSuccess = state.errorBanner == null,
-                        title = if (state.errorBanner == null) "Informasi" else "Peringatan SAF / Model",
+                        title = if (state.errorBanner == null) "Informasi" else "Berkas belum siap",
                         body = state.errorBanner ?: state.statusBanner.orEmpty(),
                         actionLabel = "Tutup",
                         onAction = onDismissBanner,
@@ -226,7 +226,7 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.height(AppSpacing.xs))
                 PreferenceRow(
                     title = "Paket Soal & Audio",
-                    subtitle = "15 paket siap (1.725 butir) • Impor JSON/ZIP via SAF",
+                    subtitle = "Tambahkan paket dari penyimpanan perangkat",
                     onClick = onImportPack,
                     trailing = {
                         Text(
@@ -241,32 +241,32 @@ fun ProfileScreen(
             item {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
-                SectionHeading(text = "AI Offline")
+                SectionHeading(text = "Tutor dan transkrip")
                 Spacer(modifier = Modifier.height(AppSpacing.xs))
                 val aiSummary = when (val llm = state.llmState) {
-                    is LlmModelState.Ready -> "Gemma 4 aktif: ${llm.modelName}"
-                    is LlmModelState.Loading -> "Memuat ${llm.modelName}..."
-                    is LlmModelState.Error -> llm.message
+                    is LlmModelState.Ready -> "Tutor siap digunakan"
+                    is LlmModelState.Loading -> "Menyiapkan tutor…"
+                    is LlmModelState.Error -> "Periksa pengaturan tutor"
                     LlmModelState.Unloaded -> if (state.sttState is SttModelState.Ready) {
-                        "Whisper STT aktif • LLM belum dimuat"
+                        "Transkrip otomatis tersedia"
                     } else {
-                        "Belum ada model terpasang • FTS offline aktif"
+                        "Pencarian materi tersedia"
                     }
                 }
                 PreferenceRow(
-                    title = "Kelola Model AI",
+                    title = "Atur tutor dan transkrip",
                     subtitle = aiSummary,
                     onClick = onOpenModelManager,
                 )
                 state.securityPosture?.let { posture ->
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
                     val modeLabel = if (posture.r8ExpectedOnRelease) {
-                        "Mode Release (R8/ProGuard Aktif)"
+                        "Aplikasi distribusi"
                     } else {
-                        "Mode Debug (QA Lokal)"
+                        "Aplikasi uji coba"
                     }
                     PreferenceRow(
-                        title = "Keamanan & Integritas R8",
+                        title = "Keamanan aplikasi",
                         subtitle = modeLabel,
                         onClick = { showSecurityDialog = true },
                     )
@@ -280,13 +280,13 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.height(AppSpacing.xs))
                 PreferenceRow(
                     title = "Ekspor Cadangan Data",
-                    subtitle = "Simpan riwayat & progres belajar lokal (JSON)",
+                    subtitle = "Simpan riwayat dan progres sebagai cadangan",
                     onClick = onExportBackup,
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
                 PreferenceRow(
                     title = "Pulihkan Cadangan Data",
-                    subtitle = "Muat ulang dari berkas cadangan JSON",
+                    subtitle = "Muat ulang riwayat dari cadangan",
                     onClick = onRestoreBackup,
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
@@ -375,26 +375,19 @@ fun ProfileScreen(
     if (showSecurityDialog) {
         val posture = state.securityPosture
         if (posture != null) {
-            val sigShort = if (posture.signingSha256.length >= 16) {
-                "${posture.signingSha256.take(8)}…${posture.signingSha256.takeLast(8)}"
-            } else {
-                posture.signingSha256.ifEmpty { "Tidak tersedia" }
-            }
             val sigStatus = when (posture.signatureMatchesExpected) {
-                true -> "Cocok dengan release key"
-                false -> "Peringatan: tidak cocok"
-                null -> "Sertifikat lokal aktif ($sigShort)"
+                true -> "Tanda tangan aplikasi cocok."
+                false -> "Tanda tangan aplikasi berbeda dari yang diharapkan."
+                null -> "Tanda tangan aplikasi belum dibandingkan."
             }
             AlertDialog(
                 onDismissRequest = { showSecurityDialog = false },
-                title = { Text("Keamanan & Integritas R8") },
+                title = { Text("Keamanan aplikasi") },
                 text = {
                     Text(
-                        text = (if (posture.r8ExpectedOnRelease) "Mode Release (R8/ProGuard Aktif)\n" else "Mode Debug (QA Lokal)\n") +
-                            "Signature SHA-256: $sigStatus\n" +
-                            "Backup OS (allowBackup): ${if (posture.allowBackupEnabled) "Aktif" else "Nonaktif"}\n" +
-                            "Debugger: ${if (posture.isDebuggerAttached) "Terpasang" else "Tidak"}" +
-                            if (posture.advisoryWarnings.isNotEmpty()) "\nCatatan: ${posture.advisoryWarnings.joinToString(" • ")}" else "",
+                        text = (if (posture.r8ExpectedOnRelease) "Aplikasi distribusi\n" else "Aplikasi uji coba\n") +
+                            "$sigStatus\n" +
+                            if (posture.allowBackupEnabled) "Cadangan sistem aktif." else "Cadangan sistem nonaktif.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 },
@@ -411,7 +404,7 @@ fun ProfileScreen(
             title = { Text("Lisensi Open-Source & Atribusi") },
             text = {
                 Text(
-                    text = "Seluruh 30 modul, 15 paket tryout penuh (1.725 butir READY), kutipan OER Bank Materi PDF, dan 390 audio WAV IMA-ADPCM adalah konten belajar orisinal atau OER CC-BY/Public Domain. Skor mentah & umpan balik AI lokal bukan nilai resmi.\n\n" +
+                    text = "Materi mencakup latihan orisinal dan sumber berlisensi terbuka. Lihat sumber pada paket bacaan QuALITY. Hasil latihan berlaku untuk pembelajaran mandiri.\n\n" +
                         "• AndroidX Jetpack Compose, Material 3, Room, DataStore, WorkManager, Navigation, Hilt (Apache-2.0)\n" +
                         "• AndroidX Media3 ExoPlayer 1.5.1 (Apache-2.0)\n" +
                         "• Kotlin Standard Library, Coroutines, Serialization (Apache-2.0)\n" +
@@ -433,7 +426,7 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
             title = { Text("Hapus seluruh riwayat belajar?") },
-            text = { Text("Riwayat sesi ujian, skor, progres modul, dan percakapan Tutor AI akan dihapus permanen dari perangkat.") },
+            text = { Text("Riwayat sesi ujian, skor, progres modul, dan percakapan tutor akan dihapus permanen dari perangkat.") },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteConfirm = false

@@ -80,11 +80,11 @@ fun ChatScreen(
     modifier: Modifier = Modifier,
 ) {
     val llmUnloaded = state.llmState !is LlmModelState.Ready
-    val modelStatusLabel = when (val llm = state.llmState) {
-        is LlmModelState.Ready -> "Gemma 4: ${llm.modelName}"
-        is LlmModelState.Loading -> "Memuat ${llm.modelName}..."
-        is LlmModelState.Error -> "Model offline error • Kelola"
-        LlmModelState.Unloaded -> "Mode FTS aktif • Kelola model"
+    val modelStatusLabel = when (state.llmState) {
+        is LlmModelState.Ready -> "Siap digunakan tanpa internet"
+        is LlmModelState.Loading -> "Menyiapkan tutor…"
+        is LlmModelState.Error -> "Buka pengaturan tutor"
+        LlmModelState.Unloaded -> "Cari materi di perangkat"
     }
 
     Scaffold(
@@ -101,7 +101,7 @@ fun ChatScreen(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
-                            text = "Tutor AI",
+                            text = "Tutor belajar",
                             style = MaterialTheme.typography.titleMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -159,7 +159,7 @@ fun ChatScreen(
                             placeholder = {
                                 Text(
                                     if (state.strictMockActive) {
-                                        "Tutor dikunci selama Simulasi Strict aktif"
+                                        "Tutor tersedia setelah simulasi selesai"
                                     } else {
                                         "Tanya materi ${state.selectedExam.title}..."
                                     },
@@ -174,7 +174,7 @@ fun ChatScreen(
                                 onClick = onCancel,
                                 modifier = Modifier.defaultMinSize(minWidth = AppSpacing.minTouchTarget, minHeight = AppSpacing.minTouchTarget),
                             ) {
-                                Icon(Icons.Default.Stop, contentDescription = "Hentikan jawaban AI", tint = MaterialTheme.colorScheme.error)
+                                Icon(Icons.Default.Stop, contentDescription = "Hentikan jawaban", tint = MaterialTheme.colorScheme.error)
                             }
                         } else {
                             IconButton(
@@ -222,12 +222,12 @@ fun ChatScreen(
                         ) {
                             Column(modifier = Modifier.padding(AppSpacing.md)) {
                                 Text(
-                                    text = "Mode Simulasi Strict Sedang Aktif",
+                                    text = "Simulasi sedang berjalan",
                                     style = MaterialTheme.typography.titleMedium,
                                 )
                                 Spacer(modifier = Modifier.height(AppSpacing.xs))
                                 Text(
-                                    text = "Tutor AI dinonaktifkan sementara selama simulasi Strict berlangsung.",
+                                    text = "Lanjutkan simulasi sebelum membuka tutor.",
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
                             }

@@ -58,9 +58,13 @@ class AssetSeederAndFtsTest {
             val modules = catalogRepo.observeModules(exam).first()
             val packs = catalogRepo.observePacks(exam).first()
             assertEquals("Expected 10 modules for $exam", 10, modules.size)
-            assertEquals("Expected 5 packs for $exam", 5, packs.size)
+            assertEquals("Expected 6 packs for $exam", 6, packs.size)
+            val supplemental = packs.single { it.isSupplementalReading }
+            assertEquals(PackStatus.SAMPLE, supplemental.status)
+            assertEquals(4, catalogRepo.loadPackBundle(supplemental.packId)!!.questions.size)
+            assertTrue(supplemental.provenance.contains("CC BY 4.0"))
             val expectedCount = expectedPackSize.getValue(exam)
-            packs.forEach { pack ->
+            packs.filterNot { it.isSupplementalReading }.forEach { pack ->
                 assertEquals(PackStatus.READY, pack.status)
                 assertEquals(expectedCount, pack.availableCount)
                 val bundle = catalogRepo.loadPackBundle(pack.packId)!!

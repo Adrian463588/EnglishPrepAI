@@ -1,0 +1,53 @@
+package com.englishprep.ai.data.room
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+
+@Database(
+    entities = [
+        ExamProfileEntity::class,
+        CourseModuleEntity::class,
+        CurriculumFtsEntity::class,
+        ContentPackEntity::class,
+        PassageEntity::class,
+        MediaAssetEntity::class,
+        QuestionEntity::class,
+        QuestionOptionEntity::class,
+        ExamSessionEntity::class,
+        StrictAudioPlayEntity::class,
+        UserAnswerEntity::class,
+        EvaluationEntity::class,
+        StudyProgressEntity::class,
+        ChatThreadEntity::class,
+        ChatMessageEntity::class,
+        ModelInstallEntity::class,
+        SpeechRecordingEntity::class,
+        ImportJobEntity::class,
+    ],
+    version = 2,
+    exportSchema = true,
+)
+abstract class EnglishPrepDatabase : RoomDatabase() {
+    abstract fun catalogDao(): CatalogDao
+    abstract fun sessionDao(): SessionDao
+    abstract fun chatAndModelDao(): ChatAndModelDao
+
+    companion object {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS strict_audio_plays (
+                        sessionId TEXT NOT NULL,
+                        assetId TEXT NOT NULL,
+                        PRIMARY KEY (sessionId, assetId),
+                        FOREIGN KEY (sessionId) REFERENCES exam_sessions(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                    """.trimIndent(),
+                )
+            }
+        }
+    }
+}

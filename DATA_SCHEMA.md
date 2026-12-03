@@ -1,5 +1,5 @@
 # DATA_SCHEMA.md — Room entities, JSON content and migration rules
-Version 1 (design specification; not implemented). Primary keys UUID/opaque strings; use enums stored as validated strings; all timestamps UTC epoch millis. Foreign keys indexed; unique (examId, packId) and (sessionId, itemId).
+The exported Room schema is authoritative for storage. Version 2 adds playback history for timed simulations. Primary keys are opaque strings. Enums persist as strings and timestamps use UTC epoch milliseconds.
 
 ## Entity definitions
 ExamProfile: id PK [ITP_L1, IBT_2026, IELTS_ACADEMIC]; name, edition, scoringPolicyVersion, formatReferenceUrl.
@@ -9,7 +9,8 @@ Question: id PK, packId FK, moduleId nullable, section, taskType, prompt, passag
 QuestionOption: id PK, questionId FK, label, text, sortIndex. Use only where applicable.
 Passage: id PK, packId FK, title, body, sourceLicense, readingOrder.
 MediaAsset: id PK, packId FK, relativePathOrUri, kind [AUDIO, IMAGE, TRANSCRIPT], sha256, byteSize, durationMs nullable, caption, license.
-ExamSession: id PK, examId FK, packId nullable, mode [PRACTICE, STRICT], startAt, deadlineAt nullable, endAt nullable, lastSavedAt, state [ACTIVE, SUBMITTED, ABANDONED], elapsedMonotonicCheckpointMs nullable, scorePolicyVersion.
+ExamSession: id PK, examId, packId nullable, mode [PRACTICE, STRICT], startAt, deadlineAt nullable, endAt nullable, lastSavedAt, state [ACTIVE, SUBMITTED, ABANDONED], elapsedMonotonicCheckpointMs, currentQuestionIndex, scorePolicyVersion.
+StrictAudioPlay: (sessionId, assetId) PK, sessionId FK with cascade deletion. A timely simulation reserves its single playback before invoking the player. A repeated attempt has its own playback history.
 UserAnswer: id PK, sessionId FK, questionId FK, answerJson, updatedAt, isFlagged, submittedAt nullable, autoCheckResultJson nullable.
 Evaluation: id PK, sessionId FK, section, rawCorrect, rawTotal, scaledScore nullable, officialEquivalent boolean default false, estimateMethod nullable, aiFeedbackJson nullable, createdAt.
 StudyProgress: id PK, examId FK, moduleId FK nullable, attempts, correct, reviewedAt, masteryEstimate nullable, updatedAt.
@@ -21,6 +22,8 @@ ImportJob: id PK, kind, sourceUri, state, errorCode nullable, createdAt, complet
 UserSetting: use Proto/Preferences DataStore (selectedExam, language, audioSpeedPractice, reminder settings, darkTheme, modelId, reduceMotion).
 
 ## Migration and consistency
+- Migration 1 → 2 creates `strict_audio_plays` and preserves existing attempts and content. Schema exports for both versions live in `app/schemas`.
+- Time checkpoints and cursor writes update active sessions only. One Room transaction inserts evaluations, marks answers submitted, and moves the attempt to the submitted state.
 - Schema export enabled, migration tests every version; no destructive migration in production.
 - DO NOT duplicate authoritative `correctAnswer` into mutable user answers.
 - Scoring references immutable pack revision and policy version; protect completed session integrity.

@@ -1,0 +1,38 @@
+[
+  {
+    "exam": "ITP_L1",
+    "article_id": "99905",
+    "url": "https://thelongandshort.org/machines/whither-british-maglev",
+    "publisher": "The Long + Short / Nesta",
+    "questions": {
+      "99905_QYORRUOH_2": "The article describes Jones finding the old railcar for sale on eBay and buying it there.",
+      "99905_QYORRUOH_4": "The account of the early experiments places the leading work in Britain during the 1960s.",
+      "99905_QYORRUOH_7": "The cost of building the infrastructure is easier to justify on routes with more passengers.",
+      "99905_QYORRUOH_10": "The closing discussion gives Britain's response as investment in conventional high-speed rail."
+    }
+  },
+  {
+    "exam": "IBT_2026",
+    "article_id": "99922",
+    "url": "https://freesouls.cc/essays/03-howard-rheingold-participative-pedagogy-for-a-literacy-of-literacies.html",
+    "publisher": "Freesouls",
+    "questions": {
+      "99922_8K2STYPN_1": "The author contrasts amplified conflict and fraud with amplified cooperation and curiosity.",
+      "99922_8K2STYPN_2": "The evolutionary argument centers on humans' capacity to invent new ways of working together.",
+      "99922_8K2STYPN_3": "The author's account opens with the Electronic Networking Association in the 1980s, before the later communities he mentions.",
+      "99922_8K2STYPN_4": "Online communities leave records at scale. The author points to Wikipedia edits and Usenet messages as examples."
+    }
+  },
+  {
+    "exam": "IELTS_ACADEMIC",
+    "article_id": "99930",
+    "url": "https://openaccesseks.mitpress.mit.edu/pub/abbd2v1a/release/2",
+    "publisher": "MIT Press",
+    "questions": {
+      "99930_RTKM04NA_3": "The opening question concerns whether freely accessible research could cause readers or libraries to cancel paid journal subscriptions.",
+      "99930_RTKM04NA_4": "The author distinguishes a prediction about cancellations from evidence that widespread cancellations have occurred.",
+      "99930_RTKM04NA_8": "The discussion of university policies explains that publishers already have remedies, including requiring a waiver.",
+      "99930_RTKM04NA_9": "The section on library decisions identifies the subscription price and usage as the main factors."
+    }
+  }
+]

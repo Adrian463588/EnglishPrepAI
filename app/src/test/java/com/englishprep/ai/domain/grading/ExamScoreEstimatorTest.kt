@@ -17,9 +17,9 @@ class ExamScoreEstimatorTest {
 
         assertFalse(zero.officialEquivalent)
         assertFalse(full.officialEquivalent)
-        assertEquals("v1.1-raw-deterministic", full.policyVersion)
-        assertTrue(zero.primaryEstimateLabel.contains("0/12"))
-        assertTrue(full.primaryEstimateLabel.contains("12/12"))
+        assertEquals(ExamScoreEstimator.POLICY_VERSION, full.policyVersion)
+        assertTrue(zero.primaryEstimateLabel.contains("0 dari 12"))
+        assertTrue(full.primaryEstimateLabel.contains("12 dari 12"))
         assertFalse(full.primaryEstimateLabel.contains("Est. ITP"))
         assertTrue(zero.secondaryNote.contains("ETS", ignoreCase = true))
     }
@@ -29,7 +29,7 @@ class ExamScoreEstimatorTest {
         val est = estimator.estimate(ExamId.IBT_2026, rawCorrect = 7, rawTotal = 9)
         assertFalse(est.officialEquivalent)
         assertEquals(78, est.accuracyPercent)
-        assertTrue(est.primaryEstimateLabel.contains("7/9"))
+        assertTrue(est.primaryEstimateLabel.contains("7 dari 9"))
         assertFalse(est.primaryEstimateLabel.contains("/ 6"))
         assertFalse(est.primaryEstimateLabel.contains("/120"))
         assertTrue(est.secondaryNote.contains("adaptif", ignoreCase = true) || est.secondaryNote.contains("adaptive", ignoreCase = true))
@@ -40,7 +40,7 @@ class ExamScoreEstimatorTest {
         val mid = estimator.estimate(ExamId.IELTS_ACADEMIC, rawCorrect = 5, rawTotal = 7)
         assertFalse(mid.officialEquivalent)
         assertEquals(71, mid.accuracyPercent)
-        assertTrue(mid.primaryEstimateLabel.contains("5/7"))
+        assertTrue(mid.primaryEstimateLabel.contains("5 dari 7"))
         assertFalse(mid.primaryEstimateLabel.startsWith("Est. Band"))
     }
 }

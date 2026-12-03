@@ -40,6 +40,7 @@ val expectedReleaseSha256: String = (
     ).replace("\"", "")
 
 val releaseSigningValues = loadReleaseSigningValues(keystoreProps)
+val isolatedQa = providers.gradleProperty("isolatedQa").map(String::toBoolean).orElse(false)
 
 android {
     namespace = "com.englishprep.ai"
@@ -73,6 +74,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            if (isolatedQa.get()) applicationIdSuffix = ".qa"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -110,6 +114,8 @@ android {
         }
     }
 
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
+
     packaging {
         resources {
             excludes += listOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")
@@ -124,12 +130,15 @@ kotlin {
     }
 }
 
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
-    arg("room.incremental", "true")
-}
-
 dependencies {
+    implementation(project(":core:model"))
+    implementation(project(":core:database"))
+    implementation(project(":core:data"))
+    implementation(project(":core:media"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":feature:home"))
+    implementation(project(":feature:exam"))
+    implementation(project(":feature:review"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
@@ -151,20 +160,15 @@ dependencies {
 
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
 
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.work.runtime.ktx)
 
-    implementation(libs.androidx.media3.exoplayer)
-    implementation(libs.androidx.media3.common)
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
 
-    implementation(libs.google.litertlm.android)
-    implementation(libs.microsoft.onnxruntime.android)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
@@ -177,6 +181,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.room.testing)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

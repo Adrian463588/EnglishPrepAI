@@ -40,6 +40,12 @@
 
 ---
 
+## Exam Mate — Sprint 012
+
+Latihan offline untuk TOEFL ITP Level 1, TOEFL iBT 2026, dan IELTS Academic. Simulasi baru menggunakan batas waktu per bagian. Jawaban, tanda soal, posisi soal, dan riwayat mendengarkan tersimpan di perangkat. Tinjauan menampilkan jumlah jawaban benar, pembahasan, transkrip, dan kriteria respons. Simulasi iBT menggunakan formulir tetap dan hasil latihan memakai skor mentah.
+
+Bank bawaan memiliki 15 formulir latihan lengkap secara struktural (1.725 butir) dan tiga latihan Reading dari QuALITY v1.0.1 (12 butir tambahan). Lisensi dan sumber bacaan tersedia pada halaman paket. [Spesifikasi sprint](specs/012-exam-mate/spec.md), [arsitektur modul](specs/architecture.md), [sumber dan reproduksi paket](specs/012-exam-mate/sources.md), dan [bukti verifikasi](specs/012-exam-mate/acceptance.md).
+
 ## Tampilan aplikasi secara real-time per menu dan fitur
 
 Seluruh tangkapan layar di bawah diambil langsung dari perangkat fisik **Samsung Galaxy (`SM-G988B`, Android 13, `arm64-v8a`)** yang menjalankan build rilis R8 `v1.2.0` (lihat juga dokumentasi lengkap redesain FigCraft pada [docs/ui-ux/before-after.md](docs/ui-ux/before-after.md), tangkapan layar pasca-perbaikan IME & inset di `docs/screenshots/redesign/`, serta arsip pra-redesain di `docs/screenshots/before/`).

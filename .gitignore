@@ -6,6 +6,8 @@
 /.idea/
 /build/
 /app/build/
+/core/*/build/
+/feature/*/build/
 /captures/
 *.hprof
 *.apk

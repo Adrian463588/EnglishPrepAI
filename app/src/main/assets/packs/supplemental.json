@@ -1,0 +1,30 @@
+{
+  "packs": [
+    {
+      "checksum": "3e5d0d37adf6e42fbbf308fc10f449ec1bdc8a6ab2f6fa97f619678c269ffe48",
+      "exam": "IBT_2026",
+      "fileName": "QUALITY-IBT_2026-99922-1.json",
+      "packId": "QUALITY-IBT_2026-99922-1",
+      "status": "SAMPLE",
+      "title": "Participative Pedagogy for a Literacy of Literacies"
+    },
+    {
+      "checksum": "26bcd136f4a174972fc779edd3b44488701ebafa2be856235921802d806284a1",
+      "exam": "IELTS_ACADEMIC",
+      "fileName": "QUALITY-IELTS_ACADEMIC-99930-1.json",
+      "packId": "QUALITY-IELTS_ACADEMIC-99930-1",
+      "status": "SAMPLE",
+      "title": "Open Access: Casualties"
+    },
+    {
+      "checksum": "3fe7e5fc2601011494878dd6010143d9f691545d3a6a31f17ed581052a1cacfe",
+      "exam": "ITP_L1",
+      "fileName": "QUALITY-ITP_L1-99905-1.json",
+      "packId": "QUALITY-ITP_L1-99905-1",
+      "status": "SAMPLE",
+      "title": "Going off track"
+    }
+  ],
+  "schemaVersion": 1,
+  "totalPacks": 3
+}

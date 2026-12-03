@@ -3,6 +3,7 @@ package com.englishprep.ai.ui.feature.practice
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.englishprep.ai.data.datastore.UserPreferencesRepository
+import com.englishprep.ai.data.room.AssetSeeder
 import com.englishprep.ai.domain.models.ContentPackSummary
 import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamMode
@@ -11,6 +12,7 @@ import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -35,6 +37,7 @@ class PracticeViewModel @Inject constructor(
     private val catalogRepository: ExamCatalogRepository,
     private val sessionRepository: SessionProgressRepository,
     private val aiAndImportRepository: AiAndImportRepository,
+    private val assetSeeder: AssetSeeder,
 ) : ViewModel() {
 
     private val feedback = MutableStateFlow<Pair<String?, String?>>(null to null)
@@ -59,11 +62,12 @@ class PracticeViewModel @Inject constructor(
     )
 
     fun startPack(pack: ContentPackSummary, mode: ExamMode, onOpenSession: (String) -> Unit) {
+        if (pack.isSupplementalReading && mode != ExamMode.PRACTICE) return
         viewModelScope.launch {
             val session = sessionRepository.createOrResumePackSession(
                 examId = pack.examId,
                 packId = pack.packId,
-                title = "${pack.title} (${mode.name})",
+                title = pack.title,
                 mode = mode,
                 durationMinutes = pack.durationMinutes,
             )
@@ -86,5 +90,19 @@ class PracticeViewModel @Inject constructor(
 
     fun clearMessage() {
         feedback.value = null to null
+    }
+
+    fun retryBundledContent() {
+        viewModelScope.launch {
+            feedback.value = "Membuka paket soal…" to null
+            try {
+                assetSeeder.seedIfNeeded()
+                feedback.value = null to null
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (_: Exception) {
+                feedback.value = null to "Paket soal belum dapat dibuka. Coba lagi."
+            }
+        }
     }
 }

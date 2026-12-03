@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -53,6 +54,7 @@ fun PracticeRoute(
         onStartStrict = { pack -> viewModel.startPack(pack, ExamMode.STRICT, onOpenSession) },
         onImportPack = { packLauncher.launch(arrayOf("application/json", "application/zip")) },
         onDismissMessage = viewModel::clearMessage,
+        onRetry = viewModel::retryBundledContent,
     )
 }
 
@@ -61,9 +63,10 @@ fun PracticeScreen(
     state: PracticeUiState,
     onStartPractice: (com.englishprep.ai.domain.models.ContentPackSummary) -> Unit,
     onStartStrict: (com.englishprep.ai.domain.models.ContentPackSummary) -> Unit,
-    @Suppress("UNUSED_PARAMETER") onImportPack: () -> Unit = {},
+    onImportPack: () -> Unit = {},
     onDismissMessage: () -> Unit,
     modifier: Modifier = Modifier,
+    onRetry: () -> Unit = onImportPack,
 ) {
     if (state.isLoading) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -77,7 +80,7 @@ fun PracticeScreen(
 
     ResponsiveScreenContainer(maxWidth = if (isExpanded) 1040.dp else 720.dp, modifier = modifier) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().testTag("practice-packs"),
             contentPadding = PaddingValues(AppSpacing.md),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
         ) {
@@ -97,7 +100,7 @@ fun PracticeScreen(
                 }
                 Spacer(modifier = Modifier.height(AppSpacing.xs))
                 Text(
-                    text = "Pilih Mode Latihan (pembahasan langsung) atau Full Mock Strict (timer & batas putar ujian).",
+                    text = "Latihan memberi pembahasan langsung. Simulasi mengikuti batas waktu dan pemutaran.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -113,6 +116,16 @@ fun PracticeScreen(
                         actionLabel = "Tutup",
                         onAction = onDismissMessage,
                     )
+                }
+            }
+
+            if (state.packs.isEmpty()) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                        Text("Belum ada paket soal untuk ujian ini.")
+                        AppButton("Muat paket bawaan", onClick = onRetry)
+                        AppButton("Pilih paket dari perangkat", onClick = onImportPack, outlined = true)
+                    }
                 }
             }
 

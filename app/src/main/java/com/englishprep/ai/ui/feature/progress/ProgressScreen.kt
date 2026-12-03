@@ -183,7 +183,7 @@ fun ProgressScreen(
                     SectionHeading(text = "Percobaan Terbaru")
                 }
                 items(state.recentSessions, key = { it.id }) { ses ->
-                    val modeText = if (ses.mode == "STRICT") "Simulasi Strict" else "Mode Latihan"
+                    val modeText = if (ses.mode == "STRICT") "Simulasi berwaktu" else "Mode Latihan"
                     PreferenceRow(
                         title = ses.title.replace(" (PRACTICE)", "").replace(" (STRICT)", ""),
                         subtitle = modeText,

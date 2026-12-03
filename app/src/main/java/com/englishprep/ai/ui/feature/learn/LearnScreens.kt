@@ -316,7 +316,7 @@ private fun MaterialBankRow(
                 ) {
                     Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null)
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
-                    Text("Tanya AI tentang bacaan ini")
+                    Text("Tanya tutor tentang bacaan ini")
                 }
             }
         }
@@ -395,7 +395,7 @@ fun ModuleDetailScreen(
                     ) {
                         Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null)
                         Spacer(modifier = Modifier.width(AppSpacing.xs))
-                        Text("Tanya AI")
+                        Text("Tanya tutor")
                     }
                 },
             )

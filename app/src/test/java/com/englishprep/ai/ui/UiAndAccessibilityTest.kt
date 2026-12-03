@@ -35,6 +35,7 @@ import com.englishprep.ai.ui.components.AppButton
 import com.englishprep.ai.ui.feature.chat.ChatScreen
 import com.englishprep.ai.ui.feature.chat.ChatUiState
 import com.englishprep.ai.ui.feature.exam.ExamScreen
+import kotlinx.collections.immutable.persistentListOf
 import com.englishprep.ai.ui.feature.exam.ExamUiState
 import com.englishprep.ai.ui.feature.exam.QuestionNavigatorSheetContent
 import com.englishprep.ai.ui.feature.home.HomeScreen
@@ -118,13 +119,13 @@ class UiAndAccessibilityTest {
         composeRule.onNodeWithContentDescription("Ganti jenis ujian (${ExamId.ITP_L1.title})").performClick()
         assertTrue(switcherOpened)
 
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Tanya AI"))
-        composeRule.onNodeWithText("Tanya AI").performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Tutor belajar"))
+        composeRule.onNodeWithText("Tutor belajar").performClick()
         assertTrue(chatOpened)
     }
 
     @Test
-    fun `practice screen renders Sample badge with available over blueprint ratio and Ready badge for full packs`() {
+    fun `practice screen shows pack size and distinguishes full from short simulations`() {
         val samplePack = ContentPackSummary(
             packId = "IELTS-A-01",
             examId = ExamId.IELTS_ACADEMIC,
@@ -170,10 +171,10 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Ready • 140 soal").assertIsDisplayed()
-        composeRule.onNodeWithText("Full Mock Strict").assertHeightIsAtLeast(48.dp)
-        composeRule.onNodeWithText("Sample • 12/85 soal").assertIsDisplayed()
-        composeRule.onNodeWithText("Tryout Strict (Sample)").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("140 soal", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("Mulai simulasi").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("12 soal", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("Simulasi singkat").assertHeightIsAtLeast(48.dp)
     }
 
     @Test
@@ -195,8 +196,8 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Mode FTS aktif • Kelola model").assertIsDisplayed()
-        composeRule.onNodeWithText("Mode Simulasi Strict Sedang Aktif").assertIsDisplayed()
+        composeRule.onNodeWithText("Cari materi di perangkat").assertIsDisplayed()
+        composeRule.onNodeWithText("Simulasi sedang berjalan").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Kirim pertanyaan").assertHeightIsAtLeast(48.dp).performClick()
         assertEquals("Strict mode must prevent sending chat queries", 0, sentCount)
     }
@@ -267,8 +268,8 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Keamanan & Integritas R8"))
-        composeRule.onNodeWithText("Mode Release (R8/ProGuard Aktif)").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Keamanan aplikasi"))
+        composeRule.onNodeWithText("Aplikasi distribusi").assertIsDisplayed()
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Lihat Lisensi Open-Source & Pihak Ketiga"))
         composeRule.onNodeWithText("Lihat Lisensi Open-Source & Pihak Ketiga").assertHeightIsAtLeast(48.dp).performClick()
         composeRule.onNodeWithText("Lisensi Open-Source & Atribusi").assertIsDisplayed()
@@ -305,7 +306,7 @@ class UiAndAccessibilityTest {
                         isLoading = false,
                         examId = ExamId.ITP_L1,
                         mode = ExamMode.PRACTICE,
-                        questions = listOf(q),
+                        questions = persistentListOf(q),
                         assets = mapOf("AST1" to asset),
                     ),
                     onBack = {},
@@ -335,7 +336,7 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Lihat Transkrip Audio (Mode Latihan)").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Baca transkrip").assertIsDisplayed().performClick()
         composeRule.onNodeWithText("Speaker A: Have you finished the lab?").assertIsDisplayed()
         composeRule.onNodeWithText("Selesai").assertHeightIsAtLeast(48.dp).performClick()
         composeRule.onNodeWithText("Kumpulkan jawaban sekarang?").assertIsDisplayed()
@@ -385,7 +386,7 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Navigasi Soal (1/140 terjawab)").assertIsDisplayed()
+        composeRule.onNodeWithText("Daftar soal (1/140 terjawab)").assertIsDisplayed()
         composeRule.onNodeWithText("Reading (50)").assertHeightIsAtLeast(48.dp).performClick()
         composeRule.onNodeWithText("91").assertHeightIsAtLeast(48.dp).performClick()
         assertEquals(90, jumpedTo)
@@ -428,7 +429,7 @@ class UiAndAccessibilityTest {
         composeRule.onNodeWithText("Bacaan OER (1)").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         composeRule.onNodeWithText("Gerunds and Infinitives").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Gerunds are -ing forms of verbs used as nouns.").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Tanya AI tentang bacaan ini").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.onNodeWithText("Tanya tutor tentang bacaan ini").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         assertEquals("MB-OER-GRAM-01-SEC-1", tutorSrc)
     }
 
@@ -456,7 +457,7 @@ class UiAndAccessibilityTest {
                             isLoading = false,
                             examId = ExamId.ITP_L1,
                             mode = ExamMode.PRACTICE,
-                            questions = listOf(q, q.copy(id = "ITP-L1-01-Q002")),
+                            questions = persistentListOf(q, q.copy(id = "ITP-L1-01-Q002")),
                             answers = mapOf("ITP-L1-01-Q001" to "Alpha"),
                         ),
                         onBack = {},
@@ -566,7 +567,7 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Pembahasan Per Butir (3/3)").assertIsDisplayed()
+        composeRule.onNodeWithText("Pembahasan soal (3/3)").assertIsDisplayed()
         composeRule.onNodeWithText("Salah").assertHeightIsAtLeast(48.dp).performClick()
         composeRule.onNodeWithText("Prompt Wrong").assertIsDisplayed()
         composeRule.onNodeWithText("Dilewati").assertHeightIsAtLeast(48.dp).performClick()
@@ -576,7 +577,7 @@ class UiAndAccessibilityTest {
     }
 
     @Test
-    fun `profile screen supports whole-row switch toggle and reflects updated 1725 ready copy`() {
+    fun `profile lets learners toggle a setting and read content attribution`() {
         var hapticsToggledTo: Boolean? = null
         composeRule.setContent {
             EnglishPrepTheme {
@@ -618,7 +619,7 @@ class UiAndAccessibilityTest {
         composeRule.onNodeWithText("Lihat Lisensi Open-Source & Pihak Ketiga").assertHeightIsAtLeast(48.dp).performClick()
         composeRule.onNodeWithText("Lisensi Open-Source & Atribusi").assertIsDisplayed()
         composeRule.onNodeWithText(
-            "Seluruh 30 modul, 15 paket tryout penuh (1.725 butir READY)",
+            "Materi mencakup latihan orisinal dan sumber berlisensi terbuka",
             substring = true,
         ).assertIsDisplayed()
     }
@@ -654,12 +655,12 @@ class UiAndAccessibilityTest {
         composeRule.onNodeWithText("12 dari 85 soal").assertIsDisplayed()
         composeRule.onNodeWithText("Akurasi: 72% • 2 sesi selesai").assertIsDisplayed()
         composeRule.onNodeWithText("Lanjutkan").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
-        composeRule.onNodeWithText("Tutor AI").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Tutor belajar").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
     }
 
     @Test
     @Config(qualifiers = "w412dp-h915dp")
-    fun `model manager screen displays installed model expandable details and saf picker dialog`() {
+    fun `model manager shows installed tutor controls and a file picker`() {
         var gemmaTriggered = false
         val installed = ModelInstallEntity(
             id = "MDL-1",
@@ -695,10 +696,9 @@ class UiAndAccessibilityTest {
             }
         }
         composeRule.onNodeWithText("Gemma 4 E2B").assertIsDisplayed()
-        composeRule.onNodeWithText("Detail teknis").assertHeightIsAtLeast(48.dp).performClick()
-        composeRule.onNodeWithText("Runtime: LiteRT-LM 0.13.1 • Format: .litertlm").assertIsDisplayed()
-        composeRule.onNodeWithText("Impor model dari perangkat").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
-        composeRule.onNodeWithText("Gemma 4 (.litertlm)").assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.onNodeWithText("Aktifkan").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Pilih berkas dari perangkat").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.onNodeWithText("Asisten belajar").assertHeightIsAtLeast(48.dp).performClick()
         assertTrue(gemmaTriggered)
     }
 
@@ -730,8 +730,8 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Kelola Model AI"))
-        composeRule.onNodeWithText("Kelola Model AI").assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Atur tutor dan transkrip"))
+        composeRule.onNodeWithText("Atur tutor dan transkrip").assertHeightIsAtLeast(48.dp).performClick()
         assertTrue(openedManager)
     }
 
@@ -764,7 +764,7 @@ class UiAndAccessibilityTest {
                         isLoading = false,
                         examId = ExamId.ITP_L1,
                         mode = ExamMode.PRACTICE,
-                        questions = listOf(q, q.copy(id = "ITP-L1-01-Q092")),
+                        questions = persistentListOf(q, q.copy(id = "ITP-L1-01-Q092")),
                         passages = mapOf("PAS-1" to passage),
                     ),
                     onBack = {},
@@ -825,7 +825,7 @@ class UiAndAccessibilityTest {
                         isLoading = false,
                         examId = ExamId.IELTS_ACADEMIC,
                         mode = ExamMode.PRACTICE,
-                        questions = listOf(writingQ),
+                        questions = persistentListOf(writingQ),
                     ),
                     onBack = {},
                     onSelectAnswer = { _, _ -> },
@@ -890,7 +890,7 @@ class UiAndAccessibilityTest {
     }
 
     @Test
-    fun `chat screen displays clean non-truncated FTS header and model action`() {
+    fun `chat displays the tutor header and local study mode`() {
         composeRule.setContent {
             EnglishPrepTheme {
                 ChatScreen(
@@ -903,7 +903,7 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Tutor AI").assertIsDisplayed()
-        composeRule.onNodeWithText("Mode FTS aktif • Kelola model").assertIsDisplayed()
+        composeRule.onNodeWithText("Tutor belajar").assertIsDisplayed()
+        composeRule.onNodeWithText("Cari materi di perangkat").assertIsDisplayed()
     }
 }

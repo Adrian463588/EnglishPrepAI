@@ -106,13 +106,13 @@ class ProfileViewModel @Inject constructor(
     fun importGemma4Saf(uri: Uri) {
         viewModelScope.launch {
             busy.value = true
-            banners.value = "Menyalin & memvalidasi model Gemma 4 (.litertlm)..." to null
+            banners.value = "Menyiapkan tutor…" to null
             aiRepository.importModelFileViaSaf(uri.toString(), expectedFamily = "GEMMA4")
                 .onSuccess { model ->
                     banners.value = "Model ${model.displayName} siap offline (${model.sizeBytes / (1024 * 1024)} MB)." to null
                 }
                 .onFailure { err ->
-                    banners.value = null to (err.message ?: "Impor Gemma 4 gagal.")
+                    banners.value = null to (err.message ?: "Berkas tutor tidak bisa dibuka. Pilih kembali berkas unduhan.")
                 }
             busy.value = false
         }
@@ -121,13 +121,13 @@ class ProfileViewModel @Inject constructor(
     fun importWhisperFolderSaf(treeUri: Uri) {
         viewModelScope.launch {
             busy.value = true
-            banners.value = "Memvalidasi folder Whisper ONNX..." to null
+            banners.value = "Menyiapkan transkrip…" to null
             aiRepository.importWhisperFolderViaSaf(treeUri.toString())
                 .onSuccess { model ->
-                    banners.value = "Whisper ONNX '${model.displayName}' aktif." to null
+                    banners.value = "Transkrip otomatis siap digunakan." to null
                 }
                 .onFailure { err ->
-                    banners.value = null to (err.message ?: "Impor folder Whisper ONNX gagal.")
+                    banners.value = null to (err.message ?: "Folder transkrip tidak bisa dibuka. Pilih folder unduhan.")
                 }
             busy.value = false
         }
@@ -136,7 +136,7 @@ class ProfileViewModel @Inject constructor(
     fun importStudyPackSaf(uri: Uri) {
         viewModelScope.launch {
             busy.value = true
-            banners.value = "Memvalidasi paket soal SAF..." to null
+            banners.value = "Memeriksa paket soal…" to null
             aiRepository.importStudyPackViaSaf(uri.toString())
                 .onSuccess { title ->
                     banners.value = "Paket '$title' berhasil dipasang offline." to null
@@ -180,7 +180,7 @@ class ProfileViewModel @Inject constructor(
                     } ?: error("Gagal membuka target penyimpanan cadangan.")
                 }
             }.onSuccess {
-                banners.value = "Cadangan data belajar berhasil diekspor (JSON)." to null
+                banners.value = "Cadangan riwayat belajar tersimpan." to null
             }.onFailure { err ->
                 banners.value = null to (err.message ?: "Ekspor cadangan gagal.")
             }

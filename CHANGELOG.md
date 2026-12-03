@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Exam Mate
+
+- Added 12 attributed QuALITY reading items to three optional offline packs and a reproducible ingestion script.
+- Split the Android app into shared core and Home, Exam and Review feature libraries.
+- Added fixed-section timing for new simulations, preserved per-attempt Listening playback history, and made submission atomic.
+- Simplified learner copy, made the Reading layout adapt to wide screens, and expanded review with answer keys, rubric criteria and transcripts.
+- Added JUnit 5 timing tests, a Room migration test, and a connected Compose reading journey. See the [sprint evidence](specs/012-exam-mate/acceptance.md).
+
 ## 1.2.0 (DevSecOps Signing Hygiene & Secret Scan Fix) - 2026-11-26
 ### Security & DevSecOps (`specs/011-devsecops-signing-hygiene`)
 - **Secret Monitoring Alert `#40142167` Remediation (`app/build.gradle.kts`)**: Audited `0442d5a` and full Git history (`0` actual credentials or keystore files ever committed). Replaced bare `storePass`/`keyPass` identifier assignments in `signingConfigs` with shared `resolveReleaseConfig(...)` and `loadReleaseSigningValues(...)` helpers supporting CI environment variables first (`ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`), Gradle properties second, and untracked `keystore.properties` third (`resolvedFile.isFile`).

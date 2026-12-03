@@ -1,0 +1,102 @@
+{
+  "assets": [],
+  "availableCount": 4,
+  "blueprintCount": 120,
+  "blueprintDurationMinutes": 90,
+  "durationMinutes": 18,
+  "edition": "2026.2",
+  "exam": "IBT_2026",
+  "items": [
+    {
+      "answer": "A",
+      "difficulty": "Unrated",
+      "explanation": "The author contrasts amplified conflict and fraud with amplified cooperation and curiosity.",
+      "id": "QUALITY-IBT_2026-99922-1-99922_8K2STYPN_1",
+      "license": "CC BY 4.0",
+      "options": [
+        "Both Positive and Negative Social Behaviors",
+        "Negative Social Interactions",
+        "Antisocial Behaviors",
+        "Positive Altruistic Behavior"
+      ],
+      "passageId": "QUALITY-IBT_2026-99922-1-P1",
+      "prompt": "What does the author think that social media has the power to amplify?",
+      "rationaleSource": "QuALITY:99922_8K2STYPN_1",
+      "section": "READING",
+      "sortIndex": 1,
+      "taskType": "CHOICE_SINGLE"
+    },
+    {
+      "answer": "A",
+      "difficulty": "Unrated",
+      "explanation": "The evolutionary argument centers on humans' capacity to invent new ways of working together.",
+      "id": "QUALITY-IBT_2026-99922-1-99922_8K2STYPN_2",
+      "license": "CC BY 4.0",
+      "options": [
+        "Social invention",
+        "Curiosity",
+        "Self-interest",
+        "Abstract thinking"
+      ],
+      "passageId": "QUALITY-IBT_2026-99922-1-P1",
+      "prompt": "What does the author argue is central to human evolution?",
+      "rationaleSource": "QuALITY:99922_8K2STYPN_2",
+      "section": "READING",
+      "sortIndex": 2,
+      "taskType": "CHOICE_SINGLE"
+    },
+    {
+      "answer": "B",
+      "difficulty": "Unrated",
+      "explanation": "The author's account opens with the Electronic Networking Association in the 1980s, before the later communities he mentions.",
+      "id": "QUALITY-IBT_2026-99922-1-99922_8K2STYPN_3",
+      "license": "CC BY 4.0",
+      "options": [
+        "LINUX",
+        "Electronic Networking Association",
+        "Freesouls",
+        "Wikipedia"
+      ],
+      "passageId": "QUALITY-IBT_2026-99922-1-P1",
+      "prompt": "What was the earliest by date digital social communities mentioned by the Author?",
+      "rationaleSource": "QuALITY:99922_8K2STYPN_3",
+      "section": "READING",
+      "sortIndex": 3,
+      "taskType": "CHOICE_SINGLE"
+    },
+    {
+      "answer": "C",
+      "difficulty": "Unrated",
+      "explanation": "Online communities leave records at scale. The author points to Wikipedia edits and Usenet messages as examples.",
+      "id": "QUALITY-IBT_2026-99922-1-99922_8K2STYPN_4",
+      "license": "CC BY 4.0",
+      "options": [
+        "It costs less money to use participants of studies online",
+        "There are fewer laws and regulations surrounding them",
+        "There are large quantities of data associated with them",
+        "They were recently invented and remain relatively unknown"
+      ],
+      "passageId": "QUALITY-IBT_2026-99922-1-P1",
+      "prompt": "What makes digital social communities useful for scientific study?",
+      "rationaleSource": "QuALITY:99922_8K2STYPN_4",
+      "section": "READING",
+      "sortIndex": 4,
+      "taskType": "CHOICE_SINGLE"
+    }
+  ],
+  "license": "CC BY 4.0",
+  "packId": "QUALITY-IBT_2026-99922-1",
+  "passages": [
+    {
+      "body": "Participative Pedagogy for a Literacy of Literacies\nPeople act and learn together for a rich mixture of reasons. The current\n story that most of us tell ourselves about how humans get things done is\n focused on the well-known flavors of self-interest, which make for great\n drama−survival, power, wealth, sex, glory. People also do things\n together for fun, for the love of a challenge, and because we sometimes\n enjoy working together to make something beneficial to everybody. If I\n had to reduce the essence of Homo sapiens to five words, “people do\n complicated things together” would do. Online social networks can be\n powerful amplifiers of collective action precisely because they augment\n and extend the power of ever-complexifying human sociality. To be sure,\n gossip, conflict, slander, fraud, greed and bigotry are part of human\n sociality, and those parts of human behavior can be amplified, too. But\n altruism, fun, community and curiosity are also parts of human\n sociality−and I propose that the Web is an existence proof that these\n capabilities can be amplified, as well. Indeed, our species’ social\n inventiveness is central to what it is to be human. The parts of the\n human brain that evolved most recently, and which are connected to what\n we consider to be our “higher” faculties of reason and forethought, are\n also essential to social life. The neural information-processing\n required for recognizing people, remembering their reputations, learning\n the rituals that remove boundaries of mistrust and bind groups together,\n from bands to communities to civilizations, may have been enabled by\n (and may have driven the rapid evolution of) that uniquely human brain\n structure, the neocortex.\nBut I didn’t start out by thinking about the evolutionary dynamics of\n sociality and the amplification of collective action. Like all of the\n others in this book, I started out by experiencing the new ways of being\n that Internet social media have made possible. And like the other\n Freesouls, Joi Ito has played a catalytic, communitarian,\n Mephistophelian, Pied-Piper-esque, authority-challenging, fun-loving\n role in my experiences of the possibilities of life online.\nFriends and Enthusiasts\nTo me, direct experience of what I later came to call virtual\n communities preceded theories about the ways people\n do things together online. I met Joi Ito in the 1980s as part of what we\n called “the Electronic Networking Association,” a small group of\n enthusiasts who thought that sending black and white text to BBSs with\n 1200 baud modems was fun. Joi, like Stewart Brand, was and is what Fred\n Turner calls a network entrepreneur, who\n occupies what Ronald Burt would call key structural roles−what\n Malcolm Gladwell called a connector.  Joi was also a\n believer in going out and doing things and not just talking about it.\nJoi was one of the founders of a multicultural BBS in Tokyo, and in the\n early 1990s I had begun to branch out from BBSs and the WELL to\n make connections in many different parts of the world. The fun of\n talking, planning, debating and helping each other online came before\n the notion that our tiny subculture might grow into a worldwide,\n many-to-many, multimedia network of a billion people.  We started to\n dream about future cybersocial possibilities only after personally\n experiencing something new, moving and authentic in our webs of budding\n friendship and collaboration. In recent years, cyberculture studies has\n grown into a discipline−more properly, an interdiscipline involving\n sociologists, anthropologists, historians, psychologists, economists,\n programmers and political scientists. Back when people online argued in\n 1200 baud text about whether one could properly call what we were doing\n a form of community, there was no body of empirical evidence to serve as\n a foundation for scientific argument−all theory was anecdotal. By now,\n however, there is plenty of data.\nOne particularly useful affordance of online sociality is that a great\n deal of public behavior is recorded and structured in a way that makes\n it suitable for systematic study. One effect of the digital Panopticon\n is the loss of privacy and the threat of tyrannical social control;\n another effect is a rich body of data about online behavior. Every one\n of Wikipedia’s millions of edits, and all the discussion and talk pages\n associated with those edits, is available for inspection−along with\n billions of Usenet messages. Patterns are beginning to emerge. We’re\n beginning to know something about what works and what doesn’t work with\n people online, and why.\nDoes knowing something about the way technical architecture influences\n behavior mean that we can put that knowledge to use? Now that we are\n beginning to learn a little about the specific sociotechnical\n affordances of online social networks, is it possible to derive a\n normative design? How should designers think about the principles of\n beneficial social software? Can inhumane or dehumanizing effects of\n digital socializing be mitigated or eliminated by better media design?\n In what ways does the design of social media enable or prevent heartfelt\n communitas, organized collective action, social capital, cultural and\n economic production? I’ve continued to make a direct experience of my\n life online−from lifelong friends like Joi Ito to the other people\n around the world I’ve come to know, because online media made it\n possible to connect with people who shared my interests, even if I had\n never heard of them before, even if they lived on the other side of the\n world. But in parallel with my direct experience of the blogosphere,\n vlogosphere, twitterverse and other realms of digital discourse, I’ve\n continued to track new research and theory about what cyberculture might\n mean and the ways in which online communication media influence and are\n shaped by social forces.\nThe Values of Volunteers\nOne of the first questions that arose from my earliest experiences\n online was the question of why people in online communities should spend\n so much time answering each other’s questions, solving each other’s\n problems, without financial compensation. I first encountered Yochai\n Benkler in pursuit of my curiosity about the reason people would work\n together with strangers, without pay, to create something nobody\n owns−free and open source software. First in Coase’s Penguin, and\n then in The Wealth of Networks, Benkler contributed to important\n theoretical foundations for a new way of thinking about online\n activity−”commons based peer production,” technically made possible by a\n billion PCs and Internet connections−as a new form of organizing\n economic production, together with the market and the firm. If Benkler\n is right, the new story about how humans get things done includes an\n important corollary−if tools like the PC and the Internet make it easy\n enough, people are willing to work together for non-market incentives to\n create software, encyclopedias and archives of public domain literature.\n While the old story is that people are highly unlikely to\n cooperate with strangers to voluntarily create public goods, the new\n story seems to be that people will indeed create significant common\n value voluntarily, if it is easy enough for anybody to add what they\n want, whenever they want to add it (“self election”). There is plenty of\n evidence to support the hypothesis that what used to be considered\n altruism is now a byproduct of daily life online. So much of what we\n take for granted as part of daily life online, from the BIND software\n that makes domain names work, to the Apache webserver that powers a\n sizable chunk of the world’s websites, to the cheap Linux servers that\n Google stacks into its global datacloud, was created by volunteers who\n gave their creations away to make possible something larger−the Web as\n we know it.\nTo some degree, the explosion of creativity that followed the debut of\n the Web in 1993 was made possible by deliberate design decisions on the\n part of the Internet’s architects−the end-to-end principle, built into\n the TCP/IP protocols that make the Internet possible, which deliberately\n decentralizes the power to innovate, to build something new and even\n more powerful on what already exists. Is it possible to understand\n exactly what it is about the web that makes Wikipedia, Linux,\n FightAIDS@Home, the Gutenberg Project and Creative Commons possible? And\n if so, can this theoretical knowledge be put to practical use? I am\n struck by a phrase of Benkler’s from his essay in this book: “We must\n now turn our attention to building systems that support human\n sociality.” That sounds right. But how would it be done? It’s easy to\n say and not as easy to see the ways in which social codes and power\n structures mold the design of communication media. We must develop a\n participative pedagogy, assisted by digital media and networked publics,\n that focuses on catalyzing, inspiring, nourishing, facilitating, and\n guiding literacies essential to individual and collective life.\nA Participative Pedagogy\nTo accomplish this attention-turning, we must develop a participative\n pedagogy, assisted by digital media and networked publics, that focuses\n on catalyzing, inspiring, nourishing, facilitating, and guiding\n literacies essential to individual and collective life in the 21st\n century. Literacies are where the human brain, human sociality and\n communication technologies meet. We’re accustomed to thinking about the\n tangible parts of communication media−the devices and networks−but the\n less visible social practices and social affordances, from the alphabet\n to TCP/IP, are where human social genius can meet the augmenting power\n of technological networks. Literacy is the most important method Homo\n sapiens has used to introduce systems and tools to other humans, to\n train each other to partake of and contribute to culture, and to\n humanize the use of instruments that might otherwise enable\n commodification, mechanization and dehumanization. By literacy, I mean,\n following on Neil Postman and others, the set of skills that enable\n individuals to encode and decode knowledge and power via speech,\n writing, printing and collective action, and which, when learned,\n introduce the individual to a community. Literacy links technology and\n sociality. The alphabet did not cause the Roman Empire, but made it\n possible. Printing did not cause democracy or science, but literate\n populations, enabled by the printing press, devised systems for citizen\n governance and collective knowledge creation. The Internet did not cause\n open source production, Wikipedia or emergent collective responses to\n natural disasters, but it made it possible for people to act together in\n new ways, with people they weren’t able to organize action with before,\n in places and at paces for which collective action had never been\n possible. Literacies are the prerequisite for the human agency that used\n alphabets, presses and digital networks to create wealth, alleviate\n suffering and invent new institutions. If the humans currently alive are\n to take advantage of digital technologies to address the most severe\n problems that face our species and the biosphere, computers, telephones\n and digital networks are not enough. We need new literacies around\n participatory media, the dynamics of cooperation and collective action,\n the effective deployment of attention and the relatively rational and\n critical discourse necessary for a healthy public sphere.\nMedia Literacies\nIn Using Participatory Media and Public Voice to Encourage Civic\n Engagement, I wrote:\nIf print culture shaped the environment in which the Enlightenment\n blossomed and set the scene for the Industrial Revolution,\n participatory media might similarly shape the cognitive and social\n environments in which twenty first century life will take place (a\n shift in the way our culture operates). For this reason, participatory\n media literacy is not another subject to be shoehorned into the\n curriculum as job training for knowledge workers.\nParticipatory media include (but aren’t limited to) blogs, wikis, RSS,\n tagging and social bookmarking, music-photo-video sharing, mashups,\n podcasts, digital storytelling, virtual communities, social network\n services, virtual environments, and videoblogs. These distinctly\n different media share three common, interrelated characteristics:\nMany-to-many media now make it possible for every person connected\n to the network to broadcast as well as receive text, images,\n audio, video, software, data, discussions, transactions,\n computations, tags, or links to and from every other person. The\n asymmetry between broadcaster and audience that was dictated by\n the structure of pre-digital technologies has changed radically.\n This is a technical- structural characteristic.\nParticipatory media are social media whose value and power derives\n from the active participation of many people. Value derives not\n just from the size of the audience, but from their power to link\n to each other, to form a public as well as a market. This is a\n psychological and social characteristic.\nSocial networks, when amplified by information and communication\n networks, enable broader, faster, and lower cost coordination\n of activities. This is an economic and political characteristic.\nLike the early days of print, radio, and television, the present\n structure of the participatory media regime−the political, economic,\n social and cultural institutions that constrain and empower the way\n the new medium can be used, and which impose structures on flows of\n information and capital−is still unsettled. As legislative and\n regulatory battles, business competition, and social institutions vie\n to control the new regime, a potentially decisive and presently\n unknown variable is the degree and kind of public participation.\n Because the unique power of the new media regime is precisely its\n participatory potential, the number of people who participate in using\n it during its formative years, and the skill with which they attempt\n to take advantage of this potential, is particularly salient.\nLike Yochai Benkler and Henry Jenkins, I believe that a\n participatory culture in which most of the population see themselves as\n creators as well as consumers of culture is far more likely to generate\n freedom and wealth for more people than one in which a small portion of\n the population produces culture that the majority passively consume. The\n technological infrastructure for participatory media has grown rapidly,\n piggybacking on Moore’s Law, globalization, the telecom bubble and the\n innovations of Swiss physicists and computer science\n students. Increasingly, access to that infrastructure−the ability to\n upload a Macaca video or uncover a threat to democracy−has become\n economically accessible. Literacy−access to the codes and communities of\n vernacular video, microblogging, social bookmarking, wiki\n collaboration−is what is required to use that infrastructure to create a\n participatory culture. A population with broadband infrastructure and\n ubiquitous computing could be a captive audience for a cultural\n monopoly, given enough bad laws and judicial rulings. A population that\n knows what to do with the tools at hand stands a better chance of\n resisting enclosure. The more people who know how to use participatory\n media to learn, inform, persuade, investigate, reveal, advocate and\n organize, the more likely the future infosphere will allow, enable and\n encourage liberty and participation. Such literacy can only make action\n possible, however−it is not in the technology, or even in the knowledge\n of how to use it, but in the ways people use knowledge and technology to\n create wealth, secure freedom, resist tyranny.",
+      "id": "QUALITY-IBT_2026-99922-1-P1",
+      "sourceLicense": "CC BY 4.0",
+      "title": "Participative Pedagogy for a Literacy of Literacies"
+    }
+  ],
+  "provenance": "Participative Pedagogy for a Literacy of Literacies — Howard Rheingold, Freesouls. https://freesouls.cc/essays/03-howard-rheingold-participative-pedagogy-for-a-literacy-of-literacies.html · QuALITY v1.0.1 (Pang et al.), https://nyu-mll.github.io/quality/. Plain-text edition, question whitespace trimmed, explanations added. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "schemaVersion": 1,
+  "status": "SAMPLE",
+  "theme": "Latihan Reading",
+  "title": "Participative Pedagogy for a Literacy of Literacies"
+}

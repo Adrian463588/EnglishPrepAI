@@ -132,7 +132,7 @@ class ToeflSessionFlowIntegrationTest {
         }
 
         val overallEst = scoreEstimator.estimate(ExamId.ITP_L1, totalCorrect, totalObj)
-        assertTrue(overallEst.primaryEstimateLabel.contains("137/140"))
+        assertTrue(overallEst.primaryEstimateLabel.contains("137 dari 140"))
         assertEquals(137, totalCorrect)
         assertEquals(140, totalObj)
         assertEquals(98, overallEst.accuracyPercent)
