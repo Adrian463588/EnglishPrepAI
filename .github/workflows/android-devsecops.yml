@@ -3,6 +3,7 @@ name: Android DevSecOps Gate
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
 
@@ -14,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify-devsecops:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -39,22 +40,23 @@ jobs:
         with:
           cache-provider: basic
 
-      - name: Secret, Credential & Offline Hygiene Check
+      - name: Secret, Signing & Offline Content Hygiene Check
         run: |
           set -euo pipefail
           chmod +x gradlew
           python3 tools/devsecops_scan.py
+          python3 -m unittest scripts.test_ingest_datasets
 
-      - name: Run Unit & Robolectric Compose Tests
-        run: ./gradlew testDebugUnitTest --console=plain
+      - name: Run Unit, Scoring & Compose UI Tests
+        run: ./gradlew :core:scoring:test :core:model:test :app:testDebugUnitTest --console=plain
 
       - name: Run Android Lint Security & Quality Gate
-        run: ./gradlew lintDebug --console=plain
+        run: ./gradlew :app:lintDebug --console=plain
 
-      - name: Build Hardened Release APK with R8 + Resource Shrinking
-        run: ./gradlew assembleRelease --console=plain
+      - name: Build R8 Shrunk & Obfuscated Release APK
+        run: ./gradlew :app:assembleRelease --console=plain
 
-      - name: Verify Compiled Release APK & R8 Mapping
+      - name: Verify R8 Mapping & Zero INTERNET Permission
         run: |
           set -euo pipefail
           APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
@@ -63,16 +65,16 @@ jobs:
           grep -q ' -> o\.' app/build/outputs/mapping/release/mapping.txt
           AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -n 1)
           if "$AAPT2" dump permissions "$APK" | grep -q 'android.permission.INTERNET'; then
-            echo "ERROR: Compiled Release APK gained android.permission.INTERNET from dependencies!"
+            echo "ERROR: Compiled Release APK gained android.permission.INTERNET!"
             exit 1
           fi
           if "$AAPT2" dump badging "$APK" | grep -q 'application-debuggable'; then
             echo "ERROR: Compiled Release APK is marked debuggable!"
             exit 1
           fi
-          echo "Verified R8 Release APK hygiene & zero INTERNET permission on $APK"
+          echo "Verified R8 Release APK hygiene on $APK"
 
-      - name: Upload Verification Artifacts
+      - name: Upload Verification Reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -81,4 +83,84 @@ jobs:
           path: |
             app/build/reports/lint-results-debug.html
             app/build/reports/tests/testDebugUnitTest/
+            core/scoring/build/reports/tests/test/
             app/build/outputs/mapping/release/mapping.txt
+
+  release:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK (API 35 & Build Tools 35.0.0)
+        uses: android-actions/setup-android@v4
+        with:
+          log-accepted-android-sdk-licenses: false
+          packages: platforms;android-35 build-tools;35.0.0
+
+      - name: Set up Gradle Cache
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Validate Signing Secrets & Decode Keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PWD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SIGN_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PWD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PWD" ] || [ -z "$SIGN_ALIAS" ] || [ -z "$KEY_PWD" ]; then
+            echo "ERROR: Missing KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, or KEY_PASSWORD repository secrets."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release-keystore.jks"
+          test -s "$RUNNER_TEMP/release-keystore.jks"
+
+      - name: Build Signed Release APK (R8 + Resource Shrinking)
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release-keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew :app:assembleRelease --console=plain
+
+      - name: Verify v2/v3 Signature & Prepare Permanent Release Asset
+        run: |
+          set -euo pipefail
+          SIGNED_APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$SIGNED_APK"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --verbose --min-sdk-version 26 "$SIGNED_APK"
+          cp "$SIGNED_APK" app-release.apk
+          sha256sum app-release.apk
+
+      - name: Clean Up Runner Keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release-keystore.jks" app-release.apk.idsig
+
+      - name: Publish GitHub Release with Permanent Asset Name
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" app-release.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" app-release.apk \
+              --title "English Prep AI $GITHUB_REF_NAME" \
+              --generate-notes
+          fi

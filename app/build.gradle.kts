@@ -21,18 +21,20 @@ val keystoreProps = Properties().apply {
 fun resolveReleaseConfig(
     props: Properties,
     propertyName: String,
-    envVarName: String,
+    vararg envVarNames: String,
 ): String? =
-    providers.environmentVariable(envVarName).orNull?.takeIf { it.isNotBlank() }
-        ?: providers.gradleProperty(envVarName).orNull?.takeIf { it.isNotBlank() }
+    envVarNames.firstNotNullOfOrNull { name ->
+        providers.environmentVariable(name).orNull?.takeIf { it.isNotBlank() }
+            ?: providers.gradleProperty(name).orNull?.takeIf { it.isNotBlank() }
+    }
         ?: providers.gradleProperty(propertyName).orNull?.takeIf { it.isNotBlank() }
         ?: props.getProperty(propertyName)?.takeIf { it.isNotBlank() }
 
 fun loadReleaseSigningValues(props: Properties): Map<String, String> = mapOf(
-    "storeFile" to (resolveReleaseConfig(props, "storeFile", "ANDROID_KEYSTORE_PATH") ?: ""),
-    "storePassword" to (resolveReleaseConfig(props, "storePassword", "ANDROID_KEYSTORE_PASSWORD") ?: ""),
-    "keyAlias" to (resolveReleaseConfig(props, "keyAlias", "ANDROID_KEY_ALIAS") ?: ""),
-    "keyPassword" to (resolveReleaseConfig(props, "keyPassword", "ANDROID_KEY_PASSWORD") ?: ""),
+    "storeFile" to (resolveReleaseConfig(props, "storeFile", "KEYSTORE_FILE", "ANDROID_KEYSTORE_PATH") ?: ""),
+    "storePassword" to (resolveReleaseConfig(props, "storePassword", "KEYSTORE_PASSWORD", "ANDROID_KEYSTORE_PASSWORD") ?: ""),
+    "keyAlias" to (resolveReleaseConfig(props, "keyAlias", "KEY_ALIAS", "ANDROID_KEY_ALIAS") ?: ""),
+    "keyPassword" to (resolveReleaseConfig(props, "keyPassword", "KEY_PASSWORD", "ANDROID_KEY_PASSWORD") ?: ""),
 ).filterValues { it.isNotBlank() }
 
 val expectedReleaseSha256: String = (
@@ -51,8 +53,8 @@ android {
         applicationId = "com.englishprep.ai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -69,6 +71,8 @@ android {
                     storePassword = releaseSigningValues.getValue("storePassword")
                     keyAlias = releaseSigningValues.getValue("keyAlias")
                     keyPassword = releaseSigningValues.getValue("keyPassword")
+                    enableV2Signing = true
+                    enableV3Signing = true
                 }
             }
         }
