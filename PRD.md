@@ -56,6 +56,35 @@ https://www.ets.org/toefl/itp/test-content.html
 https://www.ets.org/toefl/test-takers/ibt/about/content.html?version=after-jan-2026
 https://ielts.org/take-a-test/test-types/ielts-academic-test
 
+## Sprint 012 — Exam Mate
+
+The release scope is TOEFL ITP Level 1, TOEFL iBT 2026 and IELTS Academic. The supplied research proposes Level 2, legacy iBT, General Training, 5,000 educator-reviewed items and 25 reviewed mocks as expansion targets. The supplied starter bank is draft material. Keep those targets and drafts outside the learner catalog until reviewed.
+
+| Priority / story | Acceptance |
+|---|---|
+| P0 / EX-01 Select an exam | Given the app is offline, when I select an exam, then the catalog shows only that edition’s lessons and forms. |
+| P0 / EX-03 Timed sections and resume | Given a fixed-form simulation, when I answer, flag, leave or return, then the saved response, active section and cursor are restored. When time expires, the section closes without revealing answers. |
+| P0 / EX-04 Listening | Given a linked local recording, when I open a listening task, then I can play it offline. In practice I can seek and change speed. In simulation replay and review follow the form rules. |
+| P0 / EX-05 Reading and structure | Given a passage-based question, when I use a phone or tablet, then the passage and answer controls remain readable. Given a structure question, when I choose an option, then its key is graded deterministically. |
+| P0 / EX-06–07 Writing and speaking | Given a subjective task, when I type or record, then I can resume the response on this device and review it against the task criteria after submission. |
+| P0 / EX-08 Diagnostic review | Given a submitted session, when I open the review, then I see the objective numerator and denominator by section, unanswered items, explanations and writing or speaking criteria where applicable. |
+| P0 / EX-09 Readable screens | Given dark mode, narrow width or enlarged text, when I complete an exam, then the active task, next action and remaining time have a clear hierarchy, and interactive controls remain accessible. |
+| P0 / EX-10 Licensed ingestion | Given a pinned dataset and a shortlist with an explicit rights decision, when I normalize it twice, then I get byte-identical pack output. Invalid keys, duplicate content, missing assets and unapproved sources fail before publication. |
+
+| Concern | Stack and verification |
+|---|---|
+| Core | Kotlin, Coroutines and Flow, Compose BOM, Material 3, type-safe Navigation Compose |
+| Architecture | Gradle feature and core libraries, Hilt composition root, lifecycle-aware immutable UDF. See [architecture](specs/architecture.md). |
+| Data and media | Room, DataStore, Kotlinx Serialization, Media3/ExoPlayer. Answer and cursor writes persist locally. |
+| Quality | Existing JUnit 4, Robolectric, Turbine and Compose UI tests, plus connected Android tests and screenshot inspection. JUnit 5 and automated screenshot baselines (Roborazzi/Paparazzi) are acceptance work when wired into the build. |
+| Engineering and design | Spec Kit, BMAD role review, Karpathy, Ponytail, TDD, FigCraft, Android Compose, adaptive layout and evidence-based verification. |
+
+Benchmarks inform specific interactions. [ETS TestReady](https://www.ets.org/toefl/test-takers/ibt/prepare/toefl-testready.html) and [British Council IELTS Ready](https://takeielts.britishcouncil.org/prepare/ielts-ready) inform timed familiarisation and the transition into review. Exam Mate uses a split reading pane on wide windows, a question navigator with text equivalents for its states, and a steady countdown. [Duolingo’s learning path](https://blog.duolingo.com/new-duolingo-home-screen-design/) informs the visible next action. [Khan Academy Mastery](https://support.khanacademy.org/hc/en-us/articles/115002552631-What-are-Course-and-Unit-Mastery) informs feedback tied to activity evidence.
+
+[ETS ITP](https://www.ets.org/toefl/itp/test-content.html) specifies 50/40/50 items and 35/25/55 minutes. [ETS iBT content](https://www.ets.org/toefl/test-takers/ibt/about/content.html) describes variable adaptive counts and timing. The product offers fixed-form practice. The [2026 reporting scale](https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.htm.html) is 1–6 in half bands with a comparable 0–120 overall during the transition. [IELTS Academic](https://ielts.org/take-a-test/test-types/ielts-academic-test/) specifies 40 Listening, 40 Reading, two Writing tasks and three Speaking parts. IELTS section band anchors are averages that vary by form. The diagnostic contract uses raw practice accuracy for uncalibrated forms, with task criteria for subjective work. No score receives an official label.
+
+See the [source and license register](specs/012-exam-mate/sources.md), [design system](specs/design-system.md), [spec](specs/012-exam-mate/spec.md), [plan](specs/012-exam-mate/plan.md), and [acceptance evidence](specs/012-exam-mate/acceptance.md).
+
 ## Definition of Done
 - Semua alur utama berjalan sepenuhnya tanpa internet setelah aset diimpor.
 - Build debug berhasil, unit/instrumented tests lulus; manual QA pada ponsel nyata.
