@@ -7,16 +7,19 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,11 +28,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,20 +44,30 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -71,6 +87,8 @@ import com.englishprep.ai.ui.components.SelectableOptionRow
 import com.englishprep.ai.ui.theme.AppSpacing
 import com.englishprep.ai.ui.theme.LocalSemanticStatusColors
 import com.englishprep.ai.ui.theme.MotionTokens
+import com.englishprep.ai.ui.theme.readerBodyStyle
+import kotlinx.coroutines.launch
 
 @Composable
 fun LearnRoute(
@@ -360,12 +378,27 @@ fun ModuleDetailScreen(
     onToggleBookmark: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val reduceMotion = LocalSemanticStatusColors.current.reduceMotion
+    var readerFontSizeSp by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(18f) }
+    var readerUseSerif by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var showReaderSettings by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val readerBodyTextStyle = com.englishprep.ai.ui.theme.readerBodyStyle(
+        fontSizeSp = readerFontSizeSp,
+        useSerif = readerUseSerif,
+    )
+    val topBarSectionTitle = when (state.module?.section) {
+        com.englishprep.ai.domain.models.ExamSection.STRUCTURE -> "Structure"
+        else -> state.module?.section?.label ?: "Materi"
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = state.module?.section?.label ?: "Materi",
+                        text = topBarSectionTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -411,15 +444,104 @@ fun ModuleDetailScreen(
         }
 
         ResponsiveScreenContainer(maxWidth = 760.dp, modifier = Modifier.padding(padding)) {
+            if (showReaderSettings) {
+                val sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                androidx.compose.material3.ModalBottomSheet(
+                    onDismissRequest = { showReaderSettings = false },
+                    sheetState = sheetState,
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
+                    ) {
+                        Text(
+                            text = "Pengaturan Tampilan Baca",
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                            Text(
+                                text = "Ukuran Huruf",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                                listOf(16f to "16pt", 18f to "18pt", 20f to "20pt").forEach { (sizeSp, label) ->
+                                    androidx.compose.material3.FilterChip(
+                                        selected = kotlin.math.abs(readerFontSizeSp - sizeSp) < 0.1f,
+                                        onClick = { readerFontSizeSp = sizeSp },
+                                        label = { Text(label) },
+                                        modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                                    )
+                                }
+                            }
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                            Text(
+                                text = "Gaya Huruf",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                                androidx.compose.material3.FilterChip(
+                                    selected = !readerUseSerif,
+                                    onClick = { readerUseSerif = false },
+                                    label = { Text("Sans-Serif") },
+                                    modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                                )
+                                androidx.compose.material3.FilterChip(
+                                    selected = readerUseSerif,
+                                    onClick = { readerUseSerif = true },
+                                    label = { Text("Serif Editorial") },
+                                    modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(AppSpacing.sm))
+                    }
+                }
+            }
+
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(AppSpacing.md),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
                 item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = mod.section.label,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.weight(1f),
+                        )
+                        androidx.compose.material3.IconButton(
+                            onClick = { showReaderSettings = true },
+                            modifier = Modifier
+                                .defaultMinSize(
+                                    minWidth = AppSpacing.minTouchTarget,
+                                    minHeight = AppSpacing.minTouchTarget,
+                                )
+                                .semantics { contentDescription = "Pengaturan tampilan baca" },
+                        ) {
+                            Text(
+                                text = "Aa",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
                     Text(
                         text = mod.title,
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.semantics { heading() },
                     )
                     Spacer(modifier = Modifier.height(AppSpacing.xs))
@@ -433,13 +555,179 @@ fun ModuleDetailScreen(
                 item {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
                     Spacer(modifier = Modifier.height(AppSpacing.md))
-                    LessonBlock(title = "Tujuan Pembelajaran", body = mod.objective)
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    LessonBlock(title = "Konsep & Aturan Inti", body = mod.theory)
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    LessonBlock(title = "Contoh Kerja", body = mod.workedExample.replace(" | ", "\n"))
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    LessonBlock(title = "Kesalahan Umum", body = mod.commonMistake)
+                    val jumpTargets = listOf(
+                        "Tujuan" to 1,
+                        "Konsep" to 2,
+                        "Contoh" to 3,
+                        "Kesalahan" to 4,
+                        "Latihan" to 5,
+                    )
+                    androidx.compose.foundation.lazy.LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        items(jumpTargets.size) { idx ->
+                            val (label, targetItem) = jumpTargets[idx]
+                            androidx.compose.material3.FilterChip(
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        val lastIdx = (listState.layoutInfo.totalItemsCount - 1).coerceAtLeast(0)
+                                        val clamped = targetItem.coerceAtMost(lastIdx)
+                                        if (reduceMotion) {
+                                            listState.scrollToItem(clamped)
+                                        } else {
+                                            listState.animateScrollToItem(clamped)
+                                        }
+                                    }
+                                },
+                                label = { Text(label) },
+                                modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                            )
+                        }
+                    }
+                }
+                item {
+                    androidx.compose.material3.Surface(
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Min),
+                        ) {
+                            androidx.compose.material3.Surface(
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier
+                                    .width(3.dp)
+                                    .fillMaxHeight(),
+                            ) {}
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(AppSpacing.md),
+                                verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                            ) {
+                                Text(
+                                    text = "Tujuan Pembelajaran",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.semantics { heading() },
+                                )
+                                Text(
+                                    text = mod.objective,
+                                    style = readerBodyTextStyle,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
+                        }
+                    }
+                }
+                item {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                    ) {
+                        Text(
+                            text = "Konsep & Aturan Inti",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        val ruleSegments = mod.theory
+                            .split(Regex("(?=\\(\\d+\\)\\s)"))
+                            .map { it.trim() }
+                            .filter { it.isNotBlank() }
+                        val hasNumberedRules = ruleSegments.count { it.startsWith("(") } >= 2
+                        if (hasNumberedRules) {
+                            ruleSegments.forEach { segment ->
+                                androidx.compose.material3.Surface(
+                                    shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(
+                                        text = segment,
+                                        style = readerBodyTextStyle,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(AppSpacing.md),
+                                    )
+                                }
+                            }
+                        } else {
+                            Text(
+                                text = mod.theory,
+                                style = readerBodyTextStyle,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                }
+                item {
+                    androidx.compose.material3.Surface(
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(AppSpacing.md),
+                            verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                        ) {
+                            Text(
+                                text = "Contoh Kerja",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.semantics { heading() },
+                            )
+                            Text(
+                                text = mod.workedExample.replace(" | ", "\n"),
+                                style = readerBodyTextStyle,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                }
+                item {
+                    androidx.compose.material3.Surface(
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f),
+                        border = androidx.compose.foundation.BorderStroke(
+                            1.dp,
+                            MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f),
+                        ),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(AppSpacing.md),
+                            verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                        ) {
+                            androidx.compose.foundation.layout.Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                            ) {
+                                androidx.compose.material3.Icon(
+                                    imageVector = androidx.compose.material.icons.Icons.Default.Info,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                )
+                                Text(
+                                    text = "Kesalahan Umum",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    modifier = Modifier.semantics { heading() },
+                                )
+                            }
+                            Text(
+                                text = mod.commonMistake,
+                                style = readerBodyTextStyle,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                            )
+                        }
+                    }
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
                 }

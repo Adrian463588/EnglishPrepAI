@@ -9,8 +9,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
+import com.englishprep.ai.data.room.ChatMessageEntity
 import com.englishprep.ai.domain.engines.AudioPlaybackState
+import com.englishprep.ai.domain.engines.LlmModelState
 import com.englishprep.ai.domain.models.ContentPackSummary
+import com.englishprep.ai.domain.models.CourseModuleItem
 import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamMode
 import com.englishprep.ai.domain.models.ExamSection
@@ -21,22 +24,30 @@ import com.englishprep.ai.domain.models.PassageItem
 import com.englishprep.ai.domain.models.QuestionItem
 import com.englishprep.ai.domain.models.ScoreEstimate
 import com.englishprep.ai.domain.models.TaskType
+import com.englishprep.ai.data.datastore.UserSettings
 import com.englishprep.ai.scoring.ItpScoringEngine
 import com.englishprep.ai.scoring.ItpSectionRawInput
 import com.englishprep.ai.scoring.ItpSectionType
 import com.englishprep.ai.ui.components.tabular
+import com.englishprep.ai.ui.feature.chat.ChatScreen
+import com.englishprep.ai.ui.feature.chat.ChatUiState
 import com.englishprep.ai.ui.feature.exam.ExamScreen
 import com.englishprep.ai.ui.feature.exam.ExamUiState
 import com.englishprep.ai.ui.feature.home.HomeScreen
 import com.englishprep.ai.ui.feature.home.HomeUiState
+import com.englishprep.ai.ui.feature.learn.ModuleDetailScreen
+import com.englishprep.ai.ui.feature.learn.ModuleDetailUiState
 import com.englishprep.ai.ui.feature.practice.PracticeScreen
 import com.englishprep.ai.ui.feature.practice.PracticeUiState
+import com.englishprep.ai.ui.feature.profile.ProfileScreen
+import com.englishprep.ai.ui.feature.profile.ProfileUiState
 import com.englishprep.ai.ui.feature.results.QuestionReviewRow
 import com.englishprep.ai.ui.feature.results.ResultsScreen
 import com.englishprep.ai.ui.feature.results.ResultsUiState
 import com.englishprep.ai.ui.theme.EnglishPrepTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -462,4 +473,138 @@ class ExamMateScreenshotTest {
         provenance = if (supplemental) "Christopher Beanland / QuALITY (CC BY 4.0)" else "Original",
         audioBytes = if (supplemental) 0L else 4_200_000L,
     )
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun chat_greeting_dark() {
+        capture("chat_greeting_dark") {
+            EnglishPrepTheme(darkTheme = true, reduceMotion = true) {
+                ChatScreen(
+                    state = ChatUiState(
+                        selectedExam = ExamId.ITP_L1,
+                        llmState = LlmModelState.Unloaded,
+                        contextSourceId = "ITP-MOD-09",
+                        contextTitle = "Written Expression: Prepositional Idioms",
+                        moduleTitlesById = persistentMapOf(
+                            "ITP-MOD-09" to "Written Expression: Prepositional Idioms",
+                        ),
+                        messages = persistentListOf(
+                            ChatMessageEntity(
+                                id = "MSG-1",
+                                threadId = "THR-1",
+                                role = "USER",
+                                text = "halo",
+                                citationsJson = null,
+                                modelId = null,
+                                createdAt = 1L,
+                            ),
+                            ChatMessageEntity(
+                                id = "MSG-2",
+                                threadId = "THR-1",
+                                role = "ASSISTANT",
+                                text = "Halo! Ada materi TOEFL ITP Level 1 atau soal yang ingin kita bahas bersama?",
+                                citationsJson = """["ITP-MOD-09"]""",
+                                modelId = "local-search",
+                                createdAt = 2L,
+                            ),
+                        ),
+                    ),
+                    onBack = {},
+                    onOpenModelManager = {},
+                    onDraftChange = {},
+                    onSend = {},
+                    onCancel = {},
+                    onClearChat = {},
+                    onRegenerate = {},
+                    onOpenModule = {},
+                )
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun module_reader_dark() {
+        capture("module_reader_dark") {
+            EnglishPrepTheme(darkTheme = true, reduceMotion = true) {
+                SampleModuleReader()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun module_reader_light() {
+        capture("module_reader_light") {
+            EnglishPrepTheme(darkTheme = false, reduceMotion = true) {
+                SampleModuleReader()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun profile_grouped_dark() {
+        capture("profile_grouped_dark") {
+            EnglishPrepTheme(darkTheme = true, reduceMotion = true) {
+                ProfileScreen(
+                    state = ProfileUiState(settings = UserSettings()),
+                    onSelectLanguage = {},
+                    onSelectTheme = {},
+                    onSelectSpeed = {},
+                    onToggleFontBoost = {},
+                    onToggleReduceMotion = {},
+                    onToggleHaptics = {},
+                    onToggleReminder = {},
+                    onImportGemma4 = {},
+                    onImportWhisper = {},
+                    onImportPack = {},
+                    onActivateModel = {},
+                    onDeleteModel = {},
+                    onOpenExternalUrl = {},
+                    onExportBackup = {},
+                    onRestoreBackup = {},
+                    onDeleteAllData = {},
+                    onDismissBanner = {},
+                    onOpenModelManager = {},
+                )
+            }
+        }
+    }
+
+    @Composable
+    private fun SampleModuleReader() {
+        val sampleModule = CourseModuleItem(
+            id = "ITP-MOD-04",
+            examId = ExamId.ITP_L1,
+            section = ExamSection.STRUCTURE,
+            title = "Structure: Clauses, Inversion & Subject-Verb Agreement",
+            objective = "Melengkapi struktur kalimat akademik dengan subjek, kata kerja utama, dan inversi yang tepat.",
+            theory = "(1) Pisahkan frasa preposisi dan appositive antara koma agar inti Subject + Verb terlihat. (2) Periksa jumlah klausa: N klausa membutuhkan N-1 konektor yang tepat. (3) Jika kalimat diawali ekspresi negatif seperti Never atau Seldom, gunakan inversi Auxiliary + Subject + Verb.",
+            workedExample = "'Seldom ___ such rapid coastal sedimentation.' -> 'have researchers documented'",
+            commonMistake = "Lupa melakukan inversi setelah kata keterangan negatif di awal kalimat.",
+            difficulty = "B1-B2",
+            estimatedMinutes = 20,
+            sortIndex = 4,
+            license = "CC BY 4.0",
+            provenance = "Original + ESL Grammar",
+        )
+        ModuleDetailScreen(
+            state = ModuleDetailUiState(
+                isLoading = false,
+                module = sampleModule,
+                isBookmarked = true,
+                audioState = AudioPlaybackState(),
+            ),
+            onBack = {},
+            onAskTutor = {},
+            onAnswerDrill = { _, _ -> },
+            onCheckDrill = { _, _, _ -> },
+            onToggleAudio = {},
+            onReplayAudio = {},
+            onSeekAudio = {},
+            onSetSpeed = {},
+            onToggleBookmark = {},
+        )
+    }
 }

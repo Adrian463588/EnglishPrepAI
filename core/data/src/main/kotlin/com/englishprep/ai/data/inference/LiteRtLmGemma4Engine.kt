@@ -66,14 +66,25 @@ class LiteRtLmGemma4Engine @Inject constructor(
                     unloadLocked()
                     _state.value = LlmModelState.Loading(modelName)
                     val cacheDir = File(context.cacheDir, "inference").apply { mkdirs() }.absolutePath
-                    val config = EngineConfig(
-                        modelPath = file.absolutePath,
-                        backend = Backend.CPU(),
-                        maxNumTokens = 1024,
-                        cacheDir = cacheDir,
-                    )
-                    val instance = Engine(config)
-                    instance.initialize()
+                    val instance = try {
+                        Engine(
+                            EngineConfig(
+                                modelPath = file.absolutePath,
+                                backend = Backend.GPU(),
+                                maxNumTokens = 2048,
+                                cacheDir = cacheDir,
+                            ),
+                        ).also { it.initialize() }
+                    } catch (_: Throwable) {
+                        Engine(
+                            EngineConfig(
+                                modelPath = file.absolutePath,
+                                backend = Backend.CPU(),
+                                maxNumTokens = 2048,
+                                cacheDir = cacheDir,
+                            ),
+                        ).also { it.initialize() }
+                    }
                     engine = instance
                     _state.value = LlmModelState.Ready(modelName = modelName, variant = variant)
                 }.onFailure { err ->

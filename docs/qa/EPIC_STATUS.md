@@ -1,9 +1,9 @@
 # QA & EPIC Traceability Ledger (`ENGLISH_PREP_EPIC_CHECKLIST`)
 
-- **Project**: English Prep AI (`com.englishprep.ai`, `v1.2.0`, `versionCode = 4`)
-- **Audit Date**: `2026-12-04` (Sprint 013 TOEFL ITP Indonesia Closure)
+- **Project**: English Prep AI (`com.englishprep.ai`, `v1.3.0`, `versionCode = 5`)
+- **Audit Date**: `2026-12-04` (Sprint 014 Academic Editorial Reader & Intent-Aware Tutor Closure)
 - **Tested Hardware**: Samsung Galaxy `SM-G988B` (`RRCN3008VYE`, Android 13, `arm64-v8a`, `1080x2400`) & audit Mobile MCP awal pada `QSWSEMRKNFZ9LJRC` (Android 16, `1220x2712`)
-- **Automated Verification**: `19/19` `:core:scoring:test`, `2/2` `:core:model:test`, `62/62` `:app:testDebugUnitTest` (`0` skipped), `10/10` Roborazzi baselines (`:app:verifyRoborazziDebug`), `5/5` `:app:connectedDebugAndroidTest` on `SM-G988B`, `lintDebug` (`0` errors, `81` warnings), R8 `assembleRelease` (`aapt2` verified `versionCode=4`, `versionName=1.2.0`, `0` `INTERNET`, `0` `application-debuggable`), `python -m unittest scripts.test_ingest_datasets scripts.toefl_itp_pipeline.test_pipeline` (`7/7`), `python tools/devsecops_scan.py` (`865` tracked files, `0` alerts).
+- **Automated Verification**: `19/19` `:core:scoring:test`, `2/2` `:core:model:test`, `73/73` `:app:testDebugUnitTest` (`0` skipped), `14/14` Roborazzi baselines (`:app:verifyRoborazziDebug`), `5/5` `:app:connectedDebugAndroidTest` on `SM-G988B`, `lintDebug` (`0` errors, `82` warnings), R8 `assembleRelease` (`aapt2` verified `versionCode='5'`, `versionName='1.3.0'`, `0` `INTERNET`), `python -m unittest scripts.test_ingest_datasets scripts.toefl_itp_pipeline.test_pipeline` (`7/7`), `python tools/devsecops_scan.py` (`888` tracked files, `0` alerts).
 
 > Rule: Items requiring user-imported multi-GB `.litertlm`/`.onnx` weights, independent physical Switch Access sessions, or human linguistic/psychometric peer review across authored items remain `[ ]` (`PARTIAL` / `BLOCKED_EXTERNAL`) until those external artifacts or human reviews are completed.
 

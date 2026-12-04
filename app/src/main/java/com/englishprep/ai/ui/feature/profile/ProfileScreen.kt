@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -31,6 +32,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -184,130 +186,203 @@ fun ProfileScreen(
             }
 
             item {
-                SectionHeading(text = "Preferensi")
-                Spacer(modifier = Modifier.height(AppSpacing.xs))
-                PreferenceRow(
-                    title = "Bahasa Antarmuka",
-                    subtitle = state.settings.language.label,
-                    onClick = { showLanguageDialog = true },
-                )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                PreferenceRow(
-                    title = "Tampilan",
-                    subtitle = state.settings.themeMode.label,
-                    onClick = { showThemeDialog = true },
-                )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                Column(modifier = Modifier.padding(vertical = AppSpacing.sm)) {
-                    Text("Kecepatan Audio Default (Latihan)", style = MaterialTheme.typography.titleMedium)
-                    Spacer(modifier = Modifier.height(AppSpacing.xs))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                        listOf(0.85f, 1.0f, 1.25f).forEach { sp ->
-                            FilterChip(
-                                selected = kotlin.math.abs(state.settings.audioSpeedPractice - sp) < 0.05f,
-                                onClick = { onSelectSpeed(sp) },
-                                label = { Text("${sp}x") },
-                                modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val deviceMemorySummary = remember(context) { formatDeviceMemorySummary(context) }
+                val isLlmReady = state.llmState is LlmModelState.Ready
+                val aiBadgeText = when (state.llmState) {
+                    is LlmModelState.Ready -> "Tutor Gemma 4 siap offline"
+                    is LlmModelState.Loading -> "Menyiapkan model Gemma 4…"
+                    is LlmModelState.Error -> "Periksa berkas model tutor"
+                    LlmModelState.Unloaded -> "Pencarian materi lokal aktif"
+                }
+                val aiSummary = when (state.llmState) {
+                    is LlmModelState.Ready -> "Tutor Gemma 4 & pencarian materi siap"
+                    is LlmModelState.Loading -> "Memuat bobot model ke memori…"
+                    is LlmModelState.Error -> "Periksa pengaturan atau pasang ulang model"
+                    LlmModelState.Unloaded -> if (state.sttState is SttModelState.Ready) {
+                        "Transkrip Speaking aktif • Impor Gemma 4 via SAF"
+                    } else {
+                        "Ketuk untuk impor model Gemma 4 atau transkrip"
+                    }
+                }
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(AppSpacing.md),
+                        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                    ) {
+                        SectionHeading(text = "AI Tutor & Model Lokal")
+                        Surface(
+                            shape = MaterialTheme.shapes.small,
+                            color = if (isLlmReady) {
+                                MaterialTheme.colorScheme.primaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceContainerHighest
+                            },
+                        ) {
+                            Text(
+                                text = aiBadgeText,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (isLlmReady) {
+                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                modifier = Modifier.padding(horizontal = AppSpacing.sm, vertical = AppSpacing.xs),
                             )
                         }
-                    }
-                }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                ToggleRow("Perbesar Skala Teks Bacaan", state.settings.fontScaleBoost, onToggleFontBoost)
-                ToggleRow("Kurangi Animasi", state.settings.reduceMotion, onToggleReduceMotion)
-                ToggleRow("Getar Haptik Saat Selesai", state.settings.hapticsEnabled, onToggleHaptics)
-                ToggleRow("Pengingat Belajar Harian (Lokal)", state.settings.reminderEnabled, onToggleReminder)
-            }
-
-            item {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
-                Spacer(modifier = Modifier.height(AppSpacing.sm))
-                SectionHeading(text = "Konten Offline")
-                Spacer(modifier = Modifier.height(AppSpacing.xs))
-                PreferenceRow(
-                    title = "Paket Soal & Audio",
-                    subtitle = "Tambahkan paket dari penyimpanan perangkat",
-                    onClick = onImportPack,
-                    trailing = {
                         Text(
-                            text = "Impor",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
+                            text = deviceMemorySummary,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                    },
-                )
-            }
-
-            item {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
-                Spacer(modifier = Modifier.height(AppSpacing.sm))
-                SectionHeading(text = "Tutor dan transkrip")
-                Spacer(modifier = Modifier.height(AppSpacing.xs))
-                val aiSummary = when (val llm = state.llmState) {
-                    is LlmModelState.Ready -> "Tutor siap digunakan"
-                    is LlmModelState.Loading -> "Menyiapkan tutor…"
-                    is LlmModelState.Error -> "Periksa pengaturan tutor"
-                    LlmModelState.Unloaded -> if (state.sttState is SttModelState.Ready) {
-                        "Transkrip otomatis tersedia"
-                    } else {
-                        "Pencarian materi tersedia"
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        PreferenceRow(
+                            title = "Atur tutor dan transkrip",
+                            subtitle = aiSummary,
+                            onClick = onOpenModelManager,
+                        )
                     }
-                }
-                PreferenceRow(
-                    title = "Atur tutor dan transkrip",
-                    subtitle = aiSummary,
-                    onClick = onOpenModelManager,
-                )
-                state.securityPosture?.let { posture ->
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                    val modeLabel = if (posture.r8ExpectedOnRelease) {
-                        "Aplikasi distribusi"
-                    } else {
-                        "Aplikasi uji coba"
-                    }
-                    PreferenceRow(
-                        title = "Keamanan aplikasi",
-                        subtitle = modeLabel,
-                        onClick = { showSecurityDialog = true },
-                    )
                 }
             }
 
             item {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
-                Spacer(modifier = Modifier.height(AppSpacing.sm))
-                SectionHeading(text = "Privasi & Data")
-                Spacer(modifier = Modifier.height(AppSpacing.xs))
-                PreferenceRow(
-                    title = "Ekspor Cadangan Data",
-                    subtitle = "Simpan riwayat dan progres sebagai cadangan",
-                    onClick = onExportBackup,
-                )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                PreferenceRow(
-                    title = "Pulihkan Cadangan Data",
-                    subtitle = "Muat ulang riwayat dari cadangan",
-                    onClick = onRestoreBackup,
-                )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                PreferenceRow(
-                    title = "Hapus Semua Riwayat Belajar",
-                    subtitle = "Hapus sesi ujian, skor, progres, & riwayat chat dari perangkat",
-                    onClick = { showDeleteConfirm = true },
-                    trailing = {
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(modifier = Modifier.padding(AppSpacing.md)) {
+                        SectionHeading(text = "Preferensi Belajar")
+                        Spacer(modifier = Modifier.height(AppSpacing.xs))
+                        PreferenceRow(
+                            title = "Bahasa Antarmuka",
+                            subtitle = state.settings.language.label,
+                            onClick = { showLanguageDialog = true },
+                        )
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        PreferenceRow(
+                            title = "Tampilan",
+                            subtitle = state.settings.themeMode.label,
+                            onClick = { showThemeDialog = true },
+                        )
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        Column(modifier = Modifier.padding(vertical = AppSpacing.sm)) {
+                            Text("Kecepatan Audio Default (Latihan)", style = MaterialTheme.typography.titleMedium)
+                            Spacer(modifier = Modifier.height(AppSpacing.xs))
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                                listOf(0.85f, 1.0f, 1.15f, 1.25f).forEach { sp ->
+                                    FilterChip(
+                                        selected = kotlin.math.abs(state.settings.audioSpeedPractice - sp) < 0.05f,
+                                        onClick = { onSelectSpeed(sp) },
+                                        label = { Text("${sp}x") },
+                                        modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                                    )
+                                }
+                            }
+                        }
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        ToggleRow("Perbesar Skala Teks Bacaan", state.settings.fontScaleBoost, onToggleFontBoost)
+                        ToggleRow("Kurangi Animasi", state.settings.reduceMotion, onToggleReduceMotion)
+                        ToggleRow("Getar Haptik Saat Selesai", state.settings.hapticsEnabled, onToggleHaptics)
+                        ToggleRow("Pengingat Belajar Harian (Lokal)", state.settings.reminderEnabled, onToggleReminder)
+                    }
+                }
+            }
+
+            item {
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(modifier = Modifier.padding(AppSpacing.md)) {
+                        SectionHeading(text = "Konten & Cadangan Offline")
+                        Spacer(modifier = Modifier.height(AppSpacing.xs))
+                        PreferenceRow(
+                            title = "Paket Soal & Audio",
+                            subtitle = "Tambahkan paket dari penyimpanan perangkat",
+                            onClick = onImportPack,
+                            trailing = {
+                                Text(
+                                    text = "Impor",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            },
+                        )
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        PreferenceRow(
+                            title = "Ekspor Cadangan Data",
+                            subtitle = "Simpan riwayat dan progres sebagai cadangan",
+                            onClick = onExportBackup,
+                        )
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        PreferenceRow(
+                            title = "Pulihkan Cadangan Data",
+                            subtitle = "Muat ulang riwayat dari cadangan",
+                            onClick = onRestoreBackup,
+                        )
+                        state.securityPosture?.let { posture ->
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                            val modeLabel = if (posture.r8ExpectedOnRelease) {
+                                "Aplikasi distribusi"
+                            } else {
+                                "Aplikasi uji coba"
+                            }
+                            PreferenceRow(
+                                title = "Keamanan aplikasi",
+                                subtitle = modeLabel,
+                                onClick = { showSecurityDialog = true },
+                            )
+                        }
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        PreferenceRow(
+                            title = "Lihat Lisensi Open-Source & Pihak Ketiga",
+                            subtitle = "1.725 soal latihan, bacaan referensi & audio lokal • Skor latihan non-resmi",
+                            onClick = { showOssLicenses = true },
+                        )
+                    }
+                }
+            }
+
+            item {
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.25f),
+                    border = androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        MaterialTheme.colorScheme.error.copy(alpha = 0.45f),
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(modifier = Modifier.padding(AppSpacing.md)) {
                         Text(
-                            text = "Hapus",
-                            style = MaterialTheme.typography.labelLarge,
+                            text = "Zona Berbahaya",
+                            style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.error,
                         )
-                    },
-                )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                PreferenceRow(
-                    title = "Lihat Lisensi Open-Source & Pihak Ketiga",
-                    subtitle = "1.725 soal latihan, bacaan referensi & audio lokal • Skor latihan non-resmi",
-                    onClick = { showOssLicenses = true },
-                )
+                        Spacer(modifier = Modifier.height(AppSpacing.xs))
+                        PreferenceRow(
+                            title = "Hapus Semua Riwayat Belajar",
+                            subtitle = "Hapus sesi ujian, skor, progres, & riwayat chat dari perangkat",
+                            onClick = { showDeleteConfirm = true },
+                            trailing = {
+                                Text(
+                                    text = "Hapus",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                            },
+                        )
+                    }
+                }
             }
         }
     }
@@ -440,6 +515,32 @@ fun ProfileScreen(
             },
         )
     }
+}
+
+internal fun formatDeviceMemorySummary(context: android.content.Context): String {
+    return runCatching {
+        val am = context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        val memInfo = android.app.ActivityManager.MemoryInfo()
+        am?.getMemoryInfo(memInfo)
+        val totalRamGb = memInfo.totalMem.toDouble() / (1024.0 * 1024.0 * 1024.0)
+        val freeStorageGb = context.filesDir.usableSpace.toDouble() / (1024.0 * 1024.0 * 1024.0)
+        val ramText = if (totalRamGb >= 0.5) {
+            String.format(java.util.Locale.US, "%.1f GB RAM", totalRamGb)
+        } else {
+            "RAM perangkat terdeteksi"
+        }
+        val storageText = if (freeStorageGb >= 0.1) {
+            String.format(java.util.Locale.US, "%.1f GB ruang tersedia", freeStorageGb)
+        } else {
+            "Penyimpanan internal"
+        }
+        val compatText = if (totalRamGb in 0.5..5.9) {
+            "Gemma 4 E2B IT memerlukan ±6 GB RAM dan ±2,6 GB penyimpanan"
+        } else {
+            "Kompatibel dengan Gemma 4 E2B IT (±2,6 GB)"
+        }
+        "$ramText • $storageText • $compatText"
+    }.getOrElse { "Gemma 4 E2B IT memerlukan ±6 GB RAM dan ±2,6 GB penyimpanan" }
 }
 
 @Composable

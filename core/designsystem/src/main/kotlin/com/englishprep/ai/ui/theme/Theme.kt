@@ -67,9 +67,9 @@ private val DarkColors = darkColorScheme(
     outline = HairlineOutlineDark,
     outlineVariant = HairlineOutlineDark,
     error = SemanticErrorDark,
-    onError = Color(0xFF601410),
+    onError = Color(0xFF690005),
     errorContainer = SemanticErrorContainerDark,
-    onErrorContainer = Color(0xFFF9DEDC),
+    onErrorContainer = Color(0xFFFFDAD6),
 )
 
 @Immutable

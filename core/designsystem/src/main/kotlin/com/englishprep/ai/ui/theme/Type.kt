@@ -7,5 +7,14 @@ import androidx.compose.ui.unit.sp
 val PassageTextStyle = TextStyle(
     fontFamily = FontFamily.Serif,
     fontSize = 18.sp,
-    lineHeight = 28.sp,
+    lineHeight = 29.sp,
 )
+
+fun readerBodyStyle(fontSizeSp: Float = 18f, useSerif: Boolean = false): TextStyle {
+    val size = fontSizeSp.coerceIn(15f, 22f)
+    return TextStyle(
+        fontFamily = if (useSerif) FontFamily.Serif else FontFamily.SansSerif,
+        fontSize = size.sp,
+        lineHeight = (size * 1.6f).sp,
+    )
+}

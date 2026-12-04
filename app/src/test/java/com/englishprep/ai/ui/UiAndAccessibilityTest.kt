@@ -26,9 +26,11 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.englishprep.ai.data.datastore.ThemeMode
 import com.englishprep.ai.data.datastore.UserSettings
+import com.englishprep.ai.data.room.ChatMessageEntity
 import com.englishprep.ai.data.room.ModelInstallEntity
 import com.englishprep.ai.domain.engines.LlmModelState
 import com.englishprep.ai.domain.models.ContentPackSummary
+import com.englishprep.ai.domain.models.CourseModuleItem
 import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamMode
 import com.englishprep.ai.domain.models.ExamSection
@@ -49,12 +51,15 @@ import com.englishprep.ai.ui.feature.chat.ChatScreen
 import com.englishprep.ai.ui.feature.chat.ChatUiState
 import com.englishprep.ai.ui.feature.exam.ExamScreen
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import com.englishprep.ai.ui.feature.exam.ExamUiState
 import com.englishprep.ai.ui.feature.exam.QuestionNavigatorSheetContent
 import com.englishprep.ai.ui.feature.home.HomeScreen
 import com.englishprep.ai.ui.feature.home.HomeUiState
 import com.englishprep.ai.ui.feature.learn.LearnScreen
 import com.englishprep.ai.ui.feature.learn.LearnUiState
+import com.englishprep.ai.ui.feature.learn.ModuleDetailScreen
+import com.englishprep.ai.ui.feature.learn.ModuleDetailUiState
 import com.englishprep.ai.ui.feature.practice.PracticeScreen
 import com.englishprep.ai.ui.feature.practice.PracticeUiState
 import com.englishprep.ai.ui.feature.profile.ModelManagerScreen
@@ -209,7 +214,7 @@ class UiAndAccessibilityTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Cari materi di perangkat").assertIsDisplayed()
+        composeRule.onNodeWithText("Pencarian materi lokal • Ketuk untuk aktifkan Gemma 4").assertIsDisplayed()
         composeRule.onNodeWithText("Simulasi sedang berjalan").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Kirim pertanyaan").assertHeightIsAtLeast(48.dp).performClick()
         assertEquals("Strict mode must prevent sending chat queries", 0, sentCount)
@@ -917,7 +922,7 @@ class UiAndAccessibilityTest {
             }
         }
         composeRule.onNodeWithText("Tutor belajar").assertIsDisplayed()
-        composeRule.onNodeWithText("Cari materi di perangkat").assertIsDisplayed()
+        composeRule.onNodeWithText("Pencarian materi lokal • Ketuk untuk aktifkan Gemma 4").assertIsDisplayed()
     }
 
     @Test
@@ -1160,5 +1165,146 @@ class UiAndAccessibilityTest {
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Flagged solar energy question"))
         composeRule.onNodeWithText("Flagged solar energy question").assertIsDisplayed()
         composeRule.onAllNodesWithText("Normal unflagged item").assertCountEquals(0)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun `chat screen shows offline search banner human citations and 48dp message actions`() {
+        var openedModuleId = ""
+        composeRule.setContent {
+            EnglishPrepTheme(reduceMotion = true) {
+                ChatScreen(
+                    state = ChatUiState(
+                        selectedExam = ExamId.ITP_L1,
+                        llmState = LlmModelState.Unloaded,
+                        contextSourceId = "ITP-MOD-09",
+                        contextTitle = "Written Expression: Prepositional Idioms",
+                        moduleTitlesById = persistentMapOf(
+                            "ITP-MOD-09" to "Written Expression: Prepositional Idioms",
+                        ),
+                        messages = persistentListOf(
+                            ChatMessageEntity(
+                                id = "M-1",
+                                threadId = "T-1",
+                                role = "USER",
+                                text = "halo",
+                                citationsJson = null,
+                                modelId = null,
+                                createdAt = 1L,
+                            ),
+                            ChatMessageEntity(
+                                id = "M-2",
+                                threadId = "T-1",
+                                role = "ASSISTANT",
+                                text = "Halo! Siap bantu materi TOEFL ITP Level 1 hari ini.",
+                                citationsJson = """["ITP-MOD-09"]""",
+                                modelId = "local-search",
+                                createdAt = 2L,
+                            ),
+                        ),
+                    ),
+                    onBack = {},
+                    onOpenModelManager = {},
+                    onDraftChange = {},
+                    onSend = {},
+                    onCancel = {},
+                    onOpenModule = { openedModuleId = it },
+                )
+            }
+        }
+        composeRule.onNodeWithText("Mode Pencarian Materi Aktif").assertIsDisplayed()
+        composeRule.onNodeWithText("Kelola Model").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Pencarian Materi").assertIsDisplayed()
+        composeRule.onAllNodesWithText("[ITP-MOD-09]").assertCountEquals(0)
+        composeRule.onNodeWithText("Written Expression: Prepositional Idioms").performClick()
+        assertEquals("ITP-MOD-09", openedModuleId)
+        composeRule.onNodeWithContentDescription("Salin jawaban").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithContentDescription("Buat ulang jawaban").assertHeightIsAtLeast(48.dp)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun `module detail screen displays short Structure top bar jump chips and Aa reader sheet`() {
+        val sampleModule = CourseModuleItem(
+            id = "ITP-MOD-04",
+            examId = ExamId.ITP_L1,
+            section = ExamSection.STRUCTURE,
+            title = "Structure: Clauses & Inversion",
+            objective = "Memahami pola subjek, kata kerja utama, dan inversi.",
+            theory = "(1) Pisahkan frasa preposisi. (2) Gunakan inversi sesudah kata negatif.",
+            workedExample = "'Seldom ___ such storms.' -> 'have residents seen'",
+            commonMistake = "Lupa melakukan inversi setelah adverbia negatif.",
+            difficulty = "B1-B2",
+            estimatedMinutes = 20,
+            sortIndex = 4,
+            license = "CC BY 4.0",
+            provenance = "Original",
+        )
+        composeRule.setContent {
+            EnglishPrepTheme(reduceMotion = true) {
+                ModuleDetailScreen(
+                    state = ModuleDetailUiState(
+                        isLoading = false,
+                        module = sampleModule,
+                    ),
+                    onBack = {},
+                    onAskTutor = {},
+                    onAnswerDrill = { _, _ -> },
+                    onCheckDrill = { _, _, _ -> },
+                    onToggleAudio = {},
+                    onReplayAudio = {},
+                    onSeekAudio = {},
+                    onSetSpeed = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("Structure").assertIsDisplayed()
+        composeRule.onNodeWithText("Tujuan").assertIsDisplayed()
+        composeRule.onNodeWithText("Konsep").assertIsDisplayed()
+        composeRule.onNodeWithText("Contoh").assertIsDisplayed()
+        composeRule.onNodeWithText("Kesalahan").assertIsDisplayed()
+        composeRule.onNodeWithText("Latihan").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Pengaturan tampilan baca")
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.onNodeWithText("Pengaturan Tampilan Baca").assertIsDisplayed()
+        composeRule.onNodeWithText("Serif Editorial").assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.onNodeWithText("20pt").assertHeightIsAtLeast(48.dp).performClick()
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun `profile screen groups settings into AI tutor preferences offline backup and danger zone`() {
+        composeRule.setContent {
+            EnglishPrepTheme(reduceMotion = true) {
+                ProfileScreen(
+                    state = ProfileUiState(settings = UserSettings()),
+                    onSelectLanguage = {},
+                    onSelectTheme = {},
+                    onSelectSpeed = {},
+                    onToggleFontBoost = {},
+                    onToggleReduceMotion = {},
+                    onToggleHaptics = {},
+                    onToggleReminder = {},
+                    onImportGemma4 = {},
+                    onImportWhisper = {},
+                    onImportPack = {},
+                    onActivateModel = {},
+                    onDeleteModel = {},
+                    onOpenExternalUrl = {},
+                    onExportBackup = {},
+                    onRestoreBackup = {},
+                    onDeleteAllData = {},
+                    onDismissBanner = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("AI Tutor & Model Lokal").assertIsDisplayed()
+        composeRule.onNodeWithText("Pencarian materi lokal aktif").assertIsDisplayed()
+        composeRule.onNodeWithText("Preferensi Belajar").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Konten & Cadangan Offline"))
+        composeRule.onNodeWithText("Konten & Cadangan Offline").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Zona Berbahaya"))
+        composeRule.onNodeWithText("Zona Berbahaya").assertIsDisplayed()
     }
 }

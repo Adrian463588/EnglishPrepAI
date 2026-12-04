@@ -150,10 +150,16 @@ class ExamCatalogRepositoryImpl @Inject constructor(
             .filter { examId == null || it.examId == examId.name || it.examId == "ALL" }
             .take(limit)
             .map { hit ->
+                val cleanBody = hit.body.replace(Regex("\\s+"), " ").trim()
+                val excerpt = if (cleanBody.length <= 420) cleanBody else {
+                    val sub = cleanBody.substring(0, 420)
+                    val end = maxOf(sub.lastIndexOf(". "), sub.lastIndexOf("! "), sub.lastIndexOf("? "))
+                    if (end >= 180) sub.substring(0, end + 1) else sub.substringBeforeLast(' ', sub) + "..."
+                }
                 RagSnippet(
                     sourceId = hit.moduleId,
                     title = hit.title,
-                    excerpt = hit.body.take(420),
+                    excerpt = excerpt,
                 )
             }
     }

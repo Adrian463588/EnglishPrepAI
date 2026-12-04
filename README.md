@@ -42,15 +42,15 @@
 
 ## Application Menus & Screenshots
 
-| Goal & Readiness Hub (`Beranda` Light) | Goal & Readiness Hub (`Beranda` Dark) | Written Expression (`[A]-[D]` Inline) | Unofficial ITP Score Report (`Hasil`) |
+| Goal & Readiness Hub (`Beranda` Light) | Goal & Readiness Hub (`Beranda` Dark) | Interactive Textbook Reader (`Materi`) | Intent-Aware Local AI Tutor (`Tutor Belajar`) |
 | :---: | :---: | :---: | :---: |
-| ![Home Light](app/src/test/snapshots/home_light_compact.png) | ![Home Dark](app/src/test/snapshots/home_dark_compact.png) | ![Written Expression](app/src/test/snapshots/exam_written_expression_light.png) | ![Score Report](app/src/test/snapshots/results_itp_score_report_light.png) |
-| Active pack card, single CTA, target readiness ring (`543` vs LPDP `500`), CEFR indicator, and `Ubah target` sheet. | Dark theme surface styling with high-contrast target progress ring and clean hierarchy. | Tappable underlined inline error spans `[A]-[D]` synced with `>=48dp` option rows and haptic feedback. | Estimated scaled score (`310-677`), CEFR badge, Indonesian target delta, section breakdown, and `Ditandai` filter. |
+| ![Home Light](app/src/test/snapshots/home_light_compact.png) | ![Home Dark](app/src/test/snapshots/home_dark_compact.png) | ![Module Reader](app/src/test/snapshots/module_reader_light.png) | ![Chat Tutor](app/src/test/snapshots/chat_greeting_dark.png) |
+| Academic Teal surfaces, single focal CTA, LPDP target readiness ring (`543` vs `500`), CEFR indicator, and `Ubah target` sheet. | High-contrast dark editorial surfaces with `83D5BC` teal accents and scannable hierarchy. | Untrimmed `Structure` header, `Aa` Sans/Serif font controls, jump chips, left-accented objectives, and numbered rules. | Conversational greeting handling, `Mode Pencarian Materi Aktif` banner, human module citations, and 48dp actions. |
 
-| Curriculum & Reference Library (`Materi`) | Full Tryout Catalog (`Latihan`) | Listening Audio Runner (`Ujian`) | Analytics & Settings (`Progres` / `Profil`) |
+| Written Expression (`[A]-[D]` Inline) | Unofficial ITP Score Report (`Hasil`) | Grouped Preferences & Diagnostics (`Profil`) | Listening Audio Runner (`Ujian`) |
 | :---: | :---: | :---: | :---: |
-| ![Materi](docs/screenshots/03-learn-modules.png) | ![Latihan](docs/screenshots/05-practice-packs.png) | ![Listening](docs/screenshots/06-exam-listening.png) | ![Profil](docs/screenshots/11-profile-security-r8.png) |
-| Bilingual modules, drills, bookmarks, and offline `Bacaan Referensi` viewer. | Separate explicit profiles for TOEFL ITP Level 1, TOEFL iBT (2026), and IELTS Academic. | Media3 ExoPlayer with speed control (`0.85x-1.25x`) in practice and replay enforcement in strict simulation. | Section accuracy trends, weak topic links, DataStore preferences, `ModelManager`, and R8 integrity dialog. |
+| ![Written Expression](app/src/test/snapshots/exam_written_expression_light.png) | ![Score Report](app/src/test/snapshots/results_itp_score_report_light.png) | ![Grouped Profile](app/src/test/snapshots/profile_grouped_dark.png) | ![Listening](app/src/test/snapshots/exam_listening_dark.png) |
+| Tappable underlined inline error spans `[A]-[D]` synced with `>=48dp` option rows and haptic feedback. | Estimated scaled score (`310-677`), CEFR badge, Indonesian target delta, section breakdown, and `Ditandai` filter. | 4 bordered sections (`AI Tutor & Model Lokal`, `Preferensi Belajar`, `Konten & Cadangan Offline`, `Zona Berbahaya`) with real device RAM readout. | Media3 ExoPlayer with speed control (`0.85x-1.25x`) in practice and replay enforcement in strict simulation. |
 
 ---
 

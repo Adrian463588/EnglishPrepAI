@@ -255,6 +255,7 @@ fun EnglishPrepRootApp() {
                         ChatRoute(
                             onBack = { navController.popBackStack() },
                             onOpenModelManager = { navController.navigate(AppRoute.ModelManager) },
+                            onOpenModule = { mid -> navController.navigate(AppRoute.ModuleDetail(mid)) },
                         )
                     }
                     composable<AppRoute.Progress> {

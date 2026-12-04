@@ -143,6 +143,31 @@ fun ModelManagerScreen(
                 }
 
                 item {
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    val deviceMemorySummary = remember(context) { formatDeviceMemorySummary(context) }
+                    Surface(
+                        shape = MaterialTheme.shapes.large,
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(AppSpacing.md),
+                            verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                        ) {
+                            Text(
+                                text = "Kesiapan Perangkat",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = deviceMemorySummary,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(AppSpacing.md))
                     SectionHeading(text = "Terpasang")
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
                     val llmText = when (state.llmState) {
