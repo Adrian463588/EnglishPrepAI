@@ -23,6 +23,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -98,6 +100,8 @@ fun VocabFlashcardRoute(
         state = state,
         onBack = onBack,
         onSelectCategory = viewModel::selectCategory,
+        onToggleFavoritesFilter = viewModel::toggleFavoritesFilter,
+        onToggleFavorite = viewModel::toggleFavorite,
         onSearchChange = viewModel::updateSearch,
         onSetFlashcardMode = viewModel::setFlashcardMode,
         onRevealCard = viewModel::toggleReveal,
@@ -124,6 +128,8 @@ fun VocabFlashcardScreen(
     onNextCard: () -> Unit,
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onToggleFavoritesFilter: () -> Unit = {},
+    onToggleFavorite: (String) -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -216,6 +222,14 @@ fun VocabFlashcardScreen(
                             modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
                         )
                     }
+                    item {
+                        FilterChip(
+                            selected = state.favoritesOnly,
+                            onClick = onToggleFavoritesFilter,
+                            label = { Text("Tersimpan (${state.favoriteCount})") },
+                            modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                        )
+                    }
                 }
 
                 if (state.entries.isEmpty()) {
@@ -236,9 +250,11 @@ fun VocabFlashcardScreen(
                         entry = card,
                         positionLabel = "${state.currentCardIndex + 1} / ${state.entries.size}",
                         intervalLabel = review?.let { "Interval: ${it.intervalDays} hr" } ?: "Kartu baru",
+                        isFavorite = review?.isFavorite == true,
                         revealed = state.cardRevealed,
                         onReveal = onRevealCard,
                         onSpeak = { onSpeak(card.term) },
+                        onToggleFavorite = { onToggleFavorite(card.id) },
                         onRate = { rating -> onRateCard(card.id, rating) },
                         onSkip = onNextCard,
                     )
@@ -251,6 +267,8 @@ fun VocabFlashcardScreen(
                         items(state.entries, key = { it.id }) { entry ->
                             VocabDictionaryRow(
                                 entry = entry,
+                                isFavorite = state.reviewsById[entry.id]?.isFavorite == true,
+                                onToggleFavorite = { onToggleFavorite(entry.id) },
                                 onSpeak = { onSpeak(entry.term) },
                             )
                         }
@@ -264,6 +282,8 @@ fun VocabFlashcardScreen(
 @Composable
 private fun VocabDictionaryRow(
     entry: VocabEntry,
+    isFavorite: Boolean,
+    onToggleFavorite: () -> Unit,
     onSpeak: () -> Unit,
 ) {
     Surface(
@@ -291,6 +311,19 @@ private fun VocabDictionaryRow(
                         text = "${entry.category.label} • ${entry.ipa}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                IconButton(
+                    onClick = onToggleFavorite,
+                    modifier = Modifier.defaultMinSize(
+                        minWidth = AppSpacing.minTouchTarget,
+                        minHeight = AppSpacing.minTouchTarget,
+                    ),
+                ) {
+                    Icon(
+                        imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
+                        contentDescription = if (isFavorite) "Hapus favorit ${entry.term}" else "Simpan favorit ${entry.term}",
+                        tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 IconButton(
@@ -338,9 +371,11 @@ private fun FlashcardDeckPane(
     entry: VocabEntry,
     positionLabel: String,
     intervalLabel: String,
+    isFavorite: Boolean,
     revealed: Boolean,
     onReveal: () -> Unit,
     onSpeak: () -> Unit,
+    onToggleFavorite: () -> Unit,
     onRate: (ReviewRating) -> Unit,
     onSkip: () -> Unit,
 ) {
@@ -393,6 +428,19 @@ private fun FlashcardDeckPane(
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f).semantics { heading() },
                     )
+                    IconButton(
+                        onClick = onToggleFavorite,
+                        modifier = Modifier.defaultMinSize(
+                            minWidth = AppSpacing.minTouchTarget,
+                            minHeight = AppSpacing.minTouchTarget,
+                        ),
+                    ) {
+                        Icon(
+                            imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
+                            contentDescription = if (isFavorite) "Hapus favorit ${entry.term}" else "Simpan favorit ${entry.term}",
+                            tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     IconButton(
                         onClick = onSpeak,
                         modifier = Modifier.defaultMinSize(

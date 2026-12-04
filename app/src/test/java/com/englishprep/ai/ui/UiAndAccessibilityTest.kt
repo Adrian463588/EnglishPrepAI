@@ -41,6 +41,8 @@ import com.englishprep.ai.domain.models.MistakeRecordItem
 import com.englishprep.ai.domain.models.PackStatus
 import com.englishprep.ai.domain.models.PassageItem
 import com.englishprep.ai.domain.models.QuestionItem
+import com.englishprep.ai.domain.models.SampleBankEntry
+import com.englishprep.ai.domain.models.SampleCategory
 import com.englishprep.ai.domain.models.TaskType
 import com.englishprep.ai.domain.models.VocabCategory
 import com.englishprep.ai.domain.models.VocabEntry
@@ -76,6 +78,8 @@ import com.englishprep.ai.ui.feature.results.ResultsScreen
 import com.englishprep.ai.ui.feature.results.ResultsUiState
 import com.englishprep.ai.ui.feature.vocab.VocabFlashcardScreen
 import com.englishprep.ai.ui.feature.vocab.VocabUiState
+import com.englishprep.ai.ui.feature.samples.SampleBankScreen
+import com.englishprep.ai.ui.feature.samples.SampleBankUiState
 import com.englishprep.ai.ui.theme.EnglishPrepTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -1429,5 +1433,158 @@ class UiAndAccessibilityTest {
         composeRule.onNodeWithContentDescription("Ganti jenis ujian (TOEFL ITP Level 1)").performClick()
         composeRule.onNodeWithText("TOEFL ITP Level 2").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("IELTS General Training").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `sampleBankScreen expands Speaking Cue Card with 60s timer and 48dp actions`() {
+        val sample = SampleBankEntry(
+            id = "SMP-SPK-01",
+            category = SampleCategory.SPEAKING_CUE_CARD,
+            examScope = "BOTH",
+            title = "Cue Card 1: A Skill You Learned Outside Formal Classes",
+            bandTarget = "Band 8.5",
+            prompt = "Describe a practical skill you learned outside school.",
+            bullets = listOf("What skill it is", "Why it remains useful"),
+            modelAnswer = "I taught myself soldering small headphone cables cleanly.",
+            keyVocabulary = listOf("solder", "self-reliant"),
+            examinerNotes = "Detail konkret membuat alur Part 2 terasa alami.",
+            followUpQuestions = listOf("Should schools teach practical repair skills?"),
+            prepSeconds = 60,
+            speakSeconds = 120,
+        )
+        var tutorSource: String? = null
+        composeRule.setContent {
+            var expandedId by remember { mutableStateOf<String?>(null) }
+            EnglishPrepTheme(reduceMotion = true) {
+                SampleBankScreen(
+                    state = SampleBankUiState(
+                        isLoading = false,
+                        entries = persistentListOf(sample),
+                        expandedEntryId = expandedId,
+                        totalCount = 54,
+                    ),
+                    onBack = {},
+                    onSelectCategory = {},
+                    onSearchChange = {},
+                    onToggleExpanded = { id -> expandedId = if (expandedId == id) null else id },
+                    onAskTutor = { tutorSource = it },
+                )
+            }
+        }
+        composeRule.onNodeWithText("Sampel Esai & Speaking").assertIsDisplayed()
+        composeRule.onNodeWithText("Cue Card 1: A Skill You Learned Outside Formal Classes").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Timer Persiapan (1 mnt) • 01:00").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Mulai Timer").performScrollTo().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Langsung 2:00").performScrollTo().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Bahas Sampel Ini di Tutor").performScrollTo().performClick()
+        assertEquals("SAMPLE-SMP-SPK-01", tutorSource)
+    }
+
+    @Test
+    fun `practiceScreen switches to section filter chips and starts single section drill`() {
+        val pack = ContentPackSummary(
+            packId = "IELTS-A-01",
+            examId = ExamId.IELTS_ACADEMIC,
+            edition = "2026.2",
+            title = "IELTS Academic Paket 1 — Science & Civic Infrastructure",
+            theme = "Full 85-item simulation",
+            status = PackStatus.READY,
+            blueprintCount = 85,
+            availableCount = 85,
+            durationMinutes = 165,
+            blueprintDurationMinutes = 165,
+            license = "Original",
+            provenance = "EnglishPrepAI-Original-2026",
+            audioBytes = 0L,
+        )
+        var launchedSection: ExamSection? = null
+        composeRule.setContent {
+            var selectedSec by remember { mutableStateOf<ExamSection?>(null) }
+            EnglishPrepTheme(reduceMotion = true) {
+                PracticeScreen(
+                    state = PracticeUiState(
+                        isLoading = false,
+                        selectedExam = ExamId.IELTS_ACADEMIC,
+                        selectedSection = selectedSec,
+                        packs = persistentListOf(pack),
+                    ),
+                    onStartPractice = {},
+                    onStartStrict = {},
+                    onDismissMessage = {},
+                    onSelectSection = { selectedSec = it },
+                    onStartSectionPractice = { _, sec -> launchedSection = sec },
+                )
+            }
+        }
+        composeRule.onNodeWithText("Paket Penuh").assertIsDisplayed()
+        composeRule.onNodeWithText("Listening").performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Latihan Listening • IELTS Academic Paket 1").performScrollTo().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Latihan Listening • IELTS Academic Paket 1").performClick()
+        assertEquals(ExamSection.LISTENING, launchedSection)
+    }
+
+    @Test
+    fun `vocabFlashcardScreen favorite star keeps 48dp target and triggers toggleFavorite`() {
+        val sampleVocab = VocabEntry(
+            id = "VOC-220",
+            category = VocabCategory.SLANG,
+            term = "chill out",
+            ipa = "/tʃɪl aʊt/",
+            indonesian = "santai sejenak",
+            definition = "To relax after stress.",
+            example = "Let's chill out before Friday.",
+            examScope = "IELTS",
+        )
+        var toggledId: String? = null
+        composeRule.setContent {
+            EnglishPrepTheme(reduceMotion = true) {
+                VocabFlashcardScreen(
+                    state = VocabUiState(
+                        isLoading = false,
+                        entries = persistentListOf(sampleVocab),
+                        favoriteCount = 1,
+                        dueCount = 1,
+                        totalCount = 260,
+                    ),
+                    onBack = {},
+                    onSelectCategory = {},
+                    onSearchChange = {},
+                    onSetFlashcardMode = {},
+                    onRevealCard = {},
+                    onRateCard = { _, _ -> },
+                    onNextCard = {},
+                    onSpeak = {},
+                    onToggleFavorite = { toggledId = it },
+                )
+            }
+        }
+        composeRule.onNodeWithContentDescription("Simpan favorit chill out").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithContentDescription("Simpan favorit chill out").performClick()
+        assertEquals("VOC-220", toggledId)
+    }
+
+    @Test
+    fun `progressScreen opens Kalkulator Skor Band & ITP modal bottom sheet`() {
+        composeRule.setContent {
+            EnglishPrepTheme(reduceMotion = true) {
+                ProgressScreen(
+                    state = ProgressUiState(
+                        isLoading = false,
+                        selectedExam = ExamId.IELTS_ACADEMIC,
+                    ),
+                    onOpenResults = {},
+                    onOpenModule = {},
+                    onOpenPractice = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("Kalkulator Skor Band & ITP").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Kalkulator Estimasi Skor (Non-Resmi)").assertIsDisplayed()
+        composeRule.onNodeWithText("TOEFL ITP L1").performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Estimasi ITP Level 1: 587 (CEFR B2)").assertIsDisplayed()
     }
 }

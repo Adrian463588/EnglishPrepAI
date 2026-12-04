@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-04",
-  "totalPacks": 18,
+  "totalPacks": 19,
   "packs": [
     {
       "packId": "ITP-L1-01",
@@ -308,6 +308,23 @@
       "fileName": "IELTS-G-01.json",
       "checksum": "5be557d47dd935f96126bdb6b511cbfada74e9153dde7c43a24e239d2cdc0487",
       "audioBytes": 1589096
+    },
+    {
+      "packId": "IELTS-G-02",
+      "exam": "IELTS_GENERAL",
+      "edition": "2026.2",
+      "title": "IELTS General Training Paket 2 — Community Skills & Urban Resilience",
+      "theme": "Full 85-item / 165-min IELTS General Training simulation (Ceramic Studio, Botanical Gift Shop, Lighting Survey, Sponge Streets, Bike Locker Notice, Clinic Safety & Repair Cafes).",
+      "status": "READY",
+      "blueprintCount": 85,
+      "availableCount": 85,
+      "durationMinutes": 165,
+      "blueprintDurationMinutes": 165,
+      "license": "Original",
+      "provenance": "EnglishPrepAI-Original-2026",
+      "fileName": "IELTS-G-02.json",
+      "checksum": "9d627bcf520f850cf78621fe5865c17df7706dcd8c0f6474f097d8b5ce49d9f6",
+      "audioBytes": 1477736
     }
   ]
 }

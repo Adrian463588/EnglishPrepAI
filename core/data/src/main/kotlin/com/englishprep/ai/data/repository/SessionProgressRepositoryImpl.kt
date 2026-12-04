@@ -287,8 +287,25 @@ class SessionProgressRepositoryImpl @Inject constructor(
                 lapses = next.lapses,
                 lastReviewedAt = next.lastReviewedAt,
                 nextReviewAt = next.nextReviewAt,
+                isFavorite = existing?.isFavorite ?: false,
             ),
         )
+    }
+
+    override suspend fun toggleVocabFavorite(entryId: String, nowMs: Long) {
+        val existing = sessionDao.getVocabReview(entryId)
+        val updated = existing?.copy(isFavorite = !existing.isFavorite)
+            ?: com.englishprep.ai.data.room.VocabReviewEntity(
+                entryId = entryId,
+                intervalDays = 0,
+                easeFactor = 2.5,
+                repetitions = 0,
+                lapses = 0,
+                lastReviewedAt = 0L,
+                nextReviewAt = nowMs,
+                isFavorite = true,
+            )
+        sessionDao.upsertVocabReview(updated)
     }
 
     override suspend fun getRecentWrongQuestionIds(examId: ExamId, limit: Int): List<String> =

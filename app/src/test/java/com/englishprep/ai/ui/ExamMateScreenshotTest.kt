@@ -22,6 +22,8 @@ import com.englishprep.ai.domain.models.MediaAssetItem
 import com.englishprep.ai.domain.models.PackStatus
 import com.englishprep.ai.domain.models.PassageItem
 import com.englishprep.ai.domain.models.QuestionItem
+import com.englishprep.ai.domain.models.SampleBankEntry
+import com.englishprep.ai.domain.models.SampleCategory
 import com.englishprep.ai.domain.models.ScoreEstimate
 import com.englishprep.ai.domain.models.TaskType
 import com.englishprep.ai.domain.models.VocabCategory
@@ -48,6 +50,8 @@ import com.englishprep.ai.ui.feature.results.ResultsScreen
 import com.englishprep.ai.ui.feature.results.ResultsUiState
 import com.englishprep.ai.ui.feature.vocab.VocabFlashcardScreen
 import com.englishprep.ai.ui.feature.vocab.VocabUiState
+import com.englishprep.ai.ui.feature.samples.SampleBankScreen
+import com.englishprep.ai.ui.feature.samples.SampleBankUiState
 import com.englishprep.ai.ui.theme.EnglishPrepTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.collections.immutable.persistentListOf
@@ -571,6 +575,7 @@ class ExamMateScreenshotTest {
                     onDeleteAllData = {},
                     onDismissBanner = {},
                     onOpenModelManager = {},
+                    deviceMemorySummaryOverride = "RAM perangkat terdeteksi • 128.0 GB ruang tersedia • Kompatibel dengan Gemma 4 E2B IT (±2,6 GB)",
                 )
             }
         }
@@ -663,6 +668,60 @@ class ExamMateScreenshotTest {
             onRateCard = { _, _ -> },
             onNextCard = {},
             onSpeak = {},
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun sample_bank_light() {
+        capture("sample_bank_light") {
+            EnglishPrepTheme(darkTheme = false, reduceMotion = true) {
+                SampleBankShowcase()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun sample_bank_dark() {
+        capture("sample_bank_dark") {
+            EnglishPrepTheme(darkTheme = true, reduceMotion = true) {
+                SampleBankShowcase()
+            }
+        }
+    }
+
+    @Composable
+    private fun SampleBankShowcase() {
+        SampleBankScreen(
+            state = SampleBankUiState(
+                isLoading = false,
+                selectedCategory = SampleCategory.SPEAKING_CUE_CARD,
+                expandedEntryId = "SMP-SPK-01",
+                totalCount = 54,
+                entries = persistentListOf(
+                    SampleBankEntry(
+                        id = "SMP-SPK-01",
+                        category = SampleCategory.SPEAKING_CUE_CARD,
+                        examScope = "BOTH",
+                        title = "Cue Card 1: A Skill You Learned Outside Formal Classes",
+                        bandTarget = "Band 8.5",
+                        prompt = "Describe a practical skill you learned on your own or from a family member outside school.",
+                        bullets = listOf("What skill it is", "Which resources helped you", "What challenge appeared initially"),
+                        modelAnswer = "One practical skill I taught myself was soldering household headphone cables calmly at my study desk.",
+                        keyVocabulary = listOf("solder", "frayed sleeve", "self-reliant"),
+                        examinerNotes = "Cerita detail konkret membuat alur Part 2 terdengar alami dan terstruktur.",
+                        followUpQuestions = listOf("Do you think schools should teach practical repair skills?"),
+                        prepSeconds = 60,
+                        speakSeconds = 120,
+                    ),
+                ),
+            ),
+            onBack = {},
+            onSelectCategory = {},
+            onSearchChange = {},
+            onToggleExpanded = {},
+            onAskTutor = {},
         )
     }
 }

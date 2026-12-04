@@ -371,4 +371,5 @@ data class VocabReviewEntity(
     val lapses: Int,
     val lastReviewedAt: Long,
     val nextReviewAt: Long,
+    val isFavorite: Boolean = false,
 )

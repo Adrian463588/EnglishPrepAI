@@ -37,6 +37,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -95,6 +96,7 @@ fun LearnRoute(
     onOpenModule: (String) -> Unit,
     onAskTutor: (String) -> Unit = {},
     onOpenVocab: () -> Unit = {},
+    onOpenSamples: () -> Unit = {},
     viewModel: LearnViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -107,6 +109,8 @@ fun LearnRoute(
         onOpenModule = onOpenModule,
         onAskTutor = onAskTutor,
         onOpenVocab = onOpenVocab,
+        onOpenSamples = onOpenSamples,
+        onSearchChange = viewModel::updateSearch,
     )
 }
 
@@ -121,6 +125,8 @@ fun LearnScreen(
     onAskTutor: (String) -> Unit = {},
     onOpenVocab: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onOpenSamples: () -> Unit = {},
+    onSearchChange: (String) -> Unit = {},
 ) {
     if (state.isLoading) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -153,7 +159,18 @@ fun LearnScreen(
                             .padding(horizontal = AppSpacing.md)
                             .semantics { heading() },
                     )
-                    Spacer(modifier = Modifier.height(AppSpacing.sm + 4.dp))
+                    Spacer(modifier = Modifier.height(AppSpacing.xs))
+                    OutlinedTextField(
+                        value = state.searchQuery,
+                        onValueChange = onSearchChange,
+                        placeholder = { Text("Cari topik atau aturan modul...") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        singleLine = true,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = AppSpacing.md),
+                    )
+                    Spacer(modifier = Modifier.height(AppSpacing.xs + 2.dp))
                     LazyRow(
                         contentPadding = PaddingValues(horizontal = AppSpacing.md),
                         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
@@ -198,6 +215,14 @@ fun LearnScreen(
                                 selected = false,
                                 onClick = onOpenVocab,
                                 label = { Text("Kosakata") },
+                                modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                            )
+                        }
+                        item {
+                            FilterChip(
+                                selected = false,
+                                onClick = onOpenSamples,
+                                label = { Text("Sampel") },
                                 modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
                             )
                         }

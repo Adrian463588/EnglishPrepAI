@@ -21,8 +21,8 @@ class AssetSeeder @Inject constructor(
 
     suspend fun seedIfNeeded() = mutex.withLock {
         val alreadySeededFull = catalogDao.countExamProfiles() >= ExamId.entries.size &&
-            catalogDao.countModules() >= 70 &&
-            catalogDao.countReadyFullPacks() >= 18
+            catalogDao.countModules() >= 82 &&
+            catalogDao.countReadyFullPacks() >= 19
         if (alreadySeededFull) {
             seedSupplementalPacks()
             return@withLock
@@ -104,6 +104,23 @@ class AssetSeeder @Inject constructor(
                             examId = v.examScope,
                             title = "${v.term} (${v.indonesian})",
                             body = "${v.definition} Example: ${v.example} ${v.extraForms}",
+                        )
+                    },
+                )
+            }
+        }
+
+        runCatching {
+            val sbText = context.assets.open("curriculum/sample_bank.json").bufferedReader().use { it.readText() }
+            val sampleRoot = json.decodeFromString<SampleBankRootDto>(sbText)
+            if (sampleRoot.entries.isNotEmpty()) {
+                catalogDao.insertCurriculumFts(
+                    sampleRoot.entries.map { s ->
+                        CurriculumFtsEntity(
+                            moduleId = "SAMPLE-${s.id}",
+                            examId = s.examScope,
+                            title = s.title,
+                            body = "${s.prompt} ${s.modelAnswer} ${s.examinerNotes} ${s.keyVocabulary.joinToString(" ")}",
                         )
                     },
                 )

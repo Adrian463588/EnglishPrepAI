@@ -193,3 +193,27 @@ data class VocabEntryDto(
     val extraForms: String = "",
     val examScope: String = "ALL",
 )
+
+@Serializable
+data class SampleBankRootDto(
+    val schemaVersion: Int = 1,
+    val totalEntries: Int = 0,
+    val entries: List<SampleBankEntryDto> = emptyList(),
+)
+
+@Serializable
+data class SampleBankEntryDto(
+    val id: String,
+    val category: String,
+    val examScope: String = "IELTS",
+    val title: String,
+    val bandTarget: String = "Band 8.0",
+    val prompt: String,
+    val bullets: List<String> = emptyList(),
+    val modelAnswer: String,
+    val keyVocabulary: List<String> = emptyList(),
+    val examinerNotes: String,
+    val followUpQuestions: List<String> = emptyList(),
+    val prepSeconds: Int = 0,
+    val speakSeconds: Int = 0,
+)

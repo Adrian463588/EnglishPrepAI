@@ -1,9 +1,9 @@
 # QA & EPIC Traceability Ledger (`ENGLISH_PREP_EPIC_CHECKLIST`)
 
-- **Project**: English Prep AI (`com.englishprep.ai`, Sprint 015 on `v1.3.0`, `versionCode = 5`)
-- **Audit Date**: `2026-12-04` (Sprint 015 Comprehensive Learning Platform, 5-Track Expansion, SM-2 Vocab/Flashcards & 200-Case AI Eval Closure)
+- **Project**: English Prep AI (`com.englishprep.ai`, Sprint 016 on `v1.3.0`, `versionCode = 5`)
+- **Audit Date**: `2026-12-04` (Sprint 016 Clean-Room Parity `IELTS Practice Pro`: 82 Modules, 19 READY Packs / 2,130 Items, 260 Vocab w/ SLANG + Room v4 Favorites, 54 Sample Bank Essays/Cue Cards, `IeltsBandCalculator` & Section Filter)
 - **Tested Hardware**: Samsung Galaxy `SM-G988B` (`RRCN3008VYE`, Android 13, `arm64-v8a`, `1080x2400`) & audit Mobile MCP awal pada `QSWSEMRKNFZ9LJRC` (Android 16, `1220x2712`)
-- **Automated Verification**: `19/19` `:core:scoring:test`, `5/5` `:core:model:test`, `79/79` `:app:testDebugUnitTest` (`0` skipped, including 200-case `TutorEvaluationSuiteTest`), Roborazzi baselines (`:app:verifyRoborazziDebug`), `6/6` `:app:connectedDebugAndroidTest` on `SM-G988B` (including Room v1->v3 `ExamMateMigrationTest`), `lintDebug` (`0` errors, `82` warnings), R8 `assembleRelease` (`189.74 MB`, `aapt2` verified `0` `INTERNET`), `python -m unittest scripts.test_ingest_datasets scripts.toefl_itp_pipeline.test_pipeline tools.test_sprint015_pipeline` (`12/12`), `python tools/devsecops_scan.py` (`0` alerts).
+- **Automated Verification**: `19/19` `:core:scoring:test`, `8/8` `:core:model:test`, `85/85` `:app:testDebugUnitTest` (`0` skipped), Roborazzi baselines (`:app:verifyRoborazziDebug`), `7/7` `:app:connectedDebugAndroidTest` on `SM-G988B` (including Room v1->v4 `ExamMateMigrationTest`), `lintDebug` (`0` errors, `83` warnings), Debug APK (`221,573,342` B) & R8 `assembleRelease` (`200,533,182` B, `aapt2` verified `0` `INTERNET`), `python -m unittest scripts.test_ingest_datasets scripts.toefl_itp_pipeline.test_pipeline tools.test_sprint015_pipeline tools.test_sprint016_pipeline` (`16/16`), `python tools/devsecops_scan.py` (`1003` tracked files, `0` alerts).
 
 > Rule: Items requiring user-imported multi-GB `.litertlm`/`.onnx` weights, independent physical Switch Access sessions, or human linguistic/psychometric peer review across authored items remain `[ ]` (`PARTIAL` / `BLOCKED_EXTERNAL`) until those external artifacts or human reviews are completed.
 

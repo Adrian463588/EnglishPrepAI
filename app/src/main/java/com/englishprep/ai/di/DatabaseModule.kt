@@ -36,6 +36,7 @@ object DatabaseModule {
         ).addMigrations(
             EnglishPrepDatabase.MIGRATION_1_2,
             EnglishPrepDatabase.MIGRATION_2_3,
+            EnglishPrepDatabase.MIGRATION_3_4,
         ).build()
 
     @Provides

@@ -271,4 +271,268 @@ def _build_pack() -> dict:
     }
 
 
-IELTS_GT_PACKS = [_build_pack()]
+def _compile_gt_listening(pack_id: str, audio_prefix: str, sections: list, seed_base: int) -> list[dict]:
+    items = []
+    q_num = 1
+    for sec_tag, turns, qlist in sections:
+        aid = f"{audio_prefix}-{sec_tag}"
+        for idx, spec in enumerate(qlist):
+            qid = f"{pack_id}-Q{q_num:03d}"
+            kind = spec[0]
+            turns_arg = turns if idx == 0 else None
+            if kind == "FILL_BLANK":
+                _, prompt, _, ans, exp = spec[:5]
+                acc = spec[5] if len(spec) > 5 else [ans]
+                items.append(make_q(
+                    qid=qid, section="LISTENING", task_type="FILL_BLANK",
+                    prompt=f"IELTS GT {pack_id} Listening {sec_tag} Q{q_num}/40: {prompt}",
+                    options=[], answer=ans, accepted_answers=acc,
+                    explanation=exp, rationale_source="IELTS-GT-MOD-01", difficulty="B2",
+                    audio_id=aid, audio_turns=turns_arg, extra={"maxWords": 3},
+                ))
+            else:
+                _, prompt, opts, cidx, exp = spec
+                items.append(rotated_mcq(
+                    qid=qid, section="LISTENING",
+                    prompt=f"IELTS GT {pack_id} Listening {sec_tag} Q{q_num}/40: {prompt}",
+                    options=opts, correct_idx=cidx, explanation=exp, rationale_source="IELTS-GT-MOD-01",
+                    difficulty="B2", seed=seed_base + q_num, audio_id=aid, audio_turns=turns_arg,
+                ))
+            q_num += 1
+    assert len(items) == 40
+    return items
+
+
+def _compile_gt_reading(pack_id: str, passage_prefix: str, p_specs: list) -> tuple[list[dict], list[dict]]:
+    passages = []
+    questions = []
+    q_idx = 41
+    for p_ord, (sfx, title, body, qlist, mod) in enumerate(p_specs, start=1):
+        pid = f"{passage_prefix}-{sfx}"
+        passages.append({"id": pid, "title": title, "body": body, "readingOrder": p_ord})
+        for sub_i, spec in enumerate(qlist, start=1):
+            qid = f"{pack_id}-Q{q_idx:03d}"
+            kind = spec[0]
+            if kind == "FILL_BLANK":
+                _, prompt, _, ans, exp = spec[:5]
+                acc = spec[5] if len(spec) > 5 else [ans]
+                questions.append(make_q(
+                    qid=qid, section="READING", task_type="FILL_BLANK",
+                    prompt=f"IELTS GT Reading {sfx} ('{title}') Q{sub_i}: {prompt}",
+                    options=[], answer=ans, accepted_answers=acc,
+                    explanation=exp, rationale_source=mod, difficulty="B2", passage_id=pid, extra={"maxWords": 3},
+                ))
+            else:
+                _, prompt, opts, cidx, exp = spec
+                questions.append(make_q(
+                    qid=qid, section="READING", task_type="CHOICE_SINGLE",
+                    prompt=f"IELTS GT Reading {sfx} ('{title}') Q{sub_i}: {prompt}",
+                    options=opts, answer=opts[cidx], explanation=exp,
+                    rationale_source=mod, difficulty="B2", passage_id=pid,
+                ))
+            q_idx += 1
+    assert len(questions) == 40
+    return passages, questions
+
+
+def _build_pack_2() -> dict:
+    sections_l = [
+        ("S1", [
+            ("M", "Hello, Westside Evening Ceramic Studio. How may I assist you?"),
+            ("W", "Hi, I'd like to book the six-week beginner wheel-throwing class starting Thursday the seventh of November."),
+            ("M", "Certainly. Evening sessions run from six-thirty until eight-forty-five p.m. Tuition is one hundred and eighty dollars, which includes twelve kilograms of stoneware clay, glaze dipping, and apron laundry."),
+            ("W", "Lovely! Do beginners need personal ribs or sponges?"),
+            ("M", "No, communal trimming kits sit beside sink two. Just clip long hair back, wear enclosed canvas shoes, and label every finished mug underneath using cobalt pencil Code B-14."),
+        ], [
+            ("FILL_BLANK", "Complete course duration (ONE NUMBER): Beginner wheel class runs for ___ weeks.", [], "6", "Kursus berjalan enam minggu.", ["6", "six"]),
+            ("FILL_BLANK", "Complete class start date: First Thursday session starts ___.", [], "7 November", "Kelas mulai Thursday 7 November.", ["7 November", "7th November", "November 7"]),
+            ("FILL_BLANK", "Complete start time: Class begins at ___ p.m.", [], "6:30", "Jam mulai ialah six-thirty.", ["6:30", "6.30"]),
+            ("FILL_BLANK", "Complete total course fee (NUMBER ONLY): Total tuition = $___.", [], "180", "Biaya penuh adalah $180.", ["180"]),
+            ("FILL_BLANK", "Complete clay allowance (NUMBER ONLY): Fee includes ___ kg stoneware clay.", [], "12", "Termasuk twelve kilograms tanah liat.", ["12", "twelve"]),
+            ("FILL_BLANK", "Complete equipment station (ONE NUMBER): Communal trimming kits sit beside sink ___.", [], "2", "Lokasi perlengkapan ada di sink 2.", ["2", "two"]),
+            ("FILL_BLANK", "Complete shoe rule (ONE WORD): Wear enclosed ___ shoes.", [], "canvas", "Peserta memakai enclosed canvas shoes.", ["canvas"]),
+            ("FILL_BLANK", "Complete marking tool (ONE WORD): Label mugs underneath with cobalt ___.", [], "pencil", "Wajib menandai bagian bawah dengan cobalt pencil.", ["pencil"]),
+            ("FILL_BLANK", "Complete potter code: Student glaze code: ___.", [], "B-14", "Kode identifikasi keramik adalah B-14.", ["B-14"]),
+            ("MCQ", "Which item is already included in the $180 tuition fee?", ["Clay, glaze dipping, and apron laundry", "Private locker shelf upgrades", "Electric car parking vouchers", "Custom walnut rolling boards"], 0, "Biaya $180 sudah mencakup tanah liat, glazes, dan cuci celemek."),
+        ]),
+        ("S2", [
+            ("W", "Welcome new staff to Oakridge Botanical Gift Shop! Today we walk through morning opening duties, fragile glass display rules, and compostable packing."),
+            ("W", "First, disarm the oak vestibule keypad using your personal four-digit badge pin before eight-forty-five. Never prop open the rear herb-garden screen door, since starlings sneak onto pastry counters!"),
+            ("W", "Third, wrap all pressed-flower teacups in double corrugated honey-paper rather than foam peanuts, and log cracked saucers cleanly on the blue clipboard beneath Register Two before lunch."),
+        ], [
+            ("MCQ", "What cutoff time applies for morning keypad disarming?", ["Before 8:45 a.m.", "At 9:30 a.m.", "Before noon", "After 5:00 p.m."], 0, "Staf membuka panel sebelum delapan empat puluh lima."),
+            ("FILL_BLANK", "Complete entrance door area (ONE WORD): Disarm keypad inside the oak ___.", [], "vestibule", "Panel alarm terletak di 'oak vestibule'.", ["vestibule"]),
+            ("MCQ", "Why must staff keep the rear herb-garden screen door shut tight?", ["Wild starlings hop inside toward pastry counters", "Heavy rainfall floods Register Two", "Stray cyclists cut through the shop", "Heat pumps lose pressure instantly"], 0, "Pintu kasa ditahan agar burung starling tidak masuk ke meja kue."),
+            ("FILL_BLANK", "Complete wrap material (TWO WORDS): Wrap teacups using corrugated ___ instead of plastic foam.", [], "honey paper", "Pembicara menyebut double corrugated honey-paper.", ["honey-paper", "honey paper"]),
+            ("FILL_BLANK", "Complete incident log color (ONE WORD): Record cracked saucers on the ___ clipboard.", [], "blue", "Log terletak pada clipboard biru.", ["blue"]),
+            ("FILL_BLANK", "Complete register number: Blue clipboard rests under Register ___.", [], "2", "Berada di bawah Register Two.", ["2", "Two"]),
+            ("MCQ", "When must any broken ceramics be recorded cleanly?", ["Before the afternoon lunch break", "Only on Friday evenings", "After monthly warehouse audits", "Before disarming the vestibule"], 0, "Catatan pecah wajib diisi sebelum makan siang."),
+            ("MCQ", "Which packing filler should NEVER be used for pressed-flower teacups?", ["Synthetic foam peanuts", "Double corrugated honey-paper", "Kraft tissue sleeves", "Recycled ribbon twine"], 0, "Toko menghindari foam peanuts."),
+            ("MCQ", "What personal code opens the morning security panel?", ["Each employee's individual four-digit badge pin", "Shared public street number", "Daily printed newspaper code", "Manager's locker padlock"], 0, "Setiap karyawan memakai pin 4 digit masing-masing."),
+            ("MCQ", "Which workplace zone needs animal-proofing awareness daily?", ["Rear herb-garden screen exit", "Basement ceramics kiln", "Roof solar panels", "Second-floor bookkeeping loft"], 0, "Pintu kasa kebun belakang rentan dimasuki burung."),
+        ]),
+        ("S3", [
+            ("M", "Nina, have our community survey notes on neighborhood street lighting come together cleanly for Wednesday's seminar?"),
+            ("W", "Nearly there! One hundred twenty walkers replied across East Elm and Harbor Lane. Over seventy-six percent preferred warm downward-shielded amber bollards over overhead white glare poles."),
+            ("M", "Smart finding! And remember our wildlife advisor noted nocturnal moths stayed healthy along amber sections. Let's open our talk with the walkability map, compare glare lux curves second, and trim battery budget tables down to three clear rows."),
+        ], [
+            ("FILL_BLANK", "Complete respondent total (NUMBER ONLY): Residents surveyed = ___.", [], "120", "Jumlah responden survei ialah 120.", ["120"]),
+            ("MCQ", "Which fixture style won support from over three-quarters of walkers?", ["Warm downward-shielded amber bollards", "Tall overhead white glare poles", "Flashing blue crosswalk strobes", "Solar floodlights on chimneys"], 0, "Lebih dari 76% memilih bollard amber berarah ke bawah."),
+            ("MCQ", "Which ecological bonus did their advisor report along amber walkways?", ["Nocturnal moths remained undisturbed", "Canal trout multiplied tenfold overnight", "Street sycamores shed fewer leaves", "Morning frost melted three hours earlier"], 0, "Penasihat menyebut ngengat malam tidak terganggu pencahayaan amber."),
+            ("MCQ", "How will Nina and her partner sequence their seminar slides?", ["Walkability map first, then lux glare comparison charts", "Battery budget tables first, ignoring maps", "Alphabetical resident addresses first", "Raw spreadsheet logs without diagrams"], 0, "Mereka membuka dengan peta walkability diikuti perbandingan kurva lux."),
+            ("FILL_BLANK", "Complete table edit (ONE NUMBER): Cut battery budget tables to ___ concise rows.", [], "3", "Tabel anggaran diringkas menjadi 'three clear rows'.", ["3", "three"]),
+            ("FILL_BLANK", "Complete seminar day (ONE WORD): Presentation takes place on ___.", [], "Wednesday", "Seminar dijadwalkan hari Rabu.", ["Wednesday"]),
+            ("MCQ", "Where did respondents walk when testing the two streetlamp zones?", ["East Elm and Harbor Lane", "Pine Station and Cedar Wharf", "Westside Ceramic Studio and Pier Four", "Northstar Timber Mill"], 0, "Responden berada di ruas East Elm dan Harbor Lane."),
+            ("FILL_BLANK", "Complete preference metric (NUMBER ONLY): Over ___ percent favored warm amber bollards.", [], "76", "Persentasenya melampaui 76%.", ["76", "seventy-six"]),
+            ("MCQ", "Why did residents dislike tall white poles according to Nina?", ["Harsh overhead glare along bedroom windows and sidewalks", "Lack of stainless steel hinges", "Color clashed with ceramic mugs", "Higher daytime shadows"], 0, "Tiang putih tinggi menimbulkan silau menyilaukan."),
+            ("MCQ", "Which discipline best matches their wildlife advisor's feedback?", ["Urban light-pollution ecology", "Commercial marine shipping", "Hospital cafeteria nutrition", "Concrete bridge welding"], 0, "Fokus pada dampak polusi cahaya terhadap serangga malam."),
+        ]),
+        ("S4", [
+            ("N", "Welcome to today's civic planning talk on sponge neighborhoods—how permeable pavements and bioswales manage flash downpours in aging towns."),
+            ("N", "Conventional smooth asphalt funnels sudden cloudbursts rapidly into undersized storm drains, sweeping tire dust and motor oil straight into local creeks."),
+            ("N", "By replacing parking shoulders with porous interlocking pavers over washed gravel beds and sunken herb bioswales beside curbs, cities absorb heavy rain where it lands, replenish perched aquifers, and keep summer basement floors dry cleanly."),
+            ("N", "Routine upkeep remains straightforward: municipal vacuum sweepers clear grit from paver seams twice every year so pores never crust over."),
+        ], [
+            ("MCQ", "What urban challenge do 'sponge neighborhoods' primarily solve?", ["Managing intense cloudbursts while filtering surface runoff", "Expanding six-lane asphalt expressways over parks", "Draining every local creek completely dry", "Heating winter sidewalks with gas boilers"], 0, "Kuliah menjelaskan manajemen limpasan hujan deras via perkerasan tembus air."),
+            ("MCQ", "What negative effect occurs when smooth conventional asphalt seals town streets?", ["Polluted runoff surges too quickly into undersized storm drains", "Pavement pores absorb excessive rainwater too fast", "Basements automatically flood from subterranean rivers", "Tires refuse gripping dry stone corners"], 0, "Aspal kedap air mengalirkan limpasan cepat beserta polutan ban/oli ke selokan."),
+            ("FILL_BLANK", "Complete permeable paver layer (ONE WORD): Porous pavers rest atop washed ___ beds.", [], "gravel", "Lapisan dasar memakai 'washed gravel beds'.", ["gravel"]),
+            ("FILL_BLANK", "Complete vegetation feature (ONE WORD): Sunken planted trenches beside curbs are called ___.", [], "bioswales", "Parit resapan bervegetasi disebut 'bioswales'.", ["bioswales"]),
+            ("FILL_BLANK", "Complete annual upkeep frequency (ONE WORD): Vacuum sweepers clear grit ___ every year.", [], "twice", "Pembersihan rutin dilakukan 'twice every year'.", ["twice"]),
+            ("MCQ", "What underground benefit follows allowing rain to soak directly through porous seams?", ["Replenishing perched groundwater aquifers", "Softening deep subway concrete walls", "Melting buried gravel beds", "Eliminating neighborhood garden watering lines"], 0, "Resapan memulihkan akuifer lokal."),
+            ("MCQ", "Why must sweepers clean paver gaps twice annually?", ["To prevent fine silt crusting and sealing water pores", "To repaint parking meter numbers neon blue", "To dig up tree roots beneath bioswales", "To extract valuable creek quartz"], 0, "Menjaga pori celah batu tidak tersumbat kerak pasir halus."),
+            ("MCQ", "Which domestic benefit helps homeowners along converted streets?", ["Drier basement floors during sudden storms", "Cheaper roof ceramic tile discounts", "Faster express train departures", "Free gravel deliveries on Sundays"], 0, "Membantu lantai basement tetap kering saat hujan deras."),
+            ("FILL_BLANK", "Complete zone location (ONE WORD): Cities replace roadside parking ___ with porous pavers.", [], "shoulders", "Bagian tepi parkir jalan disebut 'parking shoulders'.", ["shoulders"]),
+            ("FILL_BLANK", "Complete runoff contaminant (TWO WORDS): Fast runoff carries tire dust and motor ___ into creeks.", [], "oil", "Teks menyebut 'tire dust and motor oil'.", ["oil", "motor oil"]),
+        ]),
+    ]
+
+    p_specs = [
+        ("P1", "Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide",
+         "LOCKER TIER 1 — Covered Platform Racks (Free): Open access all hours beside Gate 2; bring your own hardened U-lock. Cameras monitor entry lanes continuously.\n"
+         "LOCKER TIER 2 — Enclosed Steel Keybox ($18/month): Fits folding bikes plus dry pannier helmet shelf inside Concourse West; minimum three-month pass, zero refundable key deposit.\n"
+         "LOST ITEM DESK — Window 4 (Monday–Saturday 07:30–19:00): Unclaimed bags held 28 days before civic charity auction; photographic ID required when signing release receipts.",
+         [
+             ("CHOICE_SINGLE", "True/False/Not Given: Covered Platform Racks near Gate 2 charge three dollars per hour.", ["True", "False", "Not Given"], 1, "Covered Platform Racks tertulis gratis ('Free')."),
+             ("CHOICE_SINGLE", "True/False/Not Given: Enclosed Steel Keybox subscribers pay a refundable lock deposit upon signup.", ["True", "False", "Not Given"], 1, "Aturan menulis 'zero refundable key deposit'."),
+             ("CHOICE_SINGLE", "True/False/Not Given: Lost Property Window 4 stays open until 19:00 on Sunday afternoons.", ["True", "False", "Not Given"], 1, "Window 4 hanya buka Monday–Saturday."),
+             ("CHOICE_SINGLE", "True/False/Not Given: Harbor Rail provides complimentary air pumps beside Gate 2.", ["True", "False", "Not Given"], 2, "Pompa ban tidak disebut -> Not Given."),
+             ("FILL_BLANK", "Complete waiting limit (NUMBER ONLY): Unclaimed items held ___ days before auction.", [], "28", "Barang hilang disimpan 28 hari."),
+             ("FILL_BLANK", "Complete monthly fee (NUMBER ONLY): Tier 2 Enclosed Steel Keybox costs $___ monthly.", [], "18", "Tarif bulanan Tier 2 adalah $18."),
+             ("CHOICE_SINGLE", "What minimum billing period applies to Concourse West steel lockers?", ["Three months", "One week", "Twelve months", "Single day"], 0, "Tercantum 'minimum three-month pass'."),
+             ("CHOICE_SINGLE", "Which document must travelers show when reclaiming lost property at Window 4?", ["Photographic identification", "Previous bicycle receipt", "Signed station poster", "Three-month bus pass"], 0, "Wajib menunjukkan photographic ID."),
+             ("FILL_BLANK", "Complete locker extra space (ONE WORD): Tier 2 stores a helmet on a dry ___ shelf.", [], "pannier", "Terdapat 'dry pannier helmet shelf'."),
+             ("CHOICE_SINGLE", "Which gate sits closest to free Tier 1 racks?", ["Gate 2", "Gate 8", "Window 4", "South Tunnel"], 0, "Tier 1 bersebelahan dengan Gate 2."),
+             ("CHOICE_SINGLE", "What happens to bags left unclaimed past four weeks?", ["Transferred to a civic charity auction", "Incinerated inside station basements", "Shipped to Central Library", "Split among staff lockers"], 0, "Setelah 28 hari diserahkan ke lelang amal."),
+             ("FILL_BLANK", "Complete security note (ONE WORD): Platform entry lanes are watched continuously by ___.", [], "cameras", "Jalur masuk dipantau 'cameras'."),
+             ("CHOICE_SINGLE", "True/False/Not Given: Station guards lend free spare U-locks at Gate 2.", ["True", "False", "Not Given"], 1, "Pesepeda diminta membawa U-lock sendiri ('bring your own')."),
+         ], "IELTS-GT-MOD-02"),
+        ("P2", "Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo",
+         "1. Shift Exchanges: Nursing assistants wishing to trade weekend shifts must enter names cleanly inside the shared roster ledger at least 72 hours beforehand so payroll reconciles overtime properly.\n"
+         "2. Vaccine Fridge Checks: Morning openers log minimum/maximum thermometer readings on green wall sheets at 08:00 and 16:00; if temperatures drift outside 2 °C to 8 °C, isolate vials inside secondary insulated cooler bags immediately and page Duty Pharmacist.\n"
+         "3. Ergonomic Lift Carts: Never wheel supply crates exceeding 18 kg down carpeted corridor stairs manually; summon the freight service elevator with brass badge swipe #3.",
+         [
+             ("CHOICE_SINGLE", "True/False/Not Given: Nursing staff may swap shifts two hours beforehand via verbal text alone.", ["True", "False", "Not Given"], 1, "Penukaran shift wajib dicatat 72 jam sebelumnya."),
+             ("CHOICE_SINGLE", "True/False/Not Given: Fridge thermometer checks occur twice daily on green wall logs.", ["True", "False", "Not Given"], 0, "Dicek pukul 08:00 dan 16:00 pada kertas hijau."),
+             ("CHOICE_SINGLE", "True/False/Not Given: Staff should discard vials immediately if temperature reaches 7 °C.", ["True", "False", "Not Given"], 1, "Rentang aman adalah 2 °C hingga 8 °C, jadi 7 °C normal."),
+             ("FILL_BLANK", "Complete minimum notice (NUMBER ONLY): Enter shift swaps at least ___ hours ahead.", [], "72", "Batas minimal pengajuan tukar shift 72 jam."),
+             ("FILL_BLANK", "Complete manual limit (NUMBER ONLY): Never carry crates heavier than ___ kg down stairs.", [], "18", "Batas aman angkut manual tangga adalah 18 kg."),
+             ("CHOICE_SINGLE", "What must openers do first if vaccine storage falls out of 2–8 °C?", ["Move vials to secondary insulated cooler bags and page Duty Pharmacist", "Unplug the fridge wall cord quietly", "Wait until afternoon shift arrival", "Open clinic corridor windows"], 0, "Prosedur mewajibkan pemindahan ke cooler bag serta memanggil apoteker jaga."),
+             ("FILL_BLANK", "Complete log sheet color (ONE WORD): Temperature readings go on ___ wall sheets.", [], "green", "Kertas log ditempel berwarna 'green'."),
+             ("CHOICE_SINGLE", "True/False/Not Given: Pharmacy interns earn double weekend overtime bonuses.", ["True", "False", "Not Given"], 2, "Tarif lembur apoteker tidak dibahas."),
+             ("CHOICE_SINGLE", "How do technicians access the freight service elevator?", ["Swiping brass badge #3", "Entering 72-hour door PIN", "Asking ambulance drivers for keys", "Pulling red wall alarm levers"], 0, "Memakai 'brass badge swipe #3'."),
+             ("CHOICE_SINGLE", "Why require 72 hours advance entry in the ledger?", ["To keep weekend payroll calculations accurate", "To paint the green sheets weekly", "To clean cooler bags overnight", "To book carpeted stair repairs"], 0, "Agar bagian payroll mencatat lembur dengan tepat."),
+             ("FILL_BLANK", "Complete time check: Afternoon fridge reading time = ___.", [], "16:00", "Pemeriksaan sore dilaksanakan pukul 16:00."),
+             ("CHOICE_SINGLE", "Which corridor feature prohibits carrying heavy crates by hand?", ["Carpeted stairs", "Main lobby glass doors", "Outdoor loading docks", "Doctor break lounges"], 0, "Dilarang membawa peti >18 kg turun 'carpeted corridor stairs'."),
+             ("CHOICE_SINGLE", "Whom should staff alert during temperature excursions?", ["Duty Pharmacist", "Local newspaper courier", "Parking attendant", "Elevator mechanic"], 0, "Wajib menghubungi Duty Pharmacist."),
+         ], "IELTS-GT-MOD-03"),
+        ("P3", "Sec 3: How Repair Cafes Reshape Consumer Habits",
+         "Paragraph A — Inside humming town halls on Saturday mornings, volunteer electricians huddle beside teenagers holding broken toasters, cracked blender jugs, and frayed sewing-machine pedals.\n"
+         "Paragraph B — Unlike warranty service hubs charging steep diagnostic fees just to inspect aging appliances, neighborhood repair cafes pair free bench diagnostics with shared soldering irons, multimeters, and patient side-by-side coaching so visitors learn how latches and heating coils fail.\n"
+         "Paragraph C — Critics initially dismissed volunteers as nostalgic hobbyists powerless against glued plastic casings and tiny proprietary chips. Instead, local chapters began cataloging common clip shapes online—allowing hobbyist machinists to 3D-print durable nylon replacement gears for out-of-production kitchen mixers.\n"
+         "Paragraph D — Slowly, the psychological shift outweighs the hardware saved: visitors who fix one stubborn lamp rarely treat future household objects as disposable rubbish.",
+         [
+             ("CHOICE_SINGLE", "Choose the best heading for Paragraph A:", ["Weekend neighborhood venues humming with collaborative repair", "Expensive commercial appliance factory lines", "Recycling broken glass inside industrial ovens", "Hiring private toaster repair contractors"], 0, "Paragraf A melukiskan suasana balai kota penuh relawan perbaikan."),
+             ("CHOICE_SINGLE", "Choose the best heading for Paragraph B:", ["Free hands-on diagnostics replacing steep factory bench fees", "Banning multimeters in community halls", "Closing neighborhood sewing-machine stores", "Selling expensive brand-new blenders"], 0, "Paragraf B membandingkan tarif bengkel resmi vs pendampingan gratis."),
+             ("CHOICE_SINGLE", "Choose the best heading for Paragraph C:", ["Overcoming glued-casing obstacles with community 3D-printed parts", "Why volunteers refuse modern electronics", "Replacing nylon gears with wood", "Locking repair diagrams behind paywalls"], 0, "Paragraf C menceritakan katalog online dan pencetakan 3D gigi penggerak."),
+             ("CHOICE_SINGLE", "Choose the best heading for Paragraph D:", ["Changing how residents view everyday product lifespan", "Calculating municipal electricity bills", "Returning broken toasters to supermarkets", "Closing community repair chapters cleanly"], 0, "Paragraf D menyoroti perubahan cara pandang dari barang sekali pakai."),
+             ("CHOICE_SINGLE", "Yes/No/Not Given: Repair cafe visitors must pay flat bench inspection fees before tools are opened.", ["Yes", "No", "Not Given"], 1, "Paragraf B menyatakan layanan diagnostik gratis ('free bench diagnostics')."),
+             ("CHOICE_SINGLE", "Yes/No/Not Given: Shared 3D-printing groups reproduce durable replacement gears for discontinued mixers.", ["Yes", "No", "Not Given"], 0, "Paragraf C menegaskan relawan mencetak gigi nilon untuk mixer lawas."),
+             ("CHOICE_SINGLE", "Yes/No/Not Given: Every commercial blender company sponsors free town-hall electricity.", ["Yes", "No", "Not Given"], 2, "Sponsor perusahaan blender tidak disinggung."),
+             ("CHOICE_SINGLE", "Yes/No/Not Given: Fixing one household item encourages visitors to reconsider tossing future products.", ["Yes", "No", "Not Given"], 0, "Paragraf D menyatakan pergeseran psikologis terhadap barang sekali pakai."),
+             ("FILL_BLANK", "Summary Completion (ONE WORD): Visitors share soldering irons and ___ under volunteer guidance.", [], "multimeters", "Paragraf B menyebut 'soldering irons, multimeters'."),
+             ("FILL_BLANK", "Summary Completion (ONE WORD): Machinist volunteers print sturdy replacement gears out of ___.", [], "nylon", "Paragraf C menyebut 'durable nylon replacement gears'."),
+             ("FILL_BLANK", "Summary Completion (ONE WORD): Unlike warranty centers charging ___ fees, cafes coach residents free.", [], "diagnostic", "Paragraf B menulis 'steep diagnostic fees'."),
+             ("FILL_BLANK", "Summary Completion (ONE WORD): Electricians partner with teenagers inside town ___.", [], "halls", "Paragraf A menyebut 'town halls'."),
+             ("CHOICE_SINGLE", "In Paragraph A, 'humming' most nearly evokes:", ["bustling cleanly with quiet energetic activity", "leaking water onto concrete", "operating without any lights", "remaining locked all week"], 0, "'Humming town halls' menggambarkan aktivitas komunitas yang hidup."),
+             ("CHOICE_SINGLE", "What lasts longer than the fixed hardware according to Paragraph D?", ["Visitors' altered attitude rejecting disposable habits", "Original warranty service booklets", "Glued toaster packaging boxes", "Proprietary microchip serials"], 0, "Pergeseran mental menolak budaya buang lebih awet dari alat itu sendiri."),
+         ], "IELTS-GT-MOD-03"),
+    ]
+
+    ws_specs = [
+        make_q(
+            qid="IELTS-G-02-Q081", section="WRITING", task_type="WRITING_RESPONSE",
+            prompt="Writing Task 1 (Formal Letter — At least 150 words, 20 min): Your apartment building's shared bicycle storage shed has broken exterior lights and a sticking keypad lock, leaving residents worried about theft after dusk. Write to the Property Manager. In your letter: (1) explain where the storage shed sits and what faults appeared this week, (2) describe how these problems affect commuters returning late, and (3) request specific repair timelines and temporary lighting.",
+            options=[], answer="", accepted_answers=[],
+            explanation="Pastikan nada formal sopan, ketiga poin terjawab merata >=150 kata, serta penutup selaras dengan sapaan.",
+            rationale_source="IELTS-GT-MOD-04", difficulty="B2",
+            extra={"minWords": 150, "recommendedWords": 180, "rubricCriteria": ["Task Achievement", "Coherence & Cohesion", "Lexical Resource", "Grammatical Range & Accuracy"]},
+        ),
+        make_q(
+            qid="IELTS-G-02-Q082", section="WRITING", task_type="WRITING_RESPONSE",
+            prompt="Writing Task 2 (General Essay — At least 250 words, 40 min): In many cities, older skilled tradespeople are retiring faster than young workers enter carpentry, plumbing, and solar maintenance. What causes this shortage of practical trade apprentices, and what steps should schools and employers take to encourage youth participation?",
+            options=[], answer="", accepted_answers=[],
+            explanation="Kembangkan minimal 2 sebab terstruktur (stigma status, upah pemula rendah) dan 2 solusi terukur (magang berbayar, pameran sekolah) >=250 kata.",
+            rationale_source="IELTS-GT-MOD-06", difficulty="B2-C1",
+            extra={"minWords": 250, "recommendedWords": 290, "rubricCriteria": ["Task Response", "Coherence & Cohesion", "Lexical Resource", "Grammatical Range & Accuracy"]},
+        ),
+        make_q(
+            qid="IELTS-G-02-Q083", section="SPEAKING", task_type="SPEAKING_RESPONSE",
+            prompt="Speaking Part 1 (4–5 min): Let's discuss public parks and neighborhood walks. Do you live close to a green park or walking trail, what time of day do you prefer walking outdoors, and have local streets become easier to walk along recently?",
+            options=[], answer="", accepted_answers=[],
+            explanation="Kembangkan 2–3 kalimat natural memakai contoh lokasi sekitar dan kontras kebiasaan siang vs sore.",
+            rationale_source="IELTS-GT-MOD-07", difficulty="B1-B2",
+            audio_id="IELTSG02-SP1",
+            audio_turns=[("W", "Let's talk about neighborhood parks and walks. Is there a green park near your home, and when do you prefer walking outside?")],
+            extra={"prepSeconds": 0, "speakSeconds": 60, "rubricCriteria": ["Fluency & Coherence", "Lexical Resource", "Grammatical Range & Accuracy", "Pronunciation"]},
+        ),
+        make_q(
+            qid="IELTS-G-02-Q084", section="SPEAKING", task_type="SPEAKING_RESPONSE",
+            prompt="Speaking Part 2 (Cue Card — 1 min prep, 2 min talk): Describe a community workshop, exhibition, or training session that taught you something genuinely useful. You should say: who organized the session, where it happened, which hands-on activity stood out, and why the experience stayed useful afterward.",
+            options=[], answer="", accepted_answers=[],
+            explanation="Ikuti struktur 4 poin secara runtut selama 1.5–2 menit dengan kosa kata aktivitas nyata.",
+            rationale_source="IELTS-GT-MOD-07", difficulty="B2",
+            extra={"prepSeconds": 60, "speakSeconds": 120, "rubricCriteria": ["Fluency & Coherence", "Lexical Resource", "Grammatical Range & Accuracy", "Pronunciation"]},
+        ),
+        make_q(
+            qid="IELTS-G-02-Q085", section="SPEAKING", task_type="SPEAKING_RESPONSE",
+            prompt="Speaking Part 3 (Discussion — 4–5 min): Many adults stop taking structured evening classes once they finish university. Why do busy workers hesitate to join community workshops, and how might employers make lifelong practical learning more accessible?",
+            options=[], answer="", accepted_answers=[],
+            explanation="Uraikan argumen abstrak mengenai beban waktu kerja dan insentif cuti belajar berbayar.",
+            rationale_source="IELTS-GT-MOD-07", difficulty="B2-C1",
+            audio_id="IELTSG02-SP3",
+            audio_turns=[("W", "Now let's discuss adult lifelong learning. Why do many busy workers stop attending practical evening workshops, and how can employers encourage continuous skills training?")],
+            extra={"prepSeconds": 0, "speakSeconds": 90, "rubricCriteria": ["Fluency & Coherence", "Lexical Resource", "Grammatical Range & Accuracy", "Pronunciation"]},
+        ),
+    ]
+
+    p_read, q_read = _compile_gt_reading("IELTS-G-02", "IELTSG02", p_specs)
+    questions = _compile_gt_listening("IELTS-G-02", "IELTSG02", sections_l, seed_base=1100) + q_read + ws_specs
+    assert len(questions) == 85
+    return {
+        "packId": "IELTS-G-02",
+        "examId": "IELTS_GENERAL",
+        "edition": "2026.2",
+        "title": "IELTS General Training Paket 2 — Community Skills & Urban Resilience",
+        "theme": "Full 85-item / 165-min IELTS General Training simulation (Ceramic Studio, Botanical Gift Shop, Lighting Survey, Sponge Streets, Bike Locker Notice, Clinic Safety & Repair Cafes).",
+        "status": "READY",
+        "blueprintCount": 85,
+        "durationMinutes": 165,
+        "blueprintDurationMinutes": 165,
+        "license": "Original",
+        "provenance": "EnglishPrepAI-Original-2026",
+        "passages": p_read,
+        "questions": questions,
+    }
+
+
+IELTS_GT_PACKS = [_build_pack(), _build_pack_2()]

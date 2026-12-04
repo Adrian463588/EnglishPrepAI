@@ -53,15 +53,15 @@ class AssetSeederAndFtsTest {
             ExamId.ITP_L1 to 36,
             ExamId.ITP_L2 to 6,
             ExamId.IBT_2026 to 10,
-            ExamId.IELTS_ACADEMIC to 10,
-            ExamId.IELTS_GENERAL to 8,
+            ExamId.IELTS_ACADEMIC to 16,
+            ExamId.IELTS_GENERAL to 14,
         )
         val expectedReadyPackCount = mapOf(
             ExamId.ITP_L1 to 6,
             ExamId.ITP_L2 to 1,
             ExamId.IBT_2026 to 5,
             ExamId.IELTS_ACADEMIC to 5,
-            ExamId.IELTS_GENERAL to 1,
+            ExamId.IELTS_GENERAL to 2,
         )
         val expectedPackSize = mapOf(
             ExamId.ITP_L1 to 140,
@@ -103,14 +103,20 @@ class AssetSeederAndFtsTest {
                 assertTrue("Pack ${pack.packId} failed validation: $issues", issues.isEmpty())
             }
         }
-        assertEquals(70, totalModules)
-        assertEquals(18, totalReadyPacks)
-        assertEquals(2045, totalQuestions)
+        assertEquals(82, totalModules)
+        assertEquals(19, totalReadyPacks)
+        assertEquals(2130, totalQuestions)
 
         val vocabBank = catalogRepo.loadVocabBank()
-        assertTrue("Expected at least 215 vocab entries, got ${vocabBank.size}", vocabBank.size >= 215)
+        assertTrue("Expected at least 260 vocab entries, got ${vocabBank.size}", vocabBank.size >= 260)
+        assertTrue(vocabBank.any { it.category == com.englishprep.ai.domain.models.VocabCategory.SLANG })
         val vocabHits = catalogRepo.searchLocalCurriculum(ExamId.ITP_L1, "midnight oil", limit = 5)
         assertTrue("FTS should index vocab bank entries like 'midnight oil'", vocabHits.isNotEmpty())
+
+        val sampleBank = catalogRepo.loadSampleBank()
+        assertTrue("Expected at least 54 sample bank entries, got ${sampleBank.size}", sampleBank.size >= 54)
+        val sampleHits = catalogRepo.searchLocalCurriculum(null, "light rail transit", limit = 5)
+        assertTrue("FTS should index sample bank entries", sampleHits.isNotEmpty())
 
         val badPack = catalogRepo.loadPackBundle("ITP-L1-01")!!
         val brokenBundle = badPack.copy(

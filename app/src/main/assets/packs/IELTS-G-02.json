@@ -1,0 +1,2092 @@
+{
+  "schemaVersion": 1,
+  "exam": "IELTS_GENERAL",
+  "edition": "2026.2",
+  "packId": "IELTS-G-02",
+  "title": "IELTS General Training Paket 2 — Community Skills & Urban Resilience",
+  "theme": "Full 85-item / 165-min IELTS General Training simulation (Ceramic Studio, Botanical Gift Shop, Lighting Survey, Sponge Streets, Bike Locker Notice, Clinic Safety & Repair Cafes).",
+  "status": "READY",
+  "blueprintCount": 85,
+  "availableCount": 85,
+  "durationMinutes": 165,
+  "blueprintDurationMinutes": 165,
+  "license": "Original",
+  "provenance": "EnglishPrepAI-Original-2026",
+  "passages": [
+    {
+      "id": "IELTSG02-P1",
+      "title": "Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide",
+      "body": "LOCKER TIER 1 — Covered Platform Racks (Free): Open access all hours beside Gate 2; bring your own hardened U-lock. Cameras monitor entry lanes continuously.\nLOCKER TIER 2 — Enclosed Steel Keybox ($18/month): Fits folding bikes plus dry pannier helmet shelf inside Concourse West; minimum three-month pass, zero refundable key deposit.\nLOST ITEM DESK — Window 4 (Monday–Saturday 07:30–19:00): Unclaimed bags held 28 days before civic charity auction; photographic ID required when signing release receipts.",
+      "readingOrder": 1
+    },
+    {
+      "id": "IELTSG02-P2",
+      "title": "Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo",
+      "body": "1. Shift Exchanges: Nursing assistants wishing to trade weekend shifts must enter names cleanly inside the shared roster ledger at least 72 hours beforehand so payroll reconciles overtime properly.\n2. Vaccine Fridge Checks: Morning openers log minimum/maximum thermometer readings on green wall sheets at 08:00 and 16:00; if temperatures drift outside 2 °C to 8 °C, isolate vials inside secondary insulated cooler bags immediately and page Duty Pharmacist.\n3. Ergonomic Lift Carts: Never wheel supply crates exceeding 18 kg down carpeted corridor stairs manually; summon the freight service elevator with brass badge swipe #3.",
+      "readingOrder": 2
+    },
+    {
+      "id": "IELTSG02-P3",
+      "title": "Sec 3: How Repair Cafes Reshape Consumer Habits",
+      "body": "Paragraph A — Inside humming town halls on Saturday mornings, volunteer electricians huddle beside teenagers holding broken toasters, cracked blender jugs, and frayed sewing-machine pedals.\nParagraph B — Unlike warranty service hubs charging steep diagnostic fees just to inspect aging appliances, neighborhood repair cafes pair free bench diagnostics with shared soldering irons, multimeters, and patient side-by-side coaching so visitors learn how latches and heating coils fail.\nParagraph C — Critics initially dismissed volunteers as nostalgic hobbyists powerless against glued plastic casings and tiny proprietary chips. Instead, local chapters began cataloging common clip shapes online—allowing hobbyist machinists to 3D-print durable nylon replacement gears for out-of-production kitchen mixers.\nParagraph D — Slowly, the psychological shift outweighs the hardware saved: visitors who fix one stubborn lamp rarely treat future household objects as disposable rubbish.",
+      "readingOrder": 3
+    }
+  ],
+  "assets": [
+    {
+      "id": "IELTSG02-S1",
+      "relativePath": "audio/IELTSG02-S1.wav",
+      "kind": "AUDIO",
+      "caption": "M: Hello, Westside Evening Ceramic Studio. How may I assist you? W: Hi, I'd like to book the six-week beginner wheel-throwing class starting Thursday the seventh of November. M: Certainly. Evening sessions run from six-thirty until eight-forty-five p.m. Tuition is one hundred and eighty dollars, which includes twelve kilograms of stoneware clay, glaze dipping, and apron laundry. W: Lovely! Do beginners need personal ribs or sponges? M: No, communal trimming kits sit beside sink two. Just clip long hair back, wear enclosed canvas shoes, and label every finished mug underneath using cobalt pencil Code B-14.",
+      "license": "Original",
+      "sha256": "f952131582ce8feb03a0d62f9f38227551eaf0283b7f56641c6cc18fa5d81091",
+      "byteSize": 366652,
+      "durationMs": 45175
+    },
+    {
+      "id": "IELTSG02-S2",
+      "relativePath": "audio/IELTSG02-S2.wav",
+      "kind": "AUDIO",
+      "caption": "W: Welcome new staff to Oakridge Botanical Gift Shop! Today we walk through morning opening duties, fragile glass display rules, and compostable packing. W: First, disarm the oak vestibule keypad using your personal four-digit badge pin before eight-forty-five. Never prop open the rear herb-garden screen door, since starlings sneak onto pastry counters! W: Third, wrap all pressed-flower teacups in double corrugated honey-paper rather than foam peanuts, and log cracked saucers cleanly on the blue clipboard beneath Register Two before lunch.",
+      "license": "Original",
+      "sha256": "ce6cfcd6ebabe81423380e1a862d13044c2ec7e39657f294fdd9715eb26ee3e2",
+      "byteSize": 291900,
+      "durationMs": 35970
+    },
+    {
+      "id": "IELTSG02-S3",
+      "relativePath": "audio/IELTSG02-S3.wav",
+      "kind": "AUDIO",
+      "caption": "M: Nina, have our community survey notes on neighborhood street lighting come together cleanly for Wednesday's seminar? W: Nearly there! One hundred twenty walkers replied across East Elm and Harbor Lane. Over seventy-six percent preferred warm downward-shielded amber bollards over overhead white glare poles. M: Smart finding! And remember our wildlife advisor noted nocturnal moths stayed healthy along amber sections. Let's open our talk with the walkability map, compare glare lux curves second, and trim battery budget tables down to three clear rows.",
+      "license": "Original",
+      "sha256": "4cd806ef0991295ae01fc9a1ebe77e2b3f3f15697a83d0142d24f6ce688d685d",
+      "byteSize": 301116,
+      "durationMs": 37090
+    },
+    {
+      "id": "IELTSG02-S4",
+      "relativePath": "audio/IELTSG02-S4.wav",
+      "kind": "AUDIO",
+      "caption": "N: Welcome to today's civic planning talk on sponge neighborhoods—how permeable pavements and bioswales manage flash downpours in aging towns. N: Conventional smooth asphalt funnels sudden cloudbursts rapidly into undersized storm drains, sweeping tire dust and motor oil straight into local creeks. N: By replacing parking shoulders with porous interlocking pavers over washed gravel beds and sunken herb bioswales beside curbs, cities absorb heavy rain where it lands, replenish perched aquifers, and keep summer basement floors dry cleanly. N: Routine upkeep remains straightforward: municipal vacuum sweepers clear grit from paver seams twice every year so pores never crust over.",
+      "license": "Original",
+      "sha256": "db671b7c563a52bf47bf56d311ba03f547e7e34fb2454d775f2ff6033ea56599",
+      "byteSize": 360252,
+      "durationMs": 44390
+    },
+    {
+      "id": "IELTSG02-SP1",
+      "relativePath": "audio/IELTSG02-SP1.wav",
+      "kind": "AUDIO",
+      "caption": "W: Let's talk about neighborhood parks and walks. Is there a green park near your home, and when do you prefer walking outside?",
+      "license": "Original",
+      "sha256": "c04f2212e8f388fbe4da51670140cfd0fd53699136c914d484b13b51dcbfffbd",
+      "byteSize": 67132,
+      "durationMs": 8260
+    },
+    {
+      "id": "IELTSG02-SP3",
+      "relativePath": "audio/IELTSG02-SP3.wav",
+      "kind": "AUDIO",
+      "caption": "W: Now let's discuss adult lifelong learning. Why do many busy workers stop attending practical evening workshops, and how can employers encourage continuous skills training?",
+      "license": "Original",
+      "sha256": "7b2e0e432bfb05224ccfc4ecaa49ab2d58e951b89c92067936e123178d117241",
+      "byteSize": 90684,
+      "durationMs": 11170
+    }
+  ],
+  "items": [
+    {
+      "id": "IELTS-G-02-Q001",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q1/40: Complete course duration (ONE NUMBER): Beginner wheel class runs for ___ weeks.",
+      "options": [],
+      "answer": "6",
+      "acceptedAnswers": [
+        "6",
+        "six"
+      ],
+      "explanation": "Kursus berjalan enam minggu.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 1
+    },
+    {
+      "id": "IELTS-G-02-Q002",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q2/40: Complete class start date: First Thursday session starts ___.",
+      "options": [],
+      "answer": "7 November",
+      "acceptedAnswers": [
+        "7 November",
+        "7th November",
+        "November 7"
+      ],
+      "explanation": "Kelas mulai Thursday 7 November.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 2
+    },
+    {
+      "id": "IELTS-G-02-Q003",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q3/40: Complete start time: Class begins at ___ p.m.",
+      "options": [],
+      "answer": "6:30",
+      "acceptedAnswers": [
+        "6:30",
+        "6.30"
+      ],
+      "explanation": "Jam mulai ialah six-thirty.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 3
+    },
+    {
+      "id": "IELTS-G-02-Q004",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q4/40: Complete total course fee (NUMBER ONLY): Total tuition = $___.",
+      "options": [],
+      "answer": "180",
+      "acceptedAnswers": [
+        "180"
+      ],
+      "explanation": "Biaya penuh adalah $180.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 4
+    },
+    {
+      "id": "IELTS-G-02-Q005",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q5/40: Complete clay allowance (NUMBER ONLY): Fee includes ___ kg stoneware clay.",
+      "options": [],
+      "answer": "12",
+      "acceptedAnswers": [
+        "12",
+        "twelve"
+      ],
+      "explanation": "Termasuk twelve kilograms tanah liat.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 5
+    },
+    {
+      "id": "IELTS-G-02-Q006",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q6/40: Complete equipment station (ONE NUMBER): Communal trimming kits sit beside sink ___.",
+      "options": [],
+      "answer": "2",
+      "acceptedAnswers": [
+        "2",
+        "two"
+      ],
+      "explanation": "Lokasi perlengkapan ada di sink 2.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 6
+    },
+    {
+      "id": "IELTS-G-02-Q007",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q7/40: Complete shoe rule (ONE WORD): Wear enclosed ___ shoes.",
+      "options": [],
+      "answer": "canvas",
+      "acceptedAnswers": [
+        "canvas"
+      ],
+      "explanation": "Peserta memakai enclosed canvas shoes.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 7
+    },
+    {
+      "id": "IELTS-G-02-Q008",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q8/40: Complete marking tool (ONE WORD): Label mugs underneath with cobalt ___.",
+      "options": [],
+      "answer": "pencil",
+      "acceptedAnswers": [
+        "pencil"
+      ],
+      "explanation": "Wajib menandai bagian bawah dengan cobalt pencil.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 8
+    },
+    {
+      "id": "IELTS-G-02-Q009",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q9/40: Complete potter code: Student glaze code: ___.",
+      "options": [],
+      "answer": "B-14",
+      "acceptedAnswers": [
+        "B-14"
+      ],
+      "explanation": "Kode identifikasi keramik adalah B-14.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "maxWords": 3,
+      "sortIndex": 9
+    },
+    {
+      "id": "IELTS-G-02-Q010",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S1 Q10/40: Which item is already included in the $180 tuition fee?",
+      "options": [
+        "Electric car parking vouchers",
+        "Custom walnut rolling boards",
+        "Clay, glaze dipping, and apron laundry",
+        "Private locker shelf upgrades"
+      ],
+      "answer": "Clay, glaze dipping, and apron laundry",
+      "acceptedAnswers": [
+        "Clay, glaze dipping, and apron laundry"
+      ],
+      "explanation": "Biaya $180 sudah mencakup tanah liat, glazes, dan cuci celemek.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S1",
+      "sortIndex": 10
+    },
+    {
+      "id": "IELTS-G-02-Q011",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q11/40: What cutoff time applies for morning keypad disarming?",
+      "options": [
+        "After 5:00 p.m.",
+        "Before 8:45 a.m.",
+        "At 9:30 a.m.",
+        "Before noon"
+      ],
+      "answer": "Before 8:45 a.m.",
+      "acceptedAnswers": [
+        "Before 8:45 a.m."
+      ],
+      "explanation": "Staf membuka panel sebelum delapan empat puluh lima.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "sortIndex": 11
+    },
+    {
+      "id": "IELTS-G-02-Q012",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q12/40: Complete entrance door area (ONE WORD): Disarm keypad inside the oak ___.",
+      "options": [],
+      "answer": "vestibule",
+      "acceptedAnswers": [
+        "vestibule"
+      ],
+      "explanation": "Panel alarm terletak di 'oak vestibule'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "maxWords": 3,
+      "sortIndex": 12
+    },
+    {
+      "id": "IELTS-G-02-Q013",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q13/40: Why must staff keep the rear herb-garden screen door shut tight?",
+      "options": [
+        "Heavy rainfall floods Register Two",
+        "Stray cyclists cut through the shop",
+        "Heat pumps lose pressure instantly",
+        "Wild starlings hop inside toward pastry counters"
+      ],
+      "answer": "Wild starlings hop inside toward pastry counters",
+      "acceptedAnswers": [
+        "Wild starlings hop inside toward pastry counters"
+      ],
+      "explanation": "Pintu kasa ditahan agar burung starling tidak masuk ke meja kue.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "sortIndex": 13
+    },
+    {
+      "id": "IELTS-G-02-Q014",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q14/40: Complete wrap material (TWO WORDS): Wrap teacups using corrugated ___ instead of plastic foam.",
+      "options": [],
+      "answer": "honey paper",
+      "acceptedAnswers": [
+        "honey-paper",
+        "honey paper"
+      ],
+      "explanation": "Pembicara menyebut double corrugated honey-paper.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "maxWords": 3,
+      "sortIndex": 14
+    },
+    {
+      "id": "IELTS-G-02-Q015",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q15/40: Complete incident log color (ONE WORD): Record cracked saucers on the ___ clipboard.",
+      "options": [],
+      "answer": "blue",
+      "acceptedAnswers": [
+        "blue"
+      ],
+      "explanation": "Log terletak pada clipboard biru.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "maxWords": 3,
+      "sortIndex": 15
+    },
+    {
+      "id": "IELTS-G-02-Q016",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q16/40: Complete register number: Blue clipboard rests under Register ___.",
+      "options": [],
+      "answer": "2",
+      "acceptedAnswers": [
+        "2",
+        "Two"
+      ],
+      "explanation": "Berada di bawah Register Two.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "maxWords": 3,
+      "sortIndex": 16
+    },
+    {
+      "id": "IELTS-G-02-Q017",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q17/40: When must any broken ceramics be recorded cleanly?",
+      "options": [
+        "Only on Friday evenings",
+        "After monthly warehouse audits",
+        "Before disarming the vestibule",
+        "Before the afternoon lunch break"
+      ],
+      "answer": "Before the afternoon lunch break",
+      "acceptedAnswers": [
+        "Before the afternoon lunch break"
+      ],
+      "explanation": "Catatan pecah wajib diisi sebelum makan siang.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "sortIndex": 17
+    },
+    {
+      "id": "IELTS-G-02-Q018",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q18/40: Which packing filler should NEVER be used for pressed-flower teacups?",
+      "options": [
+        "Kraft tissue sleeves",
+        "Recycled ribbon twine",
+        "Synthetic foam peanuts",
+        "Double corrugated honey-paper"
+      ],
+      "answer": "Synthetic foam peanuts",
+      "acceptedAnswers": [
+        "Synthetic foam peanuts"
+      ],
+      "explanation": "Toko menghindari foam peanuts.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "sortIndex": 18
+    },
+    {
+      "id": "IELTS-G-02-Q019",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q19/40: What personal code opens the morning security panel?",
+      "options": [
+        "Manager's locker padlock",
+        "Each employee's individual four-digit badge pin",
+        "Shared public street number",
+        "Daily printed newspaper code"
+      ],
+      "answer": "Each employee's individual four-digit badge pin",
+      "acceptedAnswers": [
+        "Each employee's individual four-digit badge pin"
+      ],
+      "explanation": "Setiap karyawan memakai pin 4 digit masing-masing.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "sortIndex": 19
+    },
+    {
+      "id": "IELTS-G-02-Q020",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S2 Q20/40: Which workplace zone needs animal-proofing awareness daily?",
+      "options": [
+        "Rear herb-garden screen exit",
+        "Basement ceramics kiln",
+        "Roof solar panels",
+        "Second-floor bookkeeping loft"
+      ],
+      "answer": "Rear herb-garden screen exit",
+      "acceptedAnswers": [
+        "Rear herb-garden screen exit"
+      ],
+      "explanation": "Pintu kasa kebun belakang rentan dimasuki burung.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S2",
+      "sortIndex": 20
+    },
+    {
+      "id": "IELTS-G-02-Q021",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q21/40: Complete respondent total (NUMBER ONLY): Residents surveyed = ___.",
+      "options": [],
+      "answer": "120",
+      "acceptedAnswers": [
+        "120"
+      ],
+      "explanation": "Jumlah responden survei ialah 120.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "maxWords": 3,
+      "sortIndex": 21
+    },
+    {
+      "id": "IELTS-G-02-Q022",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q22/40: Which fixture style won support from over three-quarters of walkers?",
+      "options": [
+        "Flashing blue crosswalk strobes",
+        "Solar floodlights on chimneys",
+        "Warm downward-shielded amber bollards",
+        "Tall overhead white glare poles"
+      ],
+      "answer": "Warm downward-shielded amber bollards",
+      "acceptedAnswers": [
+        "Warm downward-shielded amber bollards"
+      ],
+      "explanation": "Lebih dari 76% memilih bollard amber berarah ke bawah.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "sortIndex": 22
+    },
+    {
+      "id": "IELTS-G-02-Q023",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q23/40: Which ecological bonus did their advisor report along amber walkways?",
+      "options": [
+        "Morning frost melted three hours earlier",
+        "Nocturnal moths remained undisturbed",
+        "Canal trout multiplied tenfold overnight",
+        "Street sycamores shed fewer leaves"
+      ],
+      "answer": "Nocturnal moths remained undisturbed",
+      "acceptedAnswers": [
+        "Nocturnal moths remained undisturbed"
+      ],
+      "explanation": "Penasihat menyebut ngengat malam tidak terganggu pencahayaan amber.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "sortIndex": 23
+    },
+    {
+      "id": "IELTS-G-02-Q024",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q24/40: How will Nina and her partner sequence their seminar slides?",
+      "options": [
+        "Walkability map first, then lux glare comparison charts",
+        "Battery budget tables first, ignoring maps",
+        "Alphabetical resident addresses first",
+        "Raw spreadsheet logs without diagrams"
+      ],
+      "answer": "Walkability map first, then lux glare comparison charts",
+      "acceptedAnswers": [
+        "Walkability map first, then lux glare comparison charts"
+      ],
+      "explanation": "Mereka membuka dengan peta walkability diikuti perbandingan kurva lux.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "sortIndex": 24
+    },
+    {
+      "id": "IELTS-G-02-Q025",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q25/40: Complete table edit (ONE NUMBER): Cut battery budget tables to ___ concise rows.",
+      "options": [],
+      "answer": "3",
+      "acceptedAnswers": [
+        "3",
+        "three"
+      ],
+      "explanation": "Tabel anggaran diringkas menjadi 'three clear rows'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "maxWords": 3,
+      "sortIndex": 25
+    },
+    {
+      "id": "IELTS-G-02-Q026",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q26/40: Complete seminar day (ONE WORD): Presentation takes place on ___.",
+      "options": [],
+      "answer": "Wednesday",
+      "acceptedAnswers": [
+        "Wednesday"
+      ],
+      "explanation": "Seminar dijadwalkan hari Rabu.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "maxWords": 3,
+      "sortIndex": 26
+    },
+    {
+      "id": "IELTS-G-02-Q027",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q27/40: Where did respondents walk when testing the two streetlamp zones?",
+      "options": [
+        "Northstar Timber Mill",
+        "East Elm and Harbor Lane",
+        "Pine Station and Cedar Wharf",
+        "Westside Ceramic Studio and Pier Four"
+      ],
+      "answer": "East Elm and Harbor Lane",
+      "acceptedAnswers": [
+        "East Elm and Harbor Lane"
+      ],
+      "explanation": "Responden berada di ruas East Elm dan Harbor Lane.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "sortIndex": 27
+    },
+    {
+      "id": "IELTS-G-02-Q028",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q28/40: Complete preference metric (NUMBER ONLY): Over ___ percent favored warm amber bollards.",
+      "options": [],
+      "answer": "76",
+      "acceptedAnswers": [
+        "76",
+        "seventy-six"
+      ],
+      "explanation": "Persentasenya melampaui 76%.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "maxWords": 3,
+      "sortIndex": 28
+    },
+    {
+      "id": "IELTS-G-02-Q029",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q29/40: Why did residents dislike tall white poles according to Nina?",
+      "options": [
+        "Lack of stainless steel hinges",
+        "Color clashed with ceramic mugs",
+        "Higher daytime shadows",
+        "Harsh overhead glare along bedroom windows and sidewalks"
+      ],
+      "answer": "Harsh overhead glare along bedroom windows and sidewalks",
+      "acceptedAnswers": [
+        "Harsh overhead glare along bedroom windows and sidewalks"
+      ],
+      "explanation": "Tiang putih tinggi menimbulkan silau menyilaukan.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "sortIndex": 29
+    },
+    {
+      "id": "IELTS-G-02-Q030",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S3 Q30/40: Which discipline best matches their wildlife advisor's feedback?",
+      "options": [
+        "Hospital cafeteria nutrition",
+        "Concrete bridge welding",
+        "Urban light-pollution ecology",
+        "Commercial marine shipping"
+      ],
+      "answer": "Urban light-pollution ecology",
+      "acceptedAnswers": [
+        "Urban light-pollution ecology"
+      ],
+      "explanation": "Fokus pada dampak polusi cahaya terhadap serangga malam.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S3",
+      "sortIndex": 30
+    },
+    {
+      "id": "IELTS-G-02-Q031",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q31/40: What urban challenge do 'sponge neighborhoods' primarily solve?",
+      "options": [
+        "Heating winter sidewalks with gas boilers",
+        "Managing intense cloudbursts while filtering surface runoff",
+        "Expanding six-lane asphalt expressways over parks",
+        "Draining every local creek completely dry"
+      ],
+      "answer": "Managing intense cloudbursts while filtering surface runoff",
+      "acceptedAnswers": [
+        "Managing intense cloudbursts while filtering surface runoff"
+      ],
+      "explanation": "Kuliah menjelaskan manajemen limpasan hujan deras via perkerasan tembus air.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "sortIndex": 31
+    },
+    {
+      "id": "IELTS-G-02-Q032",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q32/40: What negative effect occurs when smooth conventional asphalt seals town streets?",
+      "options": [
+        "Polluted runoff surges too quickly into undersized storm drains",
+        "Pavement pores absorb excessive rainwater too fast",
+        "Basements automatically flood from subterranean rivers",
+        "Tires refuse gripping dry stone corners"
+      ],
+      "answer": "Polluted runoff surges too quickly into undersized storm drains",
+      "acceptedAnswers": [
+        "Polluted runoff surges too quickly into undersized storm drains"
+      ],
+      "explanation": "Aspal kedap air mengalirkan limpasan cepat beserta polutan ban/oli ke selokan.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "sortIndex": 32
+    },
+    {
+      "id": "IELTS-G-02-Q033",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q33/40: Complete permeable paver layer (ONE WORD): Porous pavers rest atop washed ___ beds.",
+      "options": [],
+      "answer": "gravel",
+      "acceptedAnswers": [
+        "gravel"
+      ],
+      "explanation": "Lapisan dasar memakai 'washed gravel beds'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "maxWords": 3,
+      "sortIndex": 33
+    },
+    {
+      "id": "IELTS-G-02-Q034",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q34/40: Complete vegetation feature (ONE WORD): Sunken planted trenches beside curbs are called ___.",
+      "options": [],
+      "answer": "bioswales",
+      "acceptedAnswers": [
+        "bioswales"
+      ],
+      "explanation": "Parit resapan bervegetasi disebut 'bioswales'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "maxWords": 3,
+      "sortIndex": 34
+    },
+    {
+      "id": "IELTS-G-02-Q035",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q35/40: Complete annual upkeep frequency (ONE WORD): Vacuum sweepers clear grit ___ every year.",
+      "options": [],
+      "answer": "twice",
+      "acceptedAnswers": [
+        "twice"
+      ],
+      "explanation": "Pembersihan rutin dilakukan 'twice every year'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "maxWords": 3,
+      "sortIndex": 35
+    },
+    {
+      "id": "IELTS-G-02-Q036",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q36/40: What underground benefit follows allowing rain to soak directly through porous seams?",
+      "options": [
+        "Replenishing perched groundwater aquifers",
+        "Softening deep subway concrete walls",
+        "Melting buried gravel beds",
+        "Eliminating neighborhood garden watering lines"
+      ],
+      "answer": "Replenishing perched groundwater aquifers",
+      "acceptedAnswers": [
+        "Replenishing perched groundwater aquifers"
+      ],
+      "explanation": "Resapan memulihkan akuifer lokal.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "sortIndex": 36
+    },
+    {
+      "id": "IELTS-G-02-Q037",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q37/40: Why must sweepers clean paver gaps twice annually?",
+      "options": [
+        "To repaint parking meter numbers neon blue",
+        "To dig up tree roots beneath bioswales",
+        "To extract valuable creek quartz",
+        "To prevent fine silt crusting and sealing water pores"
+      ],
+      "answer": "To prevent fine silt crusting and sealing water pores",
+      "acceptedAnswers": [
+        "To prevent fine silt crusting and sealing water pores"
+      ],
+      "explanation": "Menjaga pori celah batu tidak tersumbat kerak pasir halus.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "sortIndex": 37
+    },
+    {
+      "id": "IELTS-G-02-Q038",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q38/40: Which domestic benefit helps homeowners along converted streets?",
+      "options": [
+        "Faster express train departures",
+        "Free gravel deliveries on Sundays",
+        "Drier basement floors during sudden storms",
+        "Cheaper roof ceramic tile discounts"
+      ],
+      "answer": "Drier basement floors during sudden storms",
+      "acceptedAnswers": [
+        "Drier basement floors during sudden storms"
+      ],
+      "explanation": "Membantu lantai basement tetap kering saat hujan deras.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "sortIndex": 38
+    },
+    {
+      "id": "IELTS-G-02-Q039",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q39/40: Complete zone location (ONE WORD): Cities replace roadside parking ___ with porous pavers.",
+      "options": [],
+      "answer": "shoulders",
+      "acceptedAnswers": [
+        "shoulders"
+      ],
+      "explanation": "Bagian tepi parkir jalan disebut 'parking shoulders'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "maxWords": 3,
+      "sortIndex": 39
+    },
+    {
+      "id": "IELTS-G-02-Q040",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT IELTS-G-02 Listening S4 Q40/40: Complete runoff contaminant (TWO WORDS): Fast runoff carries tire dust and motor ___ into creeks.",
+      "options": [],
+      "answer": "oil",
+      "acceptedAnswers": [
+        "oil",
+        "motor oil"
+      ],
+      "explanation": "Teks menyebut 'tire dust and motor oil'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-S4",
+      "maxWords": 3,
+      "sortIndex": 40
+    },
+    {
+      "id": "IELTS-G-02-Q041",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q1: True/False/Not Given: Covered Platform Racks near Gate 2 charge three dollars per hour.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Covered Platform Racks tertulis gratis ('Free').",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 41
+    },
+    {
+      "id": "IELTS-G-02-Q042",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q2: True/False/Not Given: Enclosed Steel Keybox subscribers pay a refundable lock deposit upon signup.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Aturan menulis 'zero refundable key deposit'.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 42
+    },
+    {
+      "id": "IELTS-G-02-Q043",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q3: True/False/Not Given: Lost Property Window 4 stays open until 19:00 on Sunday afternoons.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Window 4 hanya buka Monday–Saturday.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 43
+    },
+    {
+      "id": "IELTS-G-02-Q044",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q4: True/False/Not Given: Harbor Rail provides complimentary air pumps beside Gate 2.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "Not Given",
+      "acceptedAnswers": [
+        "Not Given"
+      ],
+      "explanation": "Pompa ban tidak disebut -> Not Given.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 44
+    },
+    {
+      "id": "IELTS-G-02-Q045",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q5: Complete waiting limit (NUMBER ONLY): Unclaimed items held ___ days before auction.",
+      "options": [],
+      "answer": "28",
+      "acceptedAnswers": [
+        "28"
+      ],
+      "explanation": "Barang hilang disimpan 28 hari.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 45
+    },
+    {
+      "id": "IELTS-G-02-Q046",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q6: Complete monthly fee (NUMBER ONLY): Tier 2 Enclosed Steel Keybox costs $___ monthly.",
+      "options": [],
+      "answer": "18",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "explanation": "Tarif bulanan Tier 2 adalah $18.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 46
+    },
+    {
+      "id": "IELTS-G-02-Q047",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q7: What minimum billing period applies to Concourse West steel lockers?",
+      "options": [
+        "Three months",
+        "One week",
+        "Twelve months",
+        "Single day"
+      ],
+      "answer": "Three months",
+      "acceptedAnswers": [
+        "Three months"
+      ],
+      "explanation": "Tercantum 'minimum three-month pass'.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 47
+    },
+    {
+      "id": "IELTS-G-02-Q048",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q8: Which document must travelers show when reclaiming lost property at Window 4?",
+      "options": [
+        "Photographic identification",
+        "Previous bicycle receipt",
+        "Signed station poster",
+        "Three-month bus pass"
+      ],
+      "answer": "Photographic identification",
+      "acceptedAnswers": [
+        "Photographic identification"
+      ],
+      "explanation": "Wajib menunjukkan photographic ID.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 48
+    },
+    {
+      "id": "IELTS-G-02-Q049",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q9: Complete locker extra space (ONE WORD): Tier 2 stores a helmet on a dry ___ shelf.",
+      "options": [],
+      "answer": "pannier",
+      "acceptedAnswers": [
+        "pannier"
+      ],
+      "explanation": "Terdapat 'dry pannier helmet shelf'.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 49
+    },
+    {
+      "id": "IELTS-G-02-Q050",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q10: Which gate sits closest to free Tier 1 racks?",
+      "options": [
+        "Gate 2",
+        "Gate 8",
+        "Window 4",
+        "South Tunnel"
+      ],
+      "answer": "Gate 2",
+      "acceptedAnswers": [
+        "Gate 2"
+      ],
+      "explanation": "Tier 1 bersebelahan dengan Gate 2.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 50
+    },
+    {
+      "id": "IELTS-G-02-Q051",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q11: What happens to bags left unclaimed past four weeks?",
+      "options": [
+        "Transferred to a civic charity auction",
+        "Incinerated inside station basements",
+        "Shipped to Central Library",
+        "Split among staff lockers"
+      ],
+      "answer": "Transferred to a civic charity auction",
+      "acceptedAnswers": [
+        "Transferred to a civic charity auction"
+      ],
+      "explanation": "Setelah 28 hari diserahkan ke lelang amal.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 51
+    },
+    {
+      "id": "IELTS-G-02-Q052",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q12: Complete security note (ONE WORD): Platform entry lanes are watched continuously by ___.",
+      "options": [],
+      "answer": "cameras",
+      "acceptedAnswers": [
+        "cameras"
+      ],
+      "explanation": "Jalur masuk dipantau 'cameras'.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 52
+    },
+    {
+      "id": "IELTS-G-02-Q053",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Harbor Rail Lost Property & Bicycle Locker Guide') Q13: True/False/Not Given: Station guards lend free spare U-locks at Gate 2.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Pesepeda diminta membawa U-lock sendiri ('bring your own').",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P1",
+      "audioAssetId": null,
+      "sortIndex": 53
+    },
+    {
+      "id": "IELTS-G-02-Q054",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q1: True/False/Not Given: Nursing staff may swap shifts two hours beforehand via verbal text alone.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Penukaran shift wajib dicatat 72 jam sebelumnya.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 54
+    },
+    {
+      "id": "IELTS-G-02-Q055",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q2: True/False/Not Given: Fridge thermometer checks occur twice daily on green wall logs.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "True",
+      "acceptedAnswers": [
+        "True"
+      ],
+      "explanation": "Dicek pukul 08:00 dan 16:00 pada kertas hijau.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 55
+    },
+    {
+      "id": "IELTS-G-02-Q056",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q3: True/False/Not Given: Staff should discard vials immediately if temperature reaches 7 °C.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Rentang aman adalah 2 °C hingga 8 °C, jadi 7 °C normal.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 56
+    },
+    {
+      "id": "IELTS-G-02-Q057",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q4: Complete minimum notice (NUMBER ONLY): Enter shift swaps at least ___ hours ahead.",
+      "options": [],
+      "answer": "72",
+      "acceptedAnswers": [
+        "72"
+      ],
+      "explanation": "Batas minimal pengajuan tukar shift 72 jam.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 57
+    },
+    {
+      "id": "IELTS-G-02-Q058",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q5: Complete manual limit (NUMBER ONLY): Never carry crates heavier than ___ kg down stairs.",
+      "options": [],
+      "answer": "18",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "explanation": "Batas aman angkut manual tangga adalah 18 kg.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 58
+    },
+    {
+      "id": "IELTS-G-02-Q059",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q6: What must openers do first if vaccine storage falls out of 2–8 °C?",
+      "options": [
+        "Move vials to secondary insulated cooler bags and page Duty Pharmacist",
+        "Unplug the fridge wall cord quietly",
+        "Wait until afternoon shift arrival",
+        "Open clinic corridor windows"
+      ],
+      "answer": "Move vials to secondary insulated cooler bags and page Duty Pharmacist",
+      "acceptedAnswers": [
+        "Move vials to secondary insulated cooler bags and page Duty Pharmacist"
+      ],
+      "explanation": "Prosedur mewajibkan pemindahan ke cooler bag serta memanggil apoteker jaga.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 59
+    },
+    {
+      "id": "IELTS-G-02-Q060",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q7: Complete log sheet color (ONE WORD): Temperature readings go on ___ wall sheets.",
+      "options": [],
+      "answer": "green",
+      "acceptedAnswers": [
+        "green"
+      ],
+      "explanation": "Kertas log ditempel berwarna 'green'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 60
+    },
+    {
+      "id": "IELTS-G-02-Q061",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q8: True/False/Not Given: Pharmacy interns earn double weekend overtime bonuses.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "Not Given",
+      "acceptedAnswers": [
+        "Not Given"
+      ],
+      "explanation": "Tarif lembur apoteker tidak dibahas.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 61
+    },
+    {
+      "id": "IELTS-G-02-Q062",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q9: How do technicians access the freight service elevator?",
+      "options": [
+        "Swiping brass badge #3",
+        "Entering 72-hour door PIN",
+        "Asking ambulance drivers for keys",
+        "Pulling red wall alarm levers"
+      ],
+      "answer": "Swiping brass badge #3",
+      "acceptedAnswers": [
+        "Swiping brass badge #3"
+      ],
+      "explanation": "Memakai 'brass badge swipe #3'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 62
+    },
+    {
+      "id": "IELTS-G-02-Q063",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q10: Why require 72 hours advance entry in the ledger?",
+      "options": [
+        "To keep weekend payroll calculations accurate",
+        "To paint the green sheets weekly",
+        "To clean cooler bags overnight",
+        "To book carpeted stair repairs"
+      ],
+      "answer": "To keep weekend payroll calculations accurate",
+      "acceptedAnswers": [
+        "To keep weekend payroll calculations accurate"
+      ],
+      "explanation": "Agar bagian payroll mencatat lembur dengan tepat.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 63
+    },
+    {
+      "id": "IELTS-G-02-Q064",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q11: Complete time check: Afternoon fridge reading time = ___.",
+      "options": [],
+      "answer": "16:00",
+      "acceptedAnswers": [
+        "16:00"
+      ],
+      "explanation": "Pemeriksaan sore dilaksanakan pukul 16:00.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 64
+    },
+    {
+      "id": "IELTS-G-02-Q065",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q12: Which corridor feature prohibits carrying heavy crates by hand?",
+      "options": [
+        "Carpeted stairs",
+        "Main lobby glass doors",
+        "Outdoor loading docks",
+        "Doctor break lounges"
+      ],
+      "answer": "Carpeted stairs",
+      "acceptedAnswers": [
+        "Carpeted stairs"
+      ],
+      "explanation": "Dilarang membawa peti >18 kg turun 'carpeted corridor stairs'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 65
+    },
+    {
+      "id": "IELTS-G-02-Q066",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Greenfield Community Clinic — Shift Swap & Cold-Chain Memo') Q13: Whom should staff alert during temperature excursions?",
+      "options": [
+        "Duty Pharmacist",
+        "Local newspaper courier",
+        "Parking attendant",
+        "Elevator mechanic"
+      ],
+      "answer": "Duty Pharmacist",
+      "acceptedAnswers": [
+        "Duty Pharmacist"
+      ],
+      "explanation": "Wajib menghubungi Duty Pharmacist.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P2",
+      "audioAssetId": null,
+      "sortIndex": 66
+    },
+    {
+      "id": "IELTS-G-02-Q067",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q1: Choose the best heading for Paragraph A:",
+      "options": [
+        "Weekend neighborhood venues humming with collaborative repair",
+        "Expensive commercial appliance factory lines",
+        "Recycling broken glass inside industrial ovens",
+        "Hiring private toaster repair contractors"
+      ],
+      "answer": "Weekend neighborhood venues humming with collaborative repair",
+      "acceptedAnswers": [
+        "Weekend neighborhood venues humming with collaborative repair"
+      ],
+      "explanation": "Paragraf A melukiskan suasana balai kota penuh relawan perbaikan.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 67
+    },
+    {
+      "id": "IELTS-G-02-Q068",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q2: Choose the best heading for Paragraph B:",
+      "options": [
+        "Free hands-on diagnostics replacing steep factory bench fees",
+        "Banning multimeters in community halls",
+        "Closing neighborhood sewing-machine stores",
+        "Selling expensive brand-new blenders"
+      ],
+      "answer": "Free hands-on diagnostics replacing steep factory bench fees",
+      "acceptedAnswers": [
+        "Free hands-on diagnostics replacing steep factory bench fees"
+      ],
+      "explanation": "Paragraf B membandingkan tarif bengkel resmi vs pendampingan gratis.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 68
+    },
+    {
+      "id": "IELTS-G-02-Q069",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q3: Choose the best heading for Paragraph C:",
+      "options": [
+        "Overcoming glued-casing obstacles with community 3D-printed parts",
+        "Why volunteers refuse modern electronics",
+        "Replacing nylon gears with wood",
+        "Locking repair diagrams behind paywalls"
+      ],
+      "answer": "Overcoming glued-casing obstacles with community 3D-printed parts",
+      "acceptedAnswers": [
+        "Overcoming glued-casing obstacles with community 3D-printed parts"
+      ],
+      "explanation": "Paragraf C menceritakan katalog online dan pencetakan 3D gigi penggerak.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 69
+    },
+    {
+      "id": "IELTS-G-02-Q070",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q4: Choose the best heading for Paragraph D:",
+      "options": [
+        "Changing how residents view everyday product lifespan",
+        "Calculating municipal electricity bills",
+        "Returning broken toasters to supermarkets",
+        "Closing community repair chapters cleanly"
+      ],
+      "answer": "Changing how residents view everyday product lifespan",
+      "acceptedAnswers": [
+        "Changing how residents view everyday product lifespan"
+      ],
+      "explanation": "Paragraf D menyoroti perubahan cara pandang dari barang sekali pakai.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 70
+    },
+    {
+      "id": "IELTS-G-02-Q071",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q5: Yes/No/Not Given: Repair cafe visitors must pay flat bench inspection fees before tools are opened.",
+      "options": [
+        "Yes",
+        "No",
+        "Not Given"
+      ],
+      "answer": "No",
+      "acceptedAnswers": [
+        "No"
+      ],
+      "explanation": "Paragraf B menyatakan layanan diagnostik gratis ('free bench diagnostics').",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 71
+    },
+    {
+      "id": "IELTS-G-02-Q072",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q6: Yes/No/Not Given: Shared 3D-printing groups reproduce durable replacement gears for discontinued mixers.",
+      "options": [
+        "Yes",
+        "No",
+        "Not Given"
+      ],
+      "answer": "Yes",
+      "acceptedAnswers": [
+        "Yes"
+      ],
+      "explanation": "Paragraf C menegaskan relawan mencetak gigi nilon untuk mixer lawas.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 72
+    },
+    {
+      "id": "IELTS-G-02-Q073",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q7: Yes/No/Not Given: Every commercial blender company sponsors free town-hall electricity.",
+      "options": [
+        "Yes",
+        "No",
+        "Not Given"
+      ],
+      "answer": "Not Given",
+      "acceptedAnswers": [
+        "Not Given"
+      ],
+      "explanation": "Sponsor perusahaan blender tidak disinggung.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 73
+    },
+    {
+      "id": "IELTS-G-02-Q074",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q8: Yes/No/Not Given: Fixing one household item encourages visitors to reconsider tossing future products.",
+      "options": [
+        "Yes",
+        "No",
+        "Not Given"
+      ],
+      "answer": "Yes",
+      "acceptedAnswers": [
+        "Yes"
+      ],
+      "explanation": "Paragraf D menyatakan pergeseran psikologis terhadap barang sekali pakai.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 74
+    },
+    {
+      "id": "IELTS-G-02-Q075",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q9: Summary Completion (ONE WORD): Visitors share soldering irons and ___ under volunteer guidance.",
+      "options": [],
+      "answer": "multimeters",
+      "acceptedAnswers": [
+        "multimeters"
+      ],
+      "explanation": "Paragraf B menyebut 'soldering irons, multimeters'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 75
+    },
+    {
+      "id": "IELTS-G-02-Q076",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q10: Summary Completion (ONE WORD): Machinist volunteers print sturdy replacement gears out of ___.",
+      "options": [],
+      "answer": "nylon",
+      "acceptedAnswers": [
+        "nylon"
+      ],
+      "explanation": "Paragraf C menyebut 'durable nylon replacement gears'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 76
+    },
+    {
+      "id": "IELTS-G-02-Q077",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q11: Summary Completion (ONE WORD): Unlike warranty centers charging ___ fees, cafes coach residents free.",
+      "options": [],
+      "answer": "diagnostic",
+      "acceptedAnswers": [
+        "diagnostic"
+      ],
+      "explanation": "Paragraf B menulis 'steep diagnostic fees'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 77
+    },
+    {
+      "id": "IELTS-G-02-Q078",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q12: Summary Completion (ONE WORD): Electricians partner with teenagers inside town ___.",
+      "options": [],
+      "answer": "halls",
+      "acceptedAnswers": [
+        "halls"
+      ],
+      "explanation": "Paragraf A menyebut 'town halls'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 78
+    },
+    {
+      "id": "IELTS-G-02-Q079",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q13: In Paragraph A, 'humming' most nearly evokes:",
+      "options": [
+        "bustling cleanly with quiet energetic activity",
+        "leaking water onto concrete",
+        "operating without any lights",
+        "remaining locked all week"
+      ],
+      "answer": "bustling cleanly with quiet energetic activity",
+      "acceptedAnswers": [
+        "bustling cleanly with quiet energetic activity"
+      ],
+      "explanation": "'Humming town halls' menggambarkan aktivitas komunitas yang hidup.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 79
+    },
+    {
+      "id": "IELTS-G-02-Q080",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: How Repair Cafes Reshape Consumer Habits') Q14: What lasts longer than the fixed hardware according to Paragraph D?",
+      "options": [
+        "Visitors' altered attitude rejecting disposable habits",
+        "Original warranty service booklets",
+        "Glued toaster packaging boxes",
+        "Proprietary microchip serials"
+      ],
+      "answer": "Visitors' altered attitude rejecting disposable habits",
+      "acceptedAnswers": [
+        "Visitors' altered attitude rejecting disposable habits"
+      ],
+      "explanation": "Pergeseran mental menolak budaya buang lebih awet dari alat itu sendiri.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG02-P3",
+      "audioAssetId": null,
+      "sortIndex": 80
+    },
+    {
+      "id": "IELTS-G-02-Q081",
+      "section": "WRITING",
+      "taskType": "WRITING_RESPONSE",
+      "prompt": "Writing Task 1 (Formal Letter — At least 150 words, 20 min): Your apartment building's shared bicycle storage shed has broken exterior lights and a sticking keypad lock, leaving residents worried about theft after dusk. Write to the Property Manager. In your letter: (1) explain where the storage shed sits and what faults appeared this week, (2) describe how these problems affect commuters returning late, and (3) request specific repair timelines and temporary lighting.",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Pastikan nada formal sopan, ketiga poin terjawab merata >=150 kata, serta penutup selaras dengan sapaan.",
+      "rationaleSource": "IELTS-GT-MOD-04",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "minWords": 150,
+      "recommendedWords": 180,
+      "rubricCriteria": [
+        "Task Achievement",
+        "Coherence & Cohesion",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy"
+      ],
+      "sortIndex": 81
+    },
+    {
+      "id": "IELTS-G-02-Q082",
+      "section": "WRITING",
+      "taskType": "WRITING_RESPONSE",
+      "prompt": "Writing Task 2 (General Essay — At least 250 words, 40 min): In many cities, older skilled tradespeople are retiring faster than young workers enter carpentry, plumbing, and solar maintenance. What causes this shortage of practical trade apprentices, and what steps should schools and employers take to encourage youth participation?",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Kembangkan minimal 2 sebab terstruktur (stigma status, upah pemula rendah) dan 2 solusi terukur (magang berbayar, pameran sekolah) >=250 kata.",
+      "rationaleSource": "IELTS-GT-MOD-06",
+      "difficulty": "B2-C1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "minWords": 250,
+      "recommendedWords": 290,
+      "rubricCriteria": [
+        "Task Response",
+        "Coherence & Cohesion",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy"
+      ],
+      "sortIndex": 82
+    },
+    {
+      "id": "IELTS-G-02-Q083",
+      "section": "SPEAKING",
+      "taskType": "SPEAKING_RESPONSE",
+      "prompt": "Speaking Part 1 (4–5 min): Let's discuss public parks and neighborhood walks. Do you live close to a green park or walking trail, what time of day do you prefer walking outdoors, and have local streets become easier to walk along recently?",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Kembangkan 2–3 kalimat natural memakai contoh lokasi sekitar dan kontras kebiasaan siang vs sore.",
+      "rationaleSource": "IELTS-GT-MOD-07",
+      "difficulty": "B1-B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-SP1",
+      "prepSeconds": 0,
+      "speakSeconds": 60,
+      "rubricCriteria": [
+        "Fluency & Coherence",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy",
+        "Pronunciation"
+      ],
+      "sortIndex": 83
+    },
+    {
+      "id": "IELTS-G-02-Q084",
+      "section": "SPEAKING",
+      "taskType": "SPEAKING_RESPONSE",
+      "prompt": "Speaking Part 2 (Cue Card — 1 min prep, 2 min talk): Describe a community workshop, exhibition, or training session that taught you something genuinely useful. You should say: who organized the session, where it happened, which hands-on activity stood out, and why the experience stayed useful afterward.",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Ikuti struktur 4 poin secara runtut selama 1.5–2 menit dengan kosa kata aktivitas nyata.",
+      "rationaleSource": "IELTS-GT-MOD-07",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "prepSeconds": 60,
+      "speakSeconds": 120,
+      "rubricCriteria": [
+        "Fluency & Coherence",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy",
+        "Pronunciation"
+      ],
+      "sortIndex": 84
+    },
+    {
+      "id": "IELTS-G-02-Q085",
+      "section": "SPEAKING",
+      "taskType": "SPEAKING_RESPONSE",
+      "prompt": "Speaking Part 3 (Discussion — 4–5 min): Many adults stop taking structured evening classes once they finish university. Why do busy workers hesitate to join community workshops, and how might employers make lifelong practical learning more accessible?",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Uraikan argumen abstrak mengenai beban waktu kerja dan insentif cuti belajar berbayar.",
+      "rationaleSource": "IELTS-GT-MOD-07",
+      "difficulty": "B2-C1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG02-SP3",
+      "prepSeconds": 0,
+      "speakSeconds": 90,
+      "rubricCriteria": [
+        "Fluency & Coherence",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy",
+        "Pronunciation"
+      ],
+      "sortIndex": 85
+    }
+  ],
+  "checksum": "9d627bcf520f850cf78621fe5865c17df7706dcd8c0f6474f097d8b5ce49d9f6"
+}

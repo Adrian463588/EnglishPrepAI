@@ -35,6 +35,7 @@ interface ExamCatalogRepository {
     suspend fun searchLocalCurriculum(examId: ExamId?, query: String, limit: Int = 5): List<RagSnippet>
     suspend fun getMaterialBankEntries(examId: ExamId? = null): List<MaterialBankEntry> = emptyList()
     suspend fun loadVocabBank(): List<com.englishprep.ai.domain.models.VocabEntry> = emptyList()
+    suspend fun loadSampleBank(): List<com.englishprep.ai.domain.models.SampleBankEntry> = emptyList()
 }
 
 interface SessionProgressRepository {
@@ -99,6 +100,7 @@ interface SessionProgressRepository {
         rating: com.englishprep.ai.domain.learning.ReviewRating,
         nowMs: Long = System.currentTimeMillis(),
     ) {}
+    suspend fun toggleVocabFavorite(entryId: String, nowMs: Long = System.currentTimeMillis()) {}
     suspend fun getRecentWrongQuestionIds(examId: ExamId, limit: Int = 8): List<String> = emptyList()
     suspend fun exportBackupJson(): String
     suspend fun restoreBackupJson(jsonText: String): Result<Int>

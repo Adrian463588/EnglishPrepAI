@@ -239,7 +239,33 @@ enum class VocabCategory(val label: String) {
     IDIOM("Idiom"),
     PHRASAL_VERB("Phrasal Verbs"),
     IRREGULAR_VERB("Irregular Verbs"),
+    SLANG("Spoken & Slang"),
 }
+
+enum class SampleCategory(val label: String) {
+    WRITING_TASK_1_ACADEMIC("Task 1 Acad"),
+    WRITING_TASK_1_GENERAL("Task 1 Letter"),
+    WRITING_TASK_2("Task 2 Essay"),
+    IELTS_IDEAS("Ide Topik"),
+    SPEAKING_CUE_CARD("Speaking Cue"),
+}
+
+@Serializable
+data class SampleBankEntry(
+    val id: String,
+    val category: SampleCategory,
+    val examScope: String = "IELTS",
+    val title: String,
+    val bandTarget: String = "Band 8.0",
+    val prompt: String,
+    val bullets: List<String> = emptyList(),
+    val modelAnswer: String,
+    val keyVocabulary: List<String> = emptyList(),
+    val examinerNotes: String,
+    val followUpQuestions: List<String> = emptyList(),
+    val prepSeconds: Int = 0,
+    val speakSeconds: Int = 0,
+)
 
 @Serializable
 data class VocabEntry(

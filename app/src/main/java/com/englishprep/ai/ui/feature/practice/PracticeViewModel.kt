@@ -8,6 +8,7 @@ import com.englishprep.ai.data.room.AssetSeeder
 import com.englishprep.ai.domain.models.ContentPackSummary
 import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamMode
+import com.englishprep.ai.domain.models.ExamSection
 import com.englishprep.ai.domain.repositories.AiAndImportRepository
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
@@ -30,6 +31,7 @@ import javax.inject.Inject
 data class PracticeUiState(
     val isLoading: Boolean = true,
     val selectedExam: ExamId = ExamId.ITP_L1,
+    val selectedSection: ExamSection? = null,
     val packs: ImmutableList<ContentPackSummary> = persistentListOf(),
     val statusMessage: String? = null,
     val errorMessage: String? = null,
@@ -46,15 +48,19 @@ class PracticeViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val feedback = MutableStateFlow<Pair<String?, String?>>(null to null)
+    private val selectedSectionFlow = MutableStateFlow<ExamSection?>(null)
 
     val uiState: StateFlow<PracticeUiState> = preferences.settingsFlow.flatMapLatest { settings ->
+        selectedSectionFlow.value = null
         combine(
             catalogRepository.observePacks(settings.selectedExam),
+            selectedSectionFlow,
             feedback,
-        ) { packs, (status, err) ->
+        ) { packs, sectionFilter, (status, err) ->
             PracticeUiState(
                 isLoading = false,
                 selectedExam = settings.selectedExam,
+                selectedSection = sectionFilter,
                 packs = packs.toPersistentList(),
                 statusMessage = status,
                 errorMessage = err,
@@ -65,6 +71,33 @@ class PracticeViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = PracticeUiState(),
     )
+
+    fun selectSection(section: ExamSection?) {
+        selectedSectionFlow.value = section
+    }
+
+    fun startSectionPractice(
+        pack: ContentPackSummary,
+        section: ExamSection,
+        onOpenSession: (String) -> Unit,
+    ) {
+        viewModelScope.launch {
+            val bundle = catalogRepository.loadPackBundle(pack.packId)
+            val ids = bundle?.questions.orEmpty()
+                .filter { it.section == section }
+                .map { it.id }
+            if (ids.isEmpty()) {
+                feedback.value = null to "Tidak ada soal ${section.label} pada paket ini."
+                return@launch
+            }
+            val session = sessionRepository.createMistakeRetrySession(
+                examId = pack.examId,
+                questionIds = ids,
+                title = "${pack.title} • ${section.label} (${ids.size} soal)",
+            )
+            onOpenSession(session.id)
+        }
+    }
 
     fun startPack(pack: ContentPackSummary, mode: ExamMode, onOpenSession: (String) -> Unit) {
         if (pack.isSupplementalReading && mode != ExamMode.PRACTICE) return

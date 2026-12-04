@@ -9,12 +9,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,7 +31,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamMode
+import com.englishprep.ai.domain.models.ExamSection
 import com.englishprep.ai.ui.components.AppButton
 import com.englishprep.ai.ui.components.InlineFeedback
 import com.englishprep.ai.ui.components.PackageRow
@@ -55,6 +60,8 @@ fun PracticeRoute(
         onImportPack = { packLauncher.launch(arrayOf("application/json", "application/zip")) },
         onDismissMessage = viewModel::clearMessage,
         onRetry = viewModel::retryBundledContent,
+        onSelectSection = viewModel::selectSection,
+        onStartSectionPractice = { pack, sec -> viewModel.startSectionPractice(pack, sec, onOpenSession) },
     )
 }
 
@@ -67,6 +74,8 @@ fun PracticeScreen(
     onDismissMessage: () -> Unit,
     modifier: Modifier = Modifier,
     onRetry: () -> Unit = onImportPack,
+    onSelectSection: (ExamSection?) -> Unit = {},
+    onStartSectionPractice: (com.englishprep.ai.domain.models.ContentPackSummary, ExamSection) -> Unit = { _, _ -> },
 ) {
     if (state.isLoading) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -104,6 +113,35 @@ fun PracticeScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                val sections = when (state.selectedExam) {
+                    ExamId.ITP_L1, ExamId.ITP_L2 -> listOf(ExamSection.LISTENING, ExamSection.STRUCTURE, ExamSection.READING)
+                    ExamId.IBT_2026, ExamId.IELTS_ACADEMIC, ExamId.IELTS_GENERAL -> listOf(
+                        ExamSection.LISTENING,
+                        ExamSection.READING,
+                        ExamSection.WRITING,
+                        ExamSection.SPEAKING,
+                    )
+                }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                    item {
+                        FilterChip(
+                            selected = state.selectedSection == null,
+                            onClick = { onSelectSection(null) },
+                            label = { Text("Paket Penuh") },
+                            modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                        )
+                    }
+                    items(sections, key = { it.name }) { sec ->
+                        val label = if (sec == ExamSection.STRUCTURE) "Structure" else sec.label
+                        FilterChip(
+                            selected = state.selectedSection == sec,
+                            onClick = { onSelectSection(sec) },
+                            label = { Text(label) },
+                            modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                        )
+                    }
+                }
             }
 
             if (state.statusMessage != null || state.errorMessage != null) {
@@ -129,7 +167,25 @@ fun PracticeScreen(
                 }
             }
 
-            if (isExpanded) {
+            val activeSection = state.selectedSection
+            if (activeSection != null) {
+                items(state.packs.filter { !it.isSupplementalReading }, key = { "sec_${it.packId}" }) { pack ->
+                    val shortTitle = pack.title.substringBefore(" —")
+                    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                        Text(text = pack.title, style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            text = pack.theme,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        AppButton(
+                            text = "Latihan ${if (activeSection == ExamSection.STRUCTURE) "Structure" else activeSection.label} • $shortTitle",
+                            onClick = { onStartSectionPractice(pack, activeSection) },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+            } else if (isExpanded) {
                 items(pairedPacks, key = { pair -> pair.first().packId }) { pair ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),

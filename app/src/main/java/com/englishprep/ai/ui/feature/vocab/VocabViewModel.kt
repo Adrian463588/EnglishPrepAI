@@ -28,6 +28,8 @@ import javax.inject.Inject
 data class VocabUiState(
     val isLoading: Boolean = true,
     val selectedCategory: VocabCategory? = null,
+    val favoritesOnly: Boolean = false,
+    val favoriteCount: Int = 0,
     val searchQuery: String = "",
     val isFlashcardMode: Boolean = false,
     val entries: ImmutableList<VocabEntry> = persistentListOf(),
@@ -46,6 +48,7 @@ class VocabViewModel @Inject constructor(
 
     private val allEntriesFlow = MutableStateFlow<List<VocabEntry>>(emptyList())
     private val selectedCategoryFlow = MutableStateFlow<VocabCategory?>(null)
+    private val favoritesOnlyFlow = MutableStateFlow(false)
     private val searchQueryFlow = MutableStateFlow("")
     private val isFlashcardModeFlow = MutableStateFlow(false)
     private val cardIndexFlow = MutableStateFlow(0)
@@ -60,21 +63,22 @@ class VocabViewModel @Inject constructor(
     val uiState: StateFlow<VocabUiState> = combine(
         allEntriesFlow,
         sessionRepository.observeVocabReviews(),
-        selectedCategoryFlow,
-        searchQueryFlow,
+        combine(selectedCategoryFlow, favoritesOnlyFlow, searchQueryFlow, ::Triple),
         combine(isFlashcardModeFlow, cardIndexFlow, cardRevealedFlow, ::Triple),
-    ) { allEntries, reviews, category, query, (flashcardMode, cardIdx, revealed) ->
+    ) { allEntries, reviews, (category, favOnly, query), (flashcardMode, cardIdx, revealed) ->
         val reviewMap = reviews.associateBy { it.entryId }
         val now = System.currentTimeMillis()
         val trimmed = query.trim().lowercase()
+        val favoriteCount = reviews.count { it.isFavorite }
 
         val filtered = allEntries.filter { entry ->
             val matchesCat = category == null || entry.category == category
+            val matchesFav = !favOnly || (reviewMap[entry.id]?.isFavorite == true)
             val matchesQ = trimmed.isBlank() ||
                 entry.term.lowercase().contains(trimmed) ||
                 entry.indonesian.lowercase().contains(trimmed) ||
                 entry.definition.lowercase().contains(trimmed)
-            matchesCat && matchesQ
+            matchesCat && matchesFav && matchesQ
         }
 
         val ordered = if (flashcardMode) {
@@ -93,6 +97,8 @@ class VocabViewModel @Inject constructor(
         VocabUiState(
             isLoading = allEntries.isEmpty(),
             selectedCategory = category,
+            favoritesOnly = favOnly,
+            favoriteCount = favoriteCount,
             searchQuery = query,
             isFlashcardMode = flashcardMode,
             entries = ordered.toImmutableList(),
@@ -112,6 +118,18 @@ class VocabViewModel @Inject constructor(
         selectedCategoryFlow.value = category
         cardIndexFlow.value = 0
         cardRevealedFlow.value = false
+    }
+
+    fun toggleFavoritesFilter() {
+        favoritesOnlyFlow.value = !favoritesOnlyFlow.value
+        cardIndexFlow.value = 0
+        cardRevealedFlow.value = false
+    }
+
+    fun toggleFavorite(entryId: String) {
+        viewModelScope.launch {
+            sessionRepository.toggleVocabFavorite(entryId)
+        }
     }
 
     fun updateSearch(query: String) {

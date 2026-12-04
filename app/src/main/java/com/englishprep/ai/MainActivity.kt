@@ -57,6 +57,7 @@ import com.englishprep.ai.ui.feature.profile.ModelManagerRoute
 import com.englishprep.ai.ui.feature.profile.ProfileRoute
 import com.englishprep.ai.ui.feature.progress.ProgressRoute
 import com.englishprep.ai.ui.feature.results.ResultsRoute
+import com.englishprep.ai.ui.feature.samples.SampleBankRoute
 import com.englishprep.ai.ui.feature.vocab.VocabFlashcardRoute
 import com.englishprep.ai.ui.navigation.AppRoute
 import com.englishprep.ai.ui.navigation.TopLevelDestination
@@ -213,6 +214,7 @@ fun EnglishPrepRootApp() {
                             onOpenChat = { navController.navigate(AppRoute.Chat(null)) },
                             onOpenProfileAi = { navController.navigate(AppRoute.ModelManager) },
                             onOpenVocab = { navController.navigate(AppRoute.VocabFlashcards) },
+                            onOpenSamples = { navController.navigate(AppRoute.SampleBank) },
                         )
                     }
                     composable<AppRoute.Learn> {
@@ -220,6 +222,7 @@ fun EnglishPrepRootApp() {
                             onOpenModule = { mid -> navController.navigate(AppRoute.ModuleDetail(mid)) },
                             onAskTutor = { srcId -> navController.navigate(AppRoute.Chat(srcId)) },
                             onOpenVocab = { navController.navigate(AppRoute.VocabFlashcards) },
+                            onOpenSamples = { navController.navigate(AppRoute.SampleBank) },
                         )
                     }
                     composable<AppRoute.ModuleDetail> {
@@ -282,6 +285,12 @@ fun EnglishPrepRootApp() {
                     composable<AppRoute.VocabFlashcards> {
                         VocabFlashcardRoute(
                             onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable<AppRoute.SampleBank> {
+                        SampleBankRoute(
+                            onBack = { navController.popBackStack() },
+                            onAskTutor = { srcId -> navController.navigate(AppRoute.Chat(srcId)) },
                         )
                     }
                 }

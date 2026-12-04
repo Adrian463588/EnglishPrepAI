@@ -82,4 +82,48 @@ class ExamMateMigrationTest {
             }
         }
     }
+
+    @Test
+    fun upgradesDatabaseFromV1ToV4AddingFavoriteColumnAndPreservingSessions() {
+        val fileName = "exam-mate-migration-v4.db"
+        InstrumentationRegistry.getInstrumentation().targetContext.deleteDatabase(fileName)
+        migration.createDatabase(fileName, 1).use { database ->
+            database.execSQL(
+                """
+                INSERT INTO exam_sessions (id, examId, packId, mode, title, startAt, deadlineAt,
+                lastSavedAt, state, elapsedMonotonicCheckpointMs, currentQuestionIndex, scorePolicyVersion)
+                VALUES ('attempt-v4', 'IELTS_GENERAL', 'IELTS-G-02', 'PRACTICE', 'IELTS GT 2', 100, 1000,
+                200, 'SUBMITTED', 100, 10, 'v1.0-non-official')
+                """.trimIndent(),
+            )
+        }
+        migration.runMigrationsAndValidate(
+            fileName,
+            4,
+            true,
+            EnglishPrepDatabase.MIGRATION_1_2,
+            EnglishPrepDatabase.MIGRATION_2_3,
+            EnglishPrepDatabase.MIGRATION_3_4,
+        ).use { database ->
+            database.query("SELECT currentQuestionIndex FROM exam_sessions WHERE id = 'attempt-v4'").use {
+                assertTrue(it.moveToFirst())
+                assertEquals(10, it.getInt(0))
+            }
+            database.execSQL(
+                """
+                INSERT INTO vocab_reviews (entryId, intervalDays, easeFactor, repetitions, lapses, lastReviewedAt, nextReviewAt)
+                VALUES ('VOC-001', 1, 2.5, 1, 0, 1000, 87400000)
+                """.trimIndent(),
+            )
+            database.query("SELECT isFavorite FROM vocab_reviews WHERE entryId = 'VOC-001'").use {
+                assertTrue(it.moveToFirst())
+                assertEquals(0, it.getInt(0))
+            }
+            database.execSQL("UPDATE vocab_reviews SET isFavorite = 1 WHERE entryId = 'VOC-001'")
+            database.query("SELECT isFavorite FROM vocab_reviews WHERE entryId = 'VOC-001'").use {
+                assertTrue(it.moveToFirst())
+                assertEquals(1, it.getInt(0))
+            }
+        }
+    }
 }

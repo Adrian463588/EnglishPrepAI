@@ -147,6 +147,7 @@ fun ProfileScreen(
     onDismissBanner: () -> Unit,
     onOpenModelManager: () -> Unit = {},
     modifier: Modifier = Modifier,
+    deviceMemorySummaryOverride: String? = null,
 ) {
     var showDeleteConfirm by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
@@ -187,7 +188,7 @@ fun ProfileScreen(
 
             item {
                 val context = androidx.compose.ui.platform.LocalContext.current
-                val deviceMemorySummary = remember(context) { formatDeviceMemorySummary(context) }
+                val deviceMemorySummary = deviceMemorySummaryOverride ?: remember(context) { formatDeviceMemorySummary(context) }
                 val isLlmReady = state.llmState is LlmModelState.Ready
                 val aiBadgeText = when (state.llmState) {
                     is LlmModelState.Ready -> "Tutor Gemma 4 siap offline"
@@ -345,7 +346,7 @@ fun ProfileScreen(
                         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
                         PreferenceRow(
                             title = "Lihat Lisensi Open-Source & Pihak Ketiga",
-                            subtitle = "2.045 soal latihan, 70 modul, 219 kosakata & audio lokal • Skor latihan non-resmi",
+                            subtitle = "2.130 soal latihan, 82 modul, 260 kosakata, 54 sampel & audio lokal • Skor latihan non-resmi",
                             onClick = { showOssLicenses = true },
                         )
                     }

@@ -25,7 +25,7 @@
 
 ## Overview
 
-**English Prep AI** is an offline-first native Android study and simulation platform for Indonesian learners preparing for **TOEFL ITP Level 1**, **TOEFL ITP Level 2**, **TOEFL iBT (2026 format)**, **IELTS Academic**, and **IELTS General Training**. It combines `70` structured bilingual mastery lessons, `18` full-blueprint practice tests (`2,045` original items + `12` attributed QuALITY CC BY 4.0 reading items) with `452` bundled MS IMA-ADPCM listening audio tracks (`65.38 MB`), a `219`-entry offline vocabulary dictionary and SM-2 flashcard deck with Android `TextToSpeech`, mistake-notebook retry sessions (`Buku Kesalahan`), deterministic integer scoring calibrated to Indonesian scholarship and career benchmarks (`LPDP Afirmasi 400`, `BUMN / CPNS 475`, `LPDP Magister DN 500`, `LPDP Doktor DN 530`, or custom `310-677`), and optional local AI tutoring via Storage Access Framework (SAF). Official ETS/IELTS scores remain exclusive to authorized test centers; in-app scaled totals (`ESTIMATE_V1`) are clearly labeled as unofficial practice estimates.
+**English Prep AI** is an offline-first native Android study and simulation platform for Indonesian learners preparing for **TOEFL ITP Level 1**, **TOEFL ITP Level 2**, **TOEFL iBT (2026 format)**, **IELTS Academic**, and **IELTS General Training**. It combines `82` structured bilingual mastery lessons, `19` full-blueprint practice tests (`2,130` original items + `12` attributed QuALITY CC BY 4.0 reading items) with `458` bundled MS IMA-ADPCM listening audio tracks (`66.79 MB`), a `260`-entry offline vocabulary dictionary and SM-2 flashcard deck (`ACADEMIC`, `IDIOM`, `PHRASAL_VERB`, `IRREGULAR_VERB`, `SLANG` with saved favorites and Android `TextToSpeech`), a `54`-entry Writing Task 1/2, Topic Ideas, and Speaking Cue Card sample bank with a built-in `60s`/`120s` practice timer, section-filtered drills, mistake-notebook retry sessions (`Buku Kesalahan`), deterministic integer and IELTS Band scoring (`IeltsBandCalculator` + Indonesian scholarship targets `400`, `475`, `500`, `530`, or custom `310-677`), and optional local AI tutoring via Storage Access Framework (SAF). Official ETS/IELTS scores remain exclusive to authorized test centers; in-app scaled totals (`ESTIMATE_V1`) and Band estimates are clearly labeled as unofficial practice estimates.
 
 ---
 
@@ -34,7 +34,7 @@
 - **Languages:** Kotlin `2.3.0`, Java 17 toolchain, Python `3.12+` (offline data & audio pipeline)
 - **UI & Navigation:** Jetpack Compose (`BOM 2025.02.00`), Material Design 3, Type-Safe Navigation Compose, `WindowSizeClass` adaptive panes, `kotlinx.collections.immutable`
 - **Architecture & DI:** Multi-module Clean MVVM + UDF (`:app`, `:feature:{home,exam,review}`, `:core:{model,scoring,database,data,media,designsystem}`), Hilt, Coroutines & `StateFlow`
-- **Persistence & Media:** Room SQLite (`v3`, non-destructive `MIGRATION_1_2` & `MIGRATION_2_3`, `vocab_reviews`, `@Upsert`, FTS4), DataStore Preferences, WorkManager, Media3 ExoPlayer (`1.5.1`, IMA-ADPCM WAV), Android `TextToSpeech`
+- **Persistence & Media:** Room SQLite (`v4`, non-destructive `MIGRATION_1_2`, `MIGRATION_2_3` & `MIGRATION_3_4`, `vocab_reviews` w/ `isFavorite`, `@Upsert`, FTS4), DataStore Preferences, WorkManager, Media3 ExoPlayer (`1.5.1`, IMA-ADPCM WAV), Android `TextToSpeech`
 - **Offline AI & Security:** LiteRT-LM Gemma 4 (`0.13.1`), ONNX Runtime Mobile Whisper (`1.22.0`), SAF validation (`SafSecurityValidator`), R8 Full Mode (`isMinifyEnabled = true`, `isShrinkResources = true`), `AndroidKeyStore` AES-GCM, ECDSA detached signature verification
 - **Verification & Data Pipeline:** JUnit 5 (`:core:scoring`, `:core:model`), JUnit 4 + Robolectric + Compose UI Test + Roborazzi (`1.81.0`), 200-case deterministic AI evaluation (`TutorEvaluationSuiteTest`), Connected Android tests (`SM-G988B`), `pydantic`, `pymupdf`, `httpx`, `devsecops_scan.py`
 
@@ -56,7 +56,7 @@
 
 ## Architecture Diagrams
 
-### Entity Relationship Diagram (Room SQLite v3)
+### Entity Relationship Diagram (Room SQLite v4)
 
 ```mermaid
 erDiagram
@@ -75,6 +75,7 @@ erDiagram
         int intervalDays
         float easeFactor
         int repetitions
+        int isFavorite
     }
     chat_threads ||--o{ chat_messages : "contains"
 ```
@@ -84,18 +85,20 @@ erDiagram
 ```mermaid
 flowchart TD
     Home["Beranda: 5-Track Selector & LPDP Readiness Hub"] --> TargetSheet["Target Sheet: 400 / 475 / 500 / 530 / Custom"]
-    Home --> Learn["Materi: 70 Modules & Bacaan Referensi"]
-    Home --> Vocab["Kosakata & Flashcards: 219 Entries + SM-2 + TTS"]
-    Home --> Practice["Latihan: 18 READY Packs (2,045 Questions)"]
+    Home --> Learn["Materi: 82 Modules & Bacaan Referensi"]
+    Home --> Samples["Sampel Esai & Speaking: 54 Entries + 60s/120s Timer"]
+    Home --> Vocab["Kosakata & Flashcards: 260 Entries + Favorites + SM-2 + TTS"]
+    Home --> Practice["Latihan: 19 READY Packs (2,130 Items) & Section Filter"]
     Home --> Chat["Tutor Belajar: Offline Retrieval / Gemma 4"]
     Learn --> Vocab
+    Learn --> Samples
     Learn --> Practice
     Practice --> Exam["Exam Engine: Listening / Written Expression / Reading / Writing / Speaking"]
     Exam --> Navigator["Question Navigator & Flagging"]
-    Exam --> Submit["Atomic Submission & :core:scoring"]
+    Exam --> Submit["Atomic Submission & :core:scoring / IeltsBandCalculator"]
     Submit --> Results["Hasil: Unofficial Score Report, CEFR, Target Delta & Review"]
     Results --> Retry["Ulangi Soal Salah / Materi Link"]
-    Results --> Progress["Progres Analytics, History & Buku Kesalahan"]
+    Results --> Progress["Progres Analytics, History, Band Calculator & Buku Kesalahan"]
     Home --> Profile["Profil: Preferences, Reminders & ModelManager"]
 ```
 
@@ -105,9 +108,9 @@ flowchart TD
 
 ### A. Learner Workflow (100% Offline)
 1. Launch **English Prep AI**, choose an edition (`TOEFL ITP Level 1`, `TOEFL ITP Level 2`, `TOEFL iBT (2026)`, `IELTS Academic`, or `IELTS General Training`), and for TOEFL ITP tap **Ubah target** to set `LPDP Afirmasi (400)`, `BUMN / CPNS (475)`, `LPDP Magister DN (500)`, `LPDP Doktor DN (530)`, or a custom target (`310-677`).
-2. Study bilingual grammar, listening, reading, writing, and speaking modules under **Materi**, browse indexed **Bacaan Referensi**, or open **Kosakata & Flashcards** to review academic words, idioms, phrasal verbs, and irregular verbs with spaced repetition.
-3. Open **Latihan** to start a package in **Mulai latihan** (instant feedback, transcript toggle, `0.85x-1.25x` audio speeds) or **Mulai simulasi** (section timers `35/25/55` min for ITP Level 1, single listening replay limit, automatic state recovery).
-4. Review section scaled estimates, CEFR level, target gap, and filterable question explanations (`Semua`, `Salah`, `Dilewati`, `Ditandai`, `Benar`) under **Hasil**, or retry missed questions directly from **Buku Kesalahan** in **Progres**.
+2. Study bilingual grammar, listening, reading, writing, and speaking modules under **Materi** (with keyword search), browse indexed **Bacaan Referensi**, open **Sampel Esai & Speaking** (`54` Task 1/2 essays, topic ideas, and Cue Cards with a `60s`/`120s` prep-speak timer), or open **Kosakata & Flashcards** (`260` terms across academic words, idioms, phrasal verbs, irregular verbs, and spoken slang with saved favorites).
+3. Open **Latihan** to filter by full package or individual skill (`Listening`, `Reading`, `Structure`, `Writing`, `Speaking`) and start in **Mulai latihan** (instant feedback, transcript toggle, `0.85x-1.25x` audio speeds) or **Mulai simulasi** (section timers, strict listening replay limit, automatic state recovery).
+4. Review section scaled estimates, CEFR level, target gap, and filterable question explanations (`Semua`, `Salah`, `Dilewati`, `Ditandai`, `Benar`) under **Hasil**, simulate conversions in **Progres -> Kalkulator Skor Band & ITP**, or retry missed questions directly from **Buku Kesalahan**.
 5. Optional: Open **Profil** to import compatible `.litertlm` or Whisper `.onnx` models from device storage via Android SAF, or export/restore local progress JSON.
 
 ### B. Developer Build, Test & Signed Release
@@ -116,7 +119,7 @@ Requires **JDK 17**, Android SDK (Compile/Target SDK 35, Min SDK 26), and Python
 ```bash
 # 1. Verify repository hygiene and Python pipeline
 python tools/devsecops_scan.py
-python -m unittest scripts.test_ingest_datasets scripts.toefl_itp_pipeline.test_pipeline tools.test_sprint015_pipeline
+python -m unittest scripts.test_ingest_datasets scripts.toefl_itp_pipeline.test_pipeline tools.test_sprint015_pipeline tools.test_sprint016_pipeline
 
 # 2. Run pure scoring, scheduling, and Robolectric Compose unit tests
 ./gradlew :core:scoring:test :core:model:test :app:testDebugUnitTest :app:verifyRoborazziDebug --console=plain

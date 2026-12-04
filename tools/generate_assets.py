@@ -47,8 +47,8 @@ def sha256_bytes(data: bytes) -> str:
 
 def validate_all():
     all_packs = ITP_PACKS + ITP2_PACKS + IBT_PACKS + IELTS_PACKS + IELTS_GT_PACKS
-    assert len(CURRICULUM_MODULES) == 70, f"Expected 70 curriculum modules, got {len(CURRICULUM_MODULES)}"
-    assert len(all_packs) == 18, f"Expected 18 packs, got {len(all_packs)}"
+    assert len(CURRICULUM_MODULES) == 82, f"Expected 82 curriculum modules, got {len(CURRICULUM_MODULES)}"
+    assert len(all_packs) == 19, f"Expected 19 packs, got {len(all_packs)}"
     mod_ids = {m["id"] for m in CURRICULUM_MODULES}
     seen_qids = set()
     for m in CURRICULUM_MODULES:
@@ -278,6 +278,11 @@ def main():
     (ASSETS_CURR / "curriculum.json").write_bytes(
         (json.dumps(curr_doc, indent=2, ensure_ascii=False) + "\n").encode("utf-8"),
     )
+
+    from build_vocab_bank import main as build_vocab_main
+    from build_sample_bank import main as build_sample_main
+    build_vocab_main()
+    build_sample_main()
 
     total_audio_mb = sum(f.stat().st_size for f in ASSETS_AUDIO.glob("*.wav")) / (1024 * 1024)
     total_q = sum(len(p["questions"]) for p in all_packs)

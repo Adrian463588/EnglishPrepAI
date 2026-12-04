@@ -74,6 +74,7 @@ fun HomeRoute(
     onOpenChat: (String?) -> Unit,
     onOpenProfileAi: () -> Unit,
     onOpenVocab: () -> Unit = {},
+    onOpenSamples: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -88,6 +89,7 @@ fun HomeRoute(
         onOpenChat = { onOpenChat(null) },
         onOpenProfileAi = onOpenProfileAi,
         onOpenVocab = onOpenVocab,
+        onOpenSamples = onOpenSamples,
         onOpenTargetSheet = { viewModel.setTargetSheetVisible(true) },
         onDismissTargetSheet = { viewModel.setTargetSheetVisible(false) },
         onSelectTarget = viewModel::selectItpTarget,
@@ -108,6 +110,7 @@ fun HomeScreen(
     onOpenProfileAi: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenVocab: () -> Unit = {},
+    onOpenSamples: () -> Unit = {},
     onOpenTargetSheet: () -> Unit = {},
     onDismissTargetSheet: () -> Unit = {},
     onSelectTarget: (String, Int) -> Unit = { _, _ -> },
@@ -290,8 +293,21 @@ fun HomeScreen(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
                 PreferenceRow(
                     title = "Kosakata & Flashcards",
-                    subtitle = "219 istilah akademik, idiom, phrasal & irregular verbs",
+                    subtitle = "260 istilah akademik, idiom, phrasal, irregular & spoken",
                     onClick = onOpenVocab,
+                    trailing = {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    },
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                PreferenceRow(
+                    title = "Sampel Esai & Speaking",
+                    subtitle = "54 model jawaban Band 8+, ide topik & timer cue card",
+                    onClick = onOpenSamples,
                     trailing = {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,

@@ -118,11 +118,11 @@ def check_offline_packs_and_bank() -> list[str]:
     errors: list[str] = []
     idx = json.loads((ROOT / "packs/index.json").read_text(encoding="utf-8"))
     packs = idx["packs"] if isinstance(idx, dict) else idx
-    if len(packs) != 18:
-        errors.append(f"Expected 18 packs in packs/index.json, found {len(packs)}")
+    if len(packs) != 19:
+        errors.append(f"Expected 19 packs in packs/index.json, found {len(packs)}")
     ready = [p for p in packs if p.get("status") == "READY"]
-    if len(ready) != 18:
-        errors.append(f"Expected 18 READY packs, found {len(ready)}")
+    if len(ready) != 19:
+        errors.append(f"Expected 19 READY packs, found {len(ready)}")
     bank = json.loads((ROOT / "app/src/main/assets/material_bank/material_bank.json").read_text(encoding="utf-8"))
     entries = bank["entries"] if isinstance(bank, dict) else bank
     if len(entries) < 30:
@@ -133,8 +133,16 @@ def check_offline_packs_and_bank() -> list[str]:
     else:
         vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
         ventries = vocab["entries"] if isinstance(vocab, dict) else vocab
-        if len(ventries) < 180:
-            errors.append(f"Expected >= 180 Vocab Bank entries, found {len(ventries)}")
+        if len(ventries) < 250:
+            errors.append(f"Expected >= 250 Vocab Bank entries, found {len(ventries)}")
+    sample_path = ROOT / "app/src/main/assets/curriculum/sample_bank.json"
+    if not sample_path.is_file():
+        errors.append("Missing app/src/main/assets/curriculum/sample_bank.json")
+    else:
+        samples = json.loads(sample_path.read_text(encoding="utf-8"))
+        sentries = samples["entries"] if isinstance(samples, dict) else samples
+        if len(sentries) < 50:
+            errors.append(f"Expected >= 50 Sample Bank entries, found {len(sentries)}")
     return errors
 
 
@@ -154,7 +162,7 @@ def main() -> int:
 
     print(
         f"DevSecOps scan passed: {len(files)} tracked files, 0 secrets/signing hygiene issues, "
-        "manifest/R8 hardened, 18 READY packs & offline Material Bank + Vocab Bank intact."
+        "manifest/R8 hardened, 19 READY packs & offline Material Bank + Vocab Bank + Sample Bank intact."
     )
     return 0
 

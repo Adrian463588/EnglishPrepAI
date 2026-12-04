@@ -42,6 +42,7 @@ data class LearnUiState(
     val isLoading: Boolean = true,
     val selectedExam: ExamId = ExamId.ITP_L1,
     val selectedSection: ExamSection? = null,
+    val searchQuery: String = "",
     val bookmarkedOnly: Boolean = false,
     val materialBankOnly: Boolean = false,
     val bookmarkedIds: ImmutableSet<String> = persistentSetOf(),
@@ -61,6 +62,7 @@ class LearnViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val sectionFilter = MutableStateFlow<ExamSection?>(null)
+    private val searchQueryFilter = MutableStateFlow("")
     private val bookmarkFilter = MutableStateFlow(false)
     private val materialBankFilter = MutableStateFlow(false)
     private val expandedMaterialId = MutableStateFlow<String?>(null)
@@ -70,21 +72,28 @@ class LearnViewModel @Inject constructor(
             catalogRepository.observeModules(settings.selectedExam),
             sessionRepository.observeStudyProgress(settings.selectedExam),
             flow { emit(catalogRepository.getMaterialBankEntries(settings.selectedExam)) },
-            sectionFilter,
+            combine(sectionFilter, searchQueryFilter, ::Pair),
             combine(bookmarkFilter, materialBankFilter, expandedMaterialId, ::Triple),
-        ) { modules, progress, materials, filter, (onlyBookmarked, onlyMaterialBank, expandedId) ->
+        ) { modules, progress, materials, (filter, query), (onlyBookmarked, onlyMaterialBank, expandedId) ->
+            val trimmed = query.trim().lowercase()
             val filtered = modules.filter { mod ->
-                (filter == null || mod.section == filter) &&
-                    (!onlyBookmarked || mod.id in settings.bookmarkedModuleIds)
+                val matchesSection = filter == null || mod.section == filter
+                val matchesBookmark = !onlyBookmarked || mod.id in settings.bookmarkedModuleIds
+                val matchesSearch = trimmed.isBlank() ||
+                    mod.title.lowercase().contains(trimmed) ||
+                    mod.objective.lowercase().contains(trimmed)
+                matchesSection && matchesBookmark && matchesSearch
             }
             val filteredMaterials = materials.filter { entry ->
-                filter == null || entry.skill == "ALL" || entry.skill == filter.name
+                (filter == null || entry.skill == "ALL" || entry.skill == filter.name) &&
+                    (trimmed.isBlank() || entry.chapterTitle.lowercase().contains(trimmed) || entry.excerpt.lowercase().contains(trimmed))
             }
             val masteryMap = progress.associate { it.moduleId to (it.masteryEstimate * 100f).toInt() }
             LearnUiState(
                 isLoading = false,
                 selectedExam = settings.selectedExam,
                 selectedSection = filter,
+                searchQuery = query,
                 bookmarkedOnly = onlyBookmarked,
                 materialBankOnly = onlyMaterialBank,
                 bookmarkedIds = settings.bookmarkedModuleIds.toPersistentSet(),
@@ -120,6 +129,10 @@ class LearnViewModel @Inject constructor(
 
     fun toggleMaterialExpanded(id: String) {
         expandedMaterialId.update { current -> if (current == id) null else id }
+    }
+
+    fun updateSearch(query: String) {
+        searchQueryFilter.value = query
     }
 }
 

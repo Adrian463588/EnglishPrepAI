@@ -241,6 +241,50 @@ IRREGULAR_VERBS = [
     ("write", "wrote", "written", "menulis", "Authors wrote original explanations for every pack."),
 ]
 
+SLANG = [
+    ("chill out", "/tʃɪl aʊt/", "santai sejenak; meredam emosi", "To relax after stress or calm down.", "Let's grab tea and chill out before Friday's mock test.", "Formal: relax / unwind", "IELTS"),
+    ("couch potato", "/kaʊtʃ pəˈteɪ.təʊ/", "orang yang terlalu sering duduk malas menonton", "Someone spending excessive leisure time sitting indoors.", "Working remotely tempted me to become a weekend couch potato.", "Formal: sedentary person", "IELTS"),
+    ("down-to-earth", "/ˌdaʊn.tuːˈɜːθ/", "membumi; praktis dan rendah hati", "Practical, reasonable, and unpretentious.", "Our community coordinator is refreshingly down-to-earth.", "Formal: pragmatic / approachable", "ALL"),
+    ("no-brainer", "/ˌnəʊˈbreɪ.nər/", "pilihan yang sangat jelas dan mudah", "A decision requiring little thought because the benefit is obvious.", "Choosing the free commuter bike locker was a no-brainer.", "Formal: self-evident choice", "ALL"),
+    ("in a nutshell", "/ɪn ə ˈnʌt.ʃel/", "singkatnya; secara ringkas", "Summarized in as few clear words as possible.", "In a nutshell, zoning rules protected small downtown shops.", "Formal: to summarize concisely", "ALL"),
+    ("on the same page", "/ɒn ðə seɪm peɪdʒ/", "sepakat; memiliki pemahaman sama", "Sharing the same understanding before taking action.", "A short Monday huddle keeps every volunteer on the same page.", "Formal: aligned / in agreement", "ALL"),
+    ("play it by ear", "/pleɪ ɪt baɪ ɪər/", "menyesuaikan rencana sesuai situasi berjalan", "To decide how to deal with a situation as it develops.", "With fog thickening ahead, we decided to play the hike by ear.", "Formal: adapt flexibly", "IELTS"),
+    ("bummed out", "/bʌmd aʊt/", "merasa kecewa atau sedih ringan", "Disappointed or disheartened casually.", "Everyone felt slightly bummed out when the harbor ferry paused.", "Formal: disappointed / discouraged", "IELTS"),
+    ("hang out", "/hæŋ aʊt/", "berkumpul santai bersama teman", "To spend relaxed social time in a place or with friends.", "College musicians used to hang out beside the east courtyard.", "Formal: socialize informally", "IELTS"),
+    ("give it a shot", "/ɡɪv ɪt ə ʃɒt/", "mencoba terlebih dahulu", "To make a sincere first attempt at something new.", "Even without baking tools, Mia decided to give sourdough a shot.", "Formal: attempt / trial", "ALL"),
+    ("hang in there", "/hæŋ ɪn ðeər/", "tetap bertahan jangan menyerah", "To persist calmly during a difficult stretch.", "Hang in there—your listening ear adjusts quickly after week three.", "Formal: persevere", "ALL"),
+    ("wrap up", "/ræp ʌp/", "menyelesaikan tepat waktu", "To bring a meeting, task, or session to a clean close.", "Let's wrap up our notes before the library bell chimes.", "Formal: conclude / finalize", "ALL"),
+    ("catch up", "/kætʃ ʌp/", "bertukar kabar terbaru atau mengejar ketertinggalan", "To exchange recent news or recover missed work.", "Rafi met Alex on Saturday to catch up over grilled fish.", "Formal: reconnect / bring up to date", "ALL"),
+    ("get the hang of", "/ɡet ðə hæŋ ɒv/", "mulai mahir menguasai tekniknya", "To gradually understand how a skill or tool works smoothly.", "Once you get the hang of soldering flux, joints look spotless.", "Formal: master the technique", "ALL"),
+    ("rule of thumb", "/ruːl ɒv θʌm/", "patokan praktis sehari-hari", "A reliable practical guideline gained from experience.", "As a rule of thumb, skim paragraph openings before checking options.", "Formal: practical heuristic", "ALL"),
+    ("up in the air", "/ʌp ɪn ði eər/", "belum diputuskan secara pasti", "Uncertain and still awaiting final confirmation.", "Whether July evening classes expand stays up in the air.", "Formal: unresolved / pending", "ALL"),
+    ("touch base", "/tʌtʃ beɪs/", "menghubungi singkat untuk konfirmasi kabar", "To check in briefly with someone regarding status.", "I'll touch base with the plumber on Tuesday morning.", "Formal: check in / follow up", "ALL"),
+    ("on board", "/ɒn bɔːd/", "setuju bergabung mendukung rencana", "Willing to participate in and support a shared plan.", "Once families tested the calm street, skeptical grocers got on board.", "Formal: supportive / aligned", "ALL"),
+    ("fair enough", "/feər ɪˈnʌf/", "masuk akal dan dapat diterima", "A reasonable point that you acknowledge fairly.", "You need quiet desk space before finals—fair enough.", "Formal: quite reasonable / understandable", "IELTS"),
+    ("out of the blue", "/aʊt ɒv ðə bluː/", "secara tiba-tiba tak terduga", "Happening unexpectedly without prior warning.", "A former professor emailed an archived map out of the blue.", "Formal: unexpectedly / unforeseen", "ALL"),
+    ("zone out", "/zəʊn aʊt/", "melamun sejenak hilang fokus", "To lose concentration temporarily from tiredness or boredom.", "Scrolling social clips at lunch made me zone out in 14:00 labs.", "Formal: lose concentration", "IELTS"),
+    ("wing it", "/wɪŋ ɪt/", "berimprovisasi tanpa persiapan matang", "To improvise on the spot without thorough rehearsal.", "Never wing IELTS Part 2—use the full sixty-second bullet outline.", "Formal: improvise unprepared", "IELTS"),
+    ("spot on", "/spɒt ɒn/", "tepat sekali; akurat sempurna", "Completely accurate or exact in judgment.", "Her acoustics prediction about evergreen hedges was spot on.", "Formal: precisely accurate", "ALL"),
+    ("packed", "/pækt/", "sangat ramai penuh pengunjung", "Extremely crowded with people or scheduled activities.", "Saturday morning waterfront ferries get packed after ten o'clock.", "Formal: crowded / congested", "IELTS"),
+    ("sketchy", "/ˈsketʃ.i/", "meragukan; kurang lengkap dan mencurigakan", "Vague, incomplete, or slightly questionable in reliability.", "Avoid relying on sketchy unverified websites for official test scores.", "Formal: unverified / dubious", "IELTS"),
+    ("vibe", "/vaɪb/", "suasana atau kesan rasa suatu tempat", "The emotional mood or atmosphere conveyed by a setting.", "Warm lantern lighting gave the neighborhood market a welcoming vibe.", "Formal: ambiance / atmosphere", "IELTS"),
+    ("go-to", "/ˈɡəʊ.tuː/", "pilihan andalan utama", "The most dependable default person, place, or method.", "The botanical conservatory became my go-to Sunday reading spot.", "Formal: preferred / primary resource", "ALL"),
+    ("swap", "/swɒp/", "bertukar tempat atau barang secara santai", "To exchange one item, shift, or idea with another person.", "Night nurses agreed to swap Friday duties cleanly.", "Formal: exchange / trade", "ALL"),
+    ("fix up", "/fɪks ʌp/", "memperbaiki serta merapikan kembali", "To repair and restore something back to tidy shape.", "Neighbors teamed up to fix up the timber reading kiosk.", "Formal: renovate / refurbish", "ALL"),
+    ("wind down", "/waɪnd daʊn/", "menenangkan pikiran sebelum beristirahat", "To relax gradually after busy daytime activity.", "Reading paper novels helps teens wind down before lights-out.", "Formal: unwind / decompress", "ALL"),
+    ("speak up", "/spiːk ʌp/", "berbicara lebih lantang atau menyuarakan pendapat", "To speak louder or express an honest view openly.", "Renters rarely had time to speak up at midday council hearings.", "Formal: voice an opinion openly", "ALL"),
+    ("crash course", "/kræʃ kɔːs/", "pelatihan singkat intensif", "A rapid, concentrated introduction to an essential topic.", "Saturday volunteers received a twenty-minute crash course in cord checks.", "Formal: intensive introductory briefing", "ALL"),
+    ("hit a snag", "/hɪt ə snæɡ/", "menghadapi kendala teknis tak terduga", "To run into an unexpected minor obstacle.", "Planners hit a snag when buried clay drainage pipes surfaced.", "Formal: encounter an obstacle", "ALL"),
+    ("from scratch", "/frɒm skrætʃ/", "membuat dari bahan dasar nol", "Built completely from raw ingredients or basic parts.", "She baked lemon tarts from scratch using orchard citrus.", "Formal: from raw fundamentals", "ALL"),
+    ("second nature", "/ˌsek.ənd ˈneɪ.tʃər/", "terbiasa otomatis tanpa dipikir keras", "A habit so deeply practiced it feels effortless.", "Checking unit labels on axes soon became second nature.", "Formal: ingrained habit", "ALL"),
+    ("sleep on it", "/sliːp ɒn ɪt/", "mempertimbangkan semalam sebelum memutuskan", "To wait overnight before finalizing an important decision.", "Sleep on the job transfer offer before replying Monday morning.", "Formal: deliberate overnight", "ALL"),
+    ("get cold feet", "/ɡet kəʊld fiːt/", "tiba-tiba gugup ragu menjelang tampil", "To become nervous or hesitant just before committing.", "Many candidates get cold feet before Part 2 unless they outline four bullets.", "Formal: experience sudden apprehension", "ALL"),
+    ("give someone a hand", "/ɡɪv ˈsʌm.wʌn ə hænd/", "membantu pekerjaan praktis seseorang", "To assist someone briefly with a physical or practical task.", "Would you give me a hand carrying these box files upstairs?", "Formal: lend assistance", "ALL"),
+    ("long shot", "/ˈlɒŋ ʃɒt/", "peluang kecil namun patut dicoba", "An attempt unlikely to succeed, yet still worth trying.", "Checking lost property three days later felt like a long shot, yet worked.", "Formal: low-probability endeavor", "ALL"),
+    ("keep an eye on", "/kiːp ən aɪ ɒn/", "mengawasi sambil memperhatikan perkembangan", "To watch carefully or monitor status over time.", "Inspectors keep an eye on tide marks along concrete seawalls.", "Formal: monitor closely", "ALL"),
+    ("keep tabs on", "/kiːp tæbz ɒn/", "mencatat dan memantau secara berkala", "To track progress or expenditure systematically.", "Weekly logs help learners keep tabs on accuracy by section.", "Formal: track systematically", "ALL"),
+]
+
 
 def build_vocab_entries() -> list[dict]:
     entries = []
@@ -295,6 +339,19 @@ def build_vocab_entries() -> list[dict]:
             "example": ex,
             "extraForms": f"{base} / {past} / {pp}",
             "examScope": "ALL",
+        })
+        idx += 1
+    for term, ipa, indo, defn, ex, forms, scope in SLANG:
+        entries.append({
+            "id": f"VOC-{idx:03d}",
+            "category": "SLANG",
+            "term": term,
+            "ipa": ipa,
+            "indonesian": indo,
+            "definition": defn,
+            "example": ex,
+            "extraForms": forms,
+            "examScope": scope,
         })
         idx += 1
     return entries

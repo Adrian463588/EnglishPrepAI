@@ -218,6 +218,30 @@ class ExamCatalogRepositoryImpl @Inject constructor(
             }.getOrDefault(emptyList())
         }
 
+    override suspend fun loadSampleBank(): List<com.englishprep.ai.domain.models.SampleBankEntry> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val raw = appContext.assets.open("curriculum/sample_bank.json").bufferedReader().use { it.readText() }
+                json.decodeFromString<com.englishprep.ai.data.room.SampleBankRootDto>(raw).entries.map { dto ->
+                    com.englishprep.ai.domain.models.SampleBankEntry(
+                        id = dto.id,
+                        category = com.englishprep.ai.domain.models.SampleCategory.valueOf(dto.category),
+                        examScope = dto.examScope,
+                        title = dto.title,
+                        bandTarget = dto.bandTarget,
+                        prompt = dto.prompt,
+                        bullets = dto.bullets,
+                        modelAnswer = dto.modelAnswer,
+                        keyVocabulary = dto.keyVocabulary,
+                        examinerNotes = dto.examinerNotes,
+                        followUpQuestions = dto.followUpQuestions,
+                        prepSeconds = dto.prepSeconds,
+                        speakSeconds = dto.speakSeconds,
+                    )
+                }
+            }.getOrDefault(emptyList())
+        }
+
     private fun toDomainModule(m: CourseModuleEntity): CourseModuleItem {
         val drills = runCatching {
             json.decodeFromString<List<CurriculumDrillDto>>(m.drillsJson)
