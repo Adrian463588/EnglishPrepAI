@@ -25,8 +25,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ModelInstallEntity::class,
         SpeechRecordingEntity::class,
         ImportJobEntity::class,
+        VocabReviewEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class EnglishPrepDatabase : RoomDatabase() {
@@ -44,6 +45,25 @@ abstract class EnglishPrepDatabase : RoomDatabase() {
                         assetId TEXT NOT NULL,
                         PRIMARY KEY (sessionId, assetId),
                         FOREIGN KEY (sessionId) REFERENCES exam_sessions(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                    """.trimIndent(),
+                )
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS vocab_reviews (
+                        entryId TEXT NOT NULL,
+                        intervalDays INTEGER NOT NULL,
+                        easeFactor REAL NOT NULL,
+                        repetitions INTEGER NOT NULL,
+                        lapses INTEGER NOT NULL,
+                        lastReviewedAt INTEGER NOT NULL,
+                        nextReviewAt INTEGER NOT NULL,
+                        PRIMARY KEY (entryId)
                     )
                     """.trimIndent(),
                 )

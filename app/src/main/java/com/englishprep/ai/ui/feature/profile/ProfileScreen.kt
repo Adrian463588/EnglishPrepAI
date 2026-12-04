@@ -345,7 +345,7 @@ fun ProfileScreen(
                         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
                         PreferenceRow(
                             title = "Lihat Lisensi Open-Source & Pihak Ketiga",
-                            subtitle = "1.725 soal latihan, bacaan referensi & audio lokal • Skor latihan non-resmi",
+                            subtitle = "2.045 soal latihan, 70 modul, 219 kosakata & audio lokal • Skor latihan non-resmi",
                             onClick = { showOssLicenses = true },
                         )
                     }

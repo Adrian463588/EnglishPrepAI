@@ -18,6 +18,14 @@ enum class ExamId(
         supportsWriting = false,
         supportsSpeaking = false,
     ),
+    ITP_L2(
+        title = "TOEFL ITP Level 2",
+        subtitle = "Listening, Structure & Reading/Vocab (95 soal)",
+        scaleLabel = "Format 200-500 (Latihan memakai skor mentah)",
+        officialReferenceUrl = "https://www.ets.org/toefl/itp/test-content.html",
+        supportsWriting = false,
+        supportsSpeaking = false,
+    ),
     IBT_2026(
         title = "TOEFL iBT (2026)",
         subtitle = "Post-Jan 2026: Reading, Listening, Writing, Speaking",
@@ -31,6 +39,14 @@ enum class ExamId(
         subtitle = "Listening, Reading, Writing Tasks 1-2, Speaking Parts 1-3",
         scaleLabel = "Format Band 0-9 (Latihan memakai skor mentah)",
         officialReferenceUrl = "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+        supportsWriting = true,
+        supportsSpeaking = true,
+    ),
+    IELTS_GENERAL(
+        title = "IELTS General Training",
+        subtitle = "Listening, Workplace & Social Reading, Letters & Essays, Speaking",
+        scaleLabel = "Format Band 0-9 (Latihan memakai skor mentah)",
+        officialReferenceUrl = "https://ielts.org/take-a-test/test-types/ielts-general-training-test",
         supportsWriting = true,
         supportsSpeaking = true,
     ),
@@ -216,4 +232,32 @@ data class MaterialBankEntry(
     val sourceUrl: String,
     val redistributable: Boolean,
     val excerpt: String,
+)
+
+enum class VocabCategory(val label: String) {
+    ACADEMIC("Akademik"),
+    IDIOM("Idiom"),
+    PHRASAL_VERB("Phrasal Verbs"),
+    IRREGULAR_VERB("Irregular Verbs"),
+}
+
+@Serializable
+data class VocabEntry(
+    val id: String,
+    val category: VocabCategory,
+    val term: String,
+    val ipa: String,
+    val indonesian: String,
+    val definition: String,
+    val example: String,
+    val extraForms: String = "",
+    val examScope: String = "ALL",
+)
+
+data class MistakeRecordItem(
+    val questionId: String,
+    val prompt: String,
+    val sectionLabel: String,
+    val examId: ExamId,
+    val moduleId: String?,
 )

@@ -1,4 +1,4 @@
-"""Structured curriculum modules (18 modules, 54 interactive drills) for English Prep AI."""
+"""Structured curriculum modules (70 modules, 210+ interactive drills) across all 5 exam tracks."""
 
 CURRICULUM_MODULES = [
     # ---------------- TOEFL ITP LEVEL 1 ----------------
@@ -1029,5 +1029,11 @@ CURRICULUM_MODULES = [
 ]
 
 from curriculum_extra_oer import EXTRA_CURRICULUM_MODULES
+from curriculum_toeflitp_comprehensive import COMPREHENSIVE_ITP_MODULES
+from curriculum_itp2_and_ielts_gt import ITP2_MODULES, IELTS_GT_MODULES
+
 CURRICULUM_MODULES.extend(EXTRA_CURRICULUM_MODULES)
+CURRICULUM_MODULES.extend(COMPREHENSIVE_ITP_MODULES)
+CURRICULUM_MODULES.extend(ITP2_MODULES)
+CURRICULUM_MODULES.extend(IELTS_GT_MODULES)
 

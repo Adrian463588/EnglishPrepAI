@@ -96,10 +96,15 @@ class HomeViewModel @Inject constructor(
             } ?: 0
             val answeredCount = activeAnswers.count { it.answerJson.isNotBlank() }
 
-            val latestFullItpEval = if (examId == ExamId.ITP_L1) {
+            val itpLevel = when (examId) {
+                ExamId.ITP_L1 -> ItpLevel.LEVEL_1
+                ExamId.ITP_L2 -> ItpLevel.LEVEL_2
+                else -> null
+            }
+            val latestFullItpEval = if (itpLevel != null) {
                 evaluations.filter {
                     it.section == "OVERALL" &&
-                        it.rawTotal == ItpLevel.LEVEL_1.listeningCount + ItpLevel.LEVEL_1.structureCount + ItpLevel.LEVEL_1.readingCount &&
+                        it.rawTotal == itpLevel.listeningCount + itpLevel.structureCount + itpLevel.readingCount &&
                         it.scaledScore?.toIntOrNull() != null
                 }.maxByOrNull { it.createdAt }
             } else null
@@ -122,7 +127,9 @@ class HomeViewModel @Inject constructor(
                 itpTargetScore = settings.itpTargetScore,
                 itpTargetPresetLabel = targetPreset.label,
                 latestItpFullScore = latestFullItpScore,
-                latestItpCefrLabel = latestFullItpScore?.let { ItpConversionTable.cefrForLevel1Score(it).labelId },
+                latestItpCefrLabel = latestFullItpScore?.let {
+                    if (itpLevel == ItpLevel.LEVEL_2) "Skala ITP Level 2" else ItpConversionTable.cefrForLevel1Score(it).labelId
+                },
             )
         }
     }

@@ -1,0 +1,3902 @@
+{
+  "schemaVersion": 1,
+  "exam": "ITP_L1",
+  "edition": "2026.2",
+  "packId": "ITP-L1-06",
+  "title": "ITP Paket 6 — Comprehensive 677 Mastery Simulation",
+  "theme": "Full 140-item mastery form synthesizing all 19 Structure patterns, Word Forms, Idioms, Reading tactics, and acoustic/science passages.",
+  "status": "READY",
+  "blueprintCount": 140,
+  "availableCount": 140,
+  "durationMinutes": 115,
+  "blueprintDurationMinutes": 115,
+  "license": "Original",
+  "provenance": "EnglishPrepAI-Original-2026",
+  "passages": [
+    {
+      "id": "ITP06-P1",
+      "title": "Polynesian Star Paths and Swell Reading",
+      "body": "Long before European mariners adopted gimbaled brass compasses, Micronesian and Polynesian wayfinders crossed vast stretches of the Pacific aboard double-hulled voyaging canoes. Rather than navigating passively by drifting currents, master navigators spent decades memorizing star compasses—mental maps dividing the 360-degree horizon into rising and setting bearings of over one hundred stars. Because stars climb steeply near the Earth's equator, a skilled wayfinder shifts smoothly to successive guide stars following approximately the same arc once the primary star climbs too high to check accurately. During overcast nights or bright tropical noons, navigators knelt near the hull planking to feel rhythmic ocean swells refracting around distant coral islands. Even a low sandy atoll bends oncoming deep-water swells into distinct intersecting wave trains detectable over fifty kilometers downwind, converting open sea into a legible geometric chart.",
+      "readingOrder": 1
+    },
+    {
+      "id": "ITP06-P2",
+      "title": "Earth-Brick Windcatchers in Arid Cities",
+      "body": "Centuries before mechanical chillers hummed atop city rooftops, architects across desert towns developed passive cooling assemblies pairing massive earthen brick walls with tall rooftop shafts known as windcatchers. Sun-dried adobe and thick lime plaster possess high thermal inertia, absorbing fierce afternoon solar radiation slowly through dense clay pores so interior living quarters stay calm until cool night air flushes stored heat back outdoors. Overhead, multi-sided windcatcher towers intercept brisk upper breezes well clear of dusty street canyons and funnel cleaner air downward across shallow courtyard basins or damp ceramic jars. As dry air passes above evaporating water, latent heat absorption drops incoming draft temperatures cleanly by several degrees without consuming external grid fuel. Contemporary sustainable architects study these vernacular towers to shrink urban peak electricity loads across fast-growing arid cities.",
+      "readingOrder": 2
+    },
+    {
+      "id": "ITP06-P3",
+      "title": "Mycorrhizal Fungal Networks in Temperate Forests",
+      "body": "Beneath peaceful temperate woodland litter lies an intricate underground partnership linking tree roots with microscopic fungal threads called hyphae. Known scientifically as mycorrhizae, these symbiotic networks dramatically multiply a tree's effective absorptive surface area, reaching tiny mineral pockets of phosphorus and nitrogen far too narrow for sturdy wooden root hairs alone. In fair exchange for dissolved mineral ions and trace moisture delivered by the fungus, sunlit canopy trees channel surplus photosynthetic sugars downward into fine fungal filaments. Field tracer experiments using harmless carbon isotopes show that mature overstory maples and firs even transfer modest carbohydrate reserves toward shaded saplings struggling underneath dense summer leaf cover. Although ecologists caution against anthropomorphizing forests as conscious planners, maintaining undisturbed fungal soil mats clearly speeds woodland recovery following selective harvests.",
+      "readingOrder": 3
+    },
+    {
+      "id": "ITP06-P4",
+      "title": "Standardization of Nineteenth-Century Timekeeping",
+      "body": "Until the mid-nineteenth century, nearly every coastal harbor and inland market town kept its own distinct solar noon calibrated to the sun crossing the local meridian. Because Boston's solar noon arrived roughly eleven minutes ahead of New York's and forty-four minutes ahead of Buffalo's, traveler pocket watches differed steadily along eastbound or westbound roads without disturbing horse-drawn stagecoaches. Once high-speed steam locomotives shared single-track rural lines across hundreds of kilometers, however, conflicting municipal clocks created dangerous dispatch confusion and costly siding delays. In 1883, North American rail superintendents divided the continent into hourly standard time zones anchored every fifteen degrees of longitude, compelling towns alongside tracks to synchronize civic clocks gradually. Uniform railway time soon reshaped everyday commerce, telegraphic news dispatches, and factory shifts far beyond steel train depots.",
+      "readingOrder": 4
+    },
+    {
+      "id": "ITP06-P5",
+      "title": "Acoustic Ecology of Shallow Coral Reefs",
+      "body": "Far from being mute underwater gardens, healthy tropical coral reefs crackle continuously with snapping shrimp claws, fish grunts, and urchin grazing clicks. Bioacoustics teams suspending waterproof hydrophones across Indo-Pacific reefs discovered that these biological choruses carry kilometers offshore, creating an audible beacon across open water. Tiny microscopic coral larvae and juvenile reef fish, which drift helplessly offshore for weeks after hatching, use directional reef soundscapes to swim homeward toward thriving calcified habitats rather than barren sandy flats. When bleaching heat waves silence resident snapping shrimp and vocal damselfish, degraded rubble banks lose their acoustic allure, slowing natural larval settlement dramatically. In field playback trials, researchers broadcasting healthy reef recordings beside degraded rubble patches doubled juvenile fish arrival rates within single lunar cycles, showing how sound cues accelerate reef recovery.",
+      "readingOrder": 5
+    }
+  ],
+  "assets": [
+    {
+      "id": "ITP06-PA-Q001",
+      "relativePath": "audio/ITP06-PA-Q001.wav",
+      "kind": "AUDIO",
+      "caption": "M: Did the librarians unlock the roof study terrace after repairs finished? W: Not unless the wind speed drops below fifteen knots today. N: What does the woman imply about the library roof garden?",
+      "license": "Original",
+      "sha256": "588d95cfde4b25c963f9d5b8e4bdc8864c80e934aaf9a5e022a47a39ec0a8ef1",
+      "byteSize": 107836,
+      "durationMs": 13270
+    },
+    {
+      "id": "ITP06-PA-Q002",
+      "relativePath": "audio/ITP06-PA-Q002.wav",
+      "kind": "AUDIO",
+      "caption": "W: Could I copy Thursday's hydrology slides from your flash drive? M: Beats me—my roommate borrowed that drive for his presentation. N: What does the man mean about Dr. Sato's lecture notes?",
+      "license": "Original",
+      "sha256": "a822f1edd9640efbf3194469c52f59528e061a5e792db90fae3ef24e13ac29ae",
+      "byteSize": 109884,
+      "durationMs": 13530
+    },
+    {
+      "id": "ITP06-PA-Q003",
+      "relativePath": "audio/ITP06-PA-Q003.wav",
+      "kind": "AUDIO",
+      "caption": "M: Should I rewrite all five body paragraphs from scratch tonight? W: Why not trim the redundant opening and check verb agreement first? N: What does the woman suggest doing before submitting the paper?",
+      "license": "Original",
+      "sha256": "2212b51e2c23bed3f17ef19b0f2cb8fc0ea112e4761d7b249f5619565e63d1f0",
+      "byteSize": 105276,
+      "durationMs": 12970
+    },
+    {
+      "id": "ITP06-PA-Q004",
+      "relativePath": "audio/ITP06-PA-Q004.wav",
+      "kind": "AUDIO",
+      "caption": "W: This new air filter makes the darkroom far more breathable. M: I couldn't agree more—the solvent smell used to give me headaches. N: What does the man mean when he says 'I couldn't agree more'?",
+      "license": "Original",
+      "sha256": "2555a126c82faebf46cc3d89222f2445c738cff997a727c69449f308540b84b3",
+      "byteSize": 103228,
+      "durationMs": 12700
+    },
+    {
+      "id": "ITP06-PA-Q005",
+      "relativePath": "audio/ITP06-PA-Q005.wav",
+      "kind": "AUDIO",
+      "caption": "M: Did you grab the final laboratory seat in Section B? W: If only the portal hadn't timed out while I typed my student ID! N: What does the woman imply about registering for Organic Chemistry?",
+      "license": "Original",
+      "sha256": "6f0b1c4a4b831303e9b8d6c1d7afdefc5e028b8a0aa924775ddd981fb1aea4f2",
+      "byteSize": 107068,
+      "durationMs": 13185
+    },
+    {
+      "id": "ITP06-PA-Q006",
+      "relativePath": "audio/ITP06-PA-Q006.wav",
+      "kind": "AUDIO",
+      "caption": "W: Aren't you taking the express bus downtown at five? M: Hardly! My advisor just asked for revised chart captions by six. N: What is the man going to do next?",
+      "license": "Original",
+      "sha256": "24fbae70c45d8145cd9f2eb9ed7b498c4e6c0c7c3a0047111ff295312fa488e8",
+      "byteSize": 102972,
+      "durationMs": 12685
+    },
+    {
+      "id": "ITP06-PA-Q007",
+      "relativePath": "audio/ITP06-PA-Q007.wav",
+      "kind": "AUDIO",
+      "caption": "M: Did the print kiosk restock spiral graph notebooks yet? W: Every rack looked stationary—not a single notebook added since Monday. N: What does the woman mean about the campus stationery kiosk?",
+      "license": "Original",
+      "sha256": "1f391ff4e509b6f24010d8ebe08e4c2938dd738462de8dba58bb537521697b92",
+      "byteSize": 110396,
+      "durationMs": 13595
+    },
+    {
+      "id": "ITP06-PA-Q008",
+      "relativePath": "audio/ITP06-PA-Q008.wav",
+      "kind": "AUDIO",
+      "caption": "W: Is Professor Hale likely to postpone Friday's acoustics quiz? M: Don't count on it—she hasn't shifted a midterm date in twelve years. N: What does the man imply about Professor Hale?",
+      "license": "Original",
+      "sha256": "88d10037178c8548f4df135234770833f3933802b710140cf65e9a0f1aee3f0d",
+      "byteSize": 107580,
+      "durationMs": 13245
+    },
+    {
+      "id": "ITP06-PA-Q009",
+      "relativePath": "audio/ITP06-PA-Q009.wav",
+      "kind": "AUDIO",
+      "caption": "M: This broken barometer cost twice as much as our grant allowed. W: Looks like it's back to the drawing board for our balloon payload. N: What does the woman mean?",
+      "license": "Original",
+      "sha256": "954e2eb7462954755eeb0ff20fdb53f400b8a818740b8353022048e18f89ea77",
+      "byteSize": 88636,
+      "durationMs": 10910
+    },
+    {
+      "id": "ITP06-PA-Q010",
+      "relativePath": "audio/ITP06-PA-Q010.wav",
+      "kind": "AUDIO",
+      "caption": "W: I spent an hour searching the microfilm drawers and couldn't find any 1922 harbor maps. M: Have you checked whether the digital annex already scanned them? N: What does the man suggest to the woman?",
+      "license": "Original",
+      "sha256": "b8e603d06a202fafadcff71a0cf68973339ee867e8dac63f90856283840cbd5f",
+      "byteSize": 110396,
+      "durationMs": 13595
+    },
+    {
+      "id": "ITP06-PA-Q011",
+      "relativePath": "audio/ITP06-PA-Q011.wav",
+      "kind": "AUDIO",
+      "caption": "M: Is the radiator finally humming in your third-floor room? W: If only! I wore two wool sweaters just to finish one reading packet. N: What does the woman imply about the dormitory heating?",
+      "license": "Original",
+      "sha256": "7b79c4fd513c3f35d2d657ada280994ce625c9687f8d1a3137ebbec2c80d016c",
+      "byteSize": 108348,
+      "durationMs": 13335
+    },
+    {
+      "id": "ITP06-PA-Q012",
+      "relativePath": "audio/ITP06-PA-Q012.wav",
+      "kind": "AUDIO",
+      "caption": "W: Everyone from our acoustics seminar bought balcony tickets for Saturday. M: Count me in once my lab write-up clears inspection tomorrow. N: What does the man mean about attending the symphony concert?",
+      "license": "Original",
+      "sha256": "01456ed26dfd5eda961daf637bd0d2ba15a079c3128558b15075a095e965412b",
+      "byteSize": 106044,
+      "durationMs": 13045
+    },
+    {
+      "id": "ITP06-PA-Q013",
+      "relativePath": "audio/ITP06-PA-Q013.wav",
+      "kind": "AUDIO",
+      "caption": "M: Did the professor cut two chapters from next week's reading list? W: Quite the opposite—she slipped in three archival soil monographs. N: What does the woman imply about Professor Kwon's syllabus?",
+      "license": "Original",
+      "sha256": "00dbf6d6fa720316c46e554aa9ca322c7d3dcdac1b408772c397d374fe0ae0fa",
+      "byteSize": 110908,
+      "durationMs": 13655
+    },
+    {
+      "id": "ITP06-PA-Q014",
+      "relativePath": "audio/ITP06-PA-Q014.wav",
+      "kind": "AUDIO",
+      "caption": "W: How did your group decide between coastal and alpine datasets? M: Out of the blue, the oceanography center unlocked five clean decades of buoy readings. N: What does the man mean?",
+      "license": "Original",
+      "sha256": "333540989c317457fa25bff0150eb7d2677c68d3e483095b0c647eef0bc0313b",
+      "byteSize": 104252,
+      "durationMs": 12845
+    },
+    {
+      "id": "ITP06-PA-Q015",
+      "relativePath": "audio/ITP06-PA-Q015.wav",
+      "kind": "AUDIO",
+      "caption": "M: My grammar exercises feel slow whenever sentences begin with prepositional phrases. W: Try crossing out phrases between commas first so the core verb jumps right out. N: What does the woman advise the man to do?",
+      "license": "Original",
+      "sha256": "30ad91deaaa35f4882f8881814a9527557380d4e5edc05cd6f1cd21c74316f10",
+      "byteSize": 117308,
+      "durationMs": 14435
+    },
+    {
+      "id": "ITP06-PA-Q016",
+      "relativePath": "audio/ITP06-PA-Q016.wav",
+      "kind": "AUDIO",
+      "caption": "W: Can I pick up my bound thesis before the bursar's office closes at four? M: They're backed up with forty law manuals, so don't hold your breath. N: What does the man imply about the campus print shop?",
+      "license": "Original",
+      "sha256": "8fc7e2faa86055d2ccfcf80174a36d822627af704e57d4b987c989dea4eca5d2",
+      "byteSize": 111164,
+      "durationMs": 13685
+    },
+    {
+      "id": "ITP06-PA-Q017",
+      "relativePath": "audio/ITP06-PA-Q017.wav",
+      "kind": "AUDIO",
+      "caption": "M: Are astronomy tutors setting up mirrors on the west lawn tonight? W: Plans are still up in the air because heavy cloud decks drifted inland. N: What does the woman mean about the telescope viewing night?",
+      "license": "Original",
+      "sha256": "cf31388a2e850e53df661c6a73b897e3194fbc704f74af3aa01f2968d88e3ff4",
+      "byteSize": 107580,
+      "durationMs": 13225
+    },
+    {
+      "id": "ITP06-PA-Q018",
+      "relativePath": "audio/ITP06-PA-Q018.wav",
+      "kind": "AUDIO",
+      "caption": "W: Did Nora memorize every irregular verb list before the benchmark test? M: You bet—she reviewed index cards on every morning bus ride for six weeks. N: What does the man imply about Nora?",
+      "license": "Original",
+      "sha256": "4546ec754cfa1bd8a441b90d8bc3259a713363f1d5ab9fdb3610e0e5379aebc6",
+      "byteSize": 111164,
+      "durationMs": 13670
+    },
+    {
+      "id": "ITP06-PA-Q019",
+      "relativePath": "audio/ITP06-PA-Q019.wav",
+      "kind": "AUDIO",
+      "caption": "M: Where did lab assistants store yesterday's river sediment vials? W: Check beside the drying oven—nobody puts moist clay near sensitive optical scales. N: What does the woman suggest about the wet soil vials?",
+      "license": "Original",
+      "sha256": "c2d779dc66e528ad2d4d57ccefc1045c2eb2e1e88320e6d22024c780cfec154d",
+      "byteSize": 119100,
+      "durationMs": 14650
+    },
+    {
+      "id": "ITP06-PA-Q020",
+      "relativePath": "audio/ITP06-PA-Q020.wav",
+      "kind": "AUDIO",
+      "caption": "W: Your presentation slides explain glacial erosion remarkably clearly. M: Thanks—it took three rough outlines before the flow clicked together. N: What does the man mean?",
+      "license": "Original",
+      "sha256": "50e3c77b2104d2a09d031c0ceddbded7d582cf740829741daca8f020f15a6a91",
+      "byteSize": 99388,
+      "durationMs": 12220
+    },
+    {
+      "id": "ITP06-PA-Q021",
+      "relativePath": "audio/ITP06-PA-Q021.wav",
+      "kind": "AUDIO",
+      "caption": "M: Can non-majors sign out programmable calculators from the math desk? W: Only if you leave a current campus ID badge as collateral until five. N: What does the woman imply about borrowing lab calculators?",
+      "license": "Original",
+      "sha256": "2bb5ecd084b7e65ad1b8c65e3af34b0097d1a525c5d72062a24c4ecf23836c43",
+      "byteSize": 113980,
+      "durationMs": 14020
+    },
+    {
+      "id": "ITP06-PA-Q022",
+      "relativePath": "audio/ITP06-PA-Q022.wav",
+      "kind": "AUDIO",
+      "caption": "W: How come Daniel isn't joining our weekend botany hike? M: He came down with a mild fever and chose to take it easy indoors. N: What does the man mean about his roommate Daniel?",
+      "license": "Original",
+      "sha256": "396f48252fa99e88dc1fc8669c72d3348aae38c4042964db2c24ef91b4d70a4d",
+      "byteSize": 99644,
+      "durationMs": 12255
+    },
+    {
+      "id": "ITP06-PA-Q023",
+      "relativePath": "audio/ITP06-PA-Q023.wav",
+      "kind": "AUDIO",
+      "caption": "M: Did everyone turn in their wooden truss bridges on schedule? W: Barely half of us slept last night pulling off final glue joints before dawn. N: What does the woman imply about the architecture studio?",
+      "license": "Original",
+      "sha256": "8565abe4faa55c8cd4cc5dbf8c6ce8df7e66d7c7852b7959f777447fbe9f2722",
+      "byteSize": 109628,
+      "durationMs": 13480
+    },
+    {
+      "id": "ITP06-PA-Q024",
+      "relativePath": "audio/ITP06-PA-Q024.wav",
+      "kind": "AUDIO",
+      "caption": "W: Taking the river ferry saves thirty minutes compared with downtown buses, doesn't it? M: Wait until winter fog stalls every crossing past nine o'clock. N: What does the man mean about the new transit route?",
+      "license": "Original",
+      "sha256": "59c952afb94265a0612f9eaf1ed5635a827983e89167fb43dd59e2a3822d3d7f",
+      "byteSize": 112956,
+      "durationMs": 13910
+    },
+    {
+      "id": "ITP06-PA-Q025",
+      "relativePath": "audio/ITP06-PA-Q025.wav",
+      "kind": "AUDIO",
+      "caption": "M: My advisor wrote 'wordy conclusion' across my last page. W: Cut phrases like 'return back' and 'repeat again' and your paragraph tightens instantly. N: What does the woman suggest the man do with his draft?",
+      "license": "Original",
+      "sha256": "7fa1db52d6b2f2b58dd88954a64928a9988c3d4f7957d6bb7f247ba520b7ad72",
+      "byteSize": 113980,
+      "durationMs": 14045
+    },
+    {
+      "id": "ITP06-PA-Q026",
+      "relativePath": "audio/ITP06-PA-Q026.wav",
+      "kind": "AUDIO",
+      "caption": "W: Should we wear heavy winter coats inside the climate-controlled manuscript vault? M: Trust me, you'll be thankful for layers once the vault cools to sixteen degrees. N: What does the man imply about the museum archive tour?",
+      "license": "Original",
+      "sha256": "f351c45140887b8c213a97c41b4bcd08af26aa14ab65fb45a439e8f4f27bb9c5",
+      "byteSize": 121404,
+      "durationMs": 14935
+    },
+    {
+      "id": "ITP06-PA-Q027",
+      "relativePath": "audio/ITP06-PA-Q027.wav",
+      "kind": "AUDIO",
+      "caption": "M: Did the dean approve funding for extra underwater microphones? W: Not yet—the committee put that request off until Tuesday's budget session. N: What does the woman mean?",
+      "license": "Original",
+      "sha256": "ca4dc1485cf23f65add91faa8bdd0291a0610ded4b9adb11daaa4cf182fa10e8",
+      "byteSize": 96572,
+      "durationMs": 11870
+    },
+    {
+      "id": "ITP06-PA-Q028",
+      "relativePath": "audio/ITP06-PA-Q028.wav",
+      "kind": "AUDIO",
+      "caption": "W: Aren't coastal basalt slabs less porous than soft limestone cliffs? M: You hit the nail on the head—water barely seeps through dense basalt. N: What does the man imply about comparing basalt and limestone?",
+      "license": "Original",
+      "sha256": "f0c11db10a4e21f0f0d1d83cf55154d49abf0acfd40c411d0846b6d4ed003577",
+      "byteSize": 117308,
+      "durationMs": 14425
+    },
+    {
+      "id": "ITP06-PA-Q029",
+      "relativePath": "audio/ITP06-PA-Q029.wav",
+      "kind": "AUDIO",
+      "caption": "M: Is Thursday's paleoclimate colloquium still meeting in Hall 204? W: Check your inbox—it got shifted down to Room 110 after projector repairs. N: What does the woman mean about the seminar schedule?",
+      "license": "Original",
+      "sha256": "fd97d14a3e80abd79e6032bff772f5666df74d711bd4791e613d472e55261b69",
+      "byteSize": 126780,
+      "durationMs": 15620
+    },
+    {
+      "id": "ITP06-PA-Q030",
+      "relativePath": "audio/ITP06-PA-Q030.wav",
+      "kind": "AUDIO",
+      "caption": "W: How did you push your Reading comprehension score up forty points in three weeks? M: Seeing the same ten academic words on flashcards over spaced days kept them sticking. N: What does the man imply about his vocabulary practice?",
+      "license": "Original",
+      "sha256": "82faad547d27c40a3cf6052379a517f2951ca6fa1caf25e95dd1a0b62853fab7",
+      "byteSize": 123196,
+      "durationMs": 15170
+    },
+    {
+      "id": "ITP06-PB1",
+      "relativePath": "audio/ITP06-PB1.wav",
+      "kind": "AUDIO",
+      "caption": "W: Hi Sam, did you finish organizing the freshman orientation booth schedules? M: Almost, though half the volunteer guides still haven't confirmed Tuesday morning shifts. W: Remember last fall when three science clubs set up tables beside the noisy fountain? Nobody could hear instructions over the water. M: Good point. Let's assign orientation tables inside the shaded courtyard arcade instead, and post clear QR map cards at the main steps. W: Smart idea—and let's run a short microphone check at eight sharp so late arrivals hear campus shuttle updates clearly.",
+      "license": "Original",
+      "sha256": "696a3c6d2a6c98afd65dc25d730f50a3e9eaf7c69b09749166473873dc36b00e",
+      "byteSize": 315452,
+      "durationMs": 38860
+    },
+    {
+      "id": "ITP06-PB2",
+      "relativePath": "audio/ITP06-PB2.wav",
+      "kind": "AUDIO",
+      "caption": "M: Elena, are you carrying out the harbor silt sampling alone tomorrow morning? W: Luckily no—Dr. Ortiz paired me with a mechanical engineering senior to lower the heavy brass corer. M: Smart call. Last autumn's storm churned thick gravel beneath the pier, so shallow plastic scoops broke twice. W: Right, we packed steel sample sleeves plus spare glass jars, and we'll log pH immediately on the boat before algae alter acidity.",
+      "license": "Original",
+      "sha256": "5ab1b88663bfd517c0fc2c3b298064b44938f85f5c7d84ab24ae7fc70ff9f2cf",
+      "byteSize": 241212,
+      "durationMs": 29720
+    },
+    {
+      "id": "ITP06-PC1",
+      "relativePath": "audio/ITP06-PC1.wav",
+      "kind": "AUDIO",
+      "caption": "N: Good morning. Today we examine ancient Polynesian wayfinding—ocean navigation across thousands of miles of open Pacific without magnetic compasses. N: Rather than guessing blindly, trained navigators memorized star paths along the horizon. Since stars rise and set at consistent compass bearings, a rising constellation acts like a luminous signpost on clear nights. N: When clouds hide the night sky, wayfinders crouch inside double-hulled canoes to read subtle ocean swells. Because deep swells refract cleanly around coral atolls, rhythmic cross-waves reveal hidden islands long before palm trees appear above sea level.",
+      "license": "Original",
+      "sha256": "5a41b684c21c5d0afd9eaaa8149dde7cdda2cd90322c405fa685e6144c8d2630",
+      "byteSize": 338236,
+      "durationMs": 41665
+    },
+    {
+      "id": "ITP06-PC2",
+      "relativePath": "audio/ITP06-PC2.wav",
+      "kind": "AUDIO",
+      "caption": "N: Let us turn to urban cooling architecture before air conditioners existed. In hot arid regions of Iran and southern Spain, builders paired thick mud-brick walls with tall windcatchers called badgirs. N: Thick earthen masonry carries high thermal mass, meaning it absorbs daytime solar heat slowly and releases warmth only after midnight deserts chill. N: Meanwhile, courtyard fountains moisten dry breezes descending down windcatcher shafts, lowering indoor sitting rooms by six to eight degrees using zero electricity.",
+      "license": "Original",
+      "sha256": "d5abc2d722755aeec34c6aae94d8f987f68f364b2c44ff4d4ee765c342953bac",
+      "byteSize": 274748,
+      "durationMs": 33860
+    },
+    {
+      "id": "ITP06-PC3",
+      "relativePath": "audio/ITP06-PC3.wav",
+      "kind": "AUDIO",
+      "caption": "N: Finally, let us compare analog paper library catalogs with early digital OCR indexing. Handwritten index cards stored local margin notes from librarians, yet searching twenty drawers took patience. N: Modern full-text indexing lets scholars locate specific technical theorems in milliseconds. However, optical scanners sometimes misread faded ink or complex tables unless human editors audit noisy OCR lines. N: Consequently, best-practice archives keep both clean human metadata curation and rapid search indices side by side.",
+      "license": "Original",
+      "sha256": "b8bf81f8f7d45bb5b3f419cd068444ac39cf98376af6821499aa3d702d4cd3ad",
+      "byteSize": 304956,
+      "durationMs": 37580
+    }
+  ],
+  "items": [
+    {
+      "id": "ITP-L1-06-Q001",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q001): What does the woman imply about the library roof garden?",
+      "options": [
+        "It remains closed unless outdoor winds calm down.",
+        "Engineers finished repairing it last week.",
+        "Students already reserved every table upstairs.",
+        "Wind speeds only matter inside the basement."
+      ],
+      "answer": "It remains closed unless outdoor winds calm down.",
+      "acceptedAnswers": [
+        "It remains closed unless outdoor winds calm down."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q001",
+      "sortIndex": 1
+    },
+    {
+      "id": "ITP-L1-06-Q002",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q002): What does the man mean about Dr. Sato's lecture notes?",
+      "options": [
+        "He already emailed Thursday's hydrology slides.",
+        "His roommate deleted all hydrology diagrams.",
+        "He skipped Thursday's lecture completely.",
+        "He does not currently have the flash drive to lend."
+      ],
+      "answer": "He does not currently have the flash drive to lend.",
+      "acceptedAnswers": [
+        "He does not currently have the flash drive to lend."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q002",
+      "sortIndex": 2
+    },
+    {
+      "id": "ITP-L1-06-Q003",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q003): What does the woman suggest doing before submitting the paper?",
+      "options": [
+        "Waiting until next semester to turn in the paper.",
+        "Asking a librarian to grade the draft.",
+        "Editing the introduction and checking grammar before rewriting everything.",
+        "Starting a completely unrelated essay topic tonight."
+      ],
+      "answer": "Editing the introduction and checking grammar before rewriting everything.",
+      "acceptedAnswers": [
+        "Editing the introduction and checking grammar before rewriting everything."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-27",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q003",
+      "sortIndex": 3
+    },
+    {
+      "id": "ITP-L1-06-Q004",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q004): What does the man mean when he says 'I couldn't agree more'?",
+      "options": [
+        "He plans to switch out of photography class.",
+        "He completely shares her relief about the improved air quality.",
+        "He still dislikes the new darkroom ventilation.",
+        "He doubts the air filter removes solvent odors."
+      ],
+      "answer": "He completely shares her relief about the improved air quality.",
+      "acceptedAnswers": [
+        "He completely shares her relief about the improved air quality."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-36",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q004",
+      "sortIndex": 4
+    },
+    {
+      "id": "ITP-L1-06-Q005",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q005): What does the woman imply about registering for Organic Chemistry?",
+      "options": [
+        "She lost the lab seat because the registration website disconnected.",
+        "She happily enrolled in Section B ahead of time.",
+        "The chemistry department eliminated Friday lab sections.",
+        "Her roommate dropped Section B in her favor."
+      ],
+      "answer": "She lost the lab seat because the registration website disconnected.",
+      "acceptedAnswers": [
+        "She lost the lab seat because the registration website disconnected."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-20",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q005",
+      "sortIndex": 5
+    },
+    {
+      "id": "ITP-L1-06-Q006",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q006): What is the man going to do next?",
+      "options": [
+        "Board the five o'clock downtown shuttle immediately.",
+        "Cancel his advising appointment indefinitely.",
+        "Take his advisor to dinner downtown.",
+        "Stay behind to update his chart captions for his advisor."
+      ],
+      "answer": "Stay behind to update his chart captions for his advisor.",
+      "acceptedAnswers": [
+        "Stay behind to update his chart captions for his advisor."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q006",
+      "sortIndex": 6
+    },
+    {
+      "id": "ITP-L1-06-Q007",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q007): What does the woman mean about the campus stationery kiosk?",
+      "options": [
+        "Graph notebooks sold out five minutes ago.",
+        "Students switched to digital graphing calculators.",
+        "No new notebooks have arrived since earlier this week.",
+        "The print kiosk moved to a different building."
+      ],
+      "answer": "No new notebooks have arrived since earlier this week.",
+      "acceptedAnswers": [
+        "No new notebooks have arrived since earlier this week."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q007",
+      "sortIndex": 7
+    },
+    {
+      "id": "ITP-L1-06-Q008",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q008): What does the man imply about Professor Hale?",
+      "options": [
+        "She plans to retire at the end of Friday.",
+        "She is very unlikely to delay Friday's quiz.",
+        "She postpones exams whenever students ask politely.",
+        "She prefers oral interviews over written quizzes."
+      ],
+      "answer": "She is very unlikely to delay Friday's quiz.",
+      "acceptedAnswers": [
+        "She is very unlikely to delay Friday's quiz."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-35",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q008",
+      "sortIndex": 8
+    },
+    {
+      "id": "ITP-L1-06-Q009",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q009): What does the woman mean?",
+      "options": [
+        "They must redesign their instrument plan from the beginning.",
+        "The balloon team should paint a mural inside the workshop.",
+        "Another grant already arrived to cover the barometer.",
+        "Broken barometers work fine above three kilometers."
+      ],
+      "answer": "They must redesign their instrument plan from the beginning.",
+      "acceptedAnswers": [
+        "They must redesign their instrument plan from the beginning."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-36",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q009",
+      "sortIndex": 9
+    },
+    {
+      "id": "ITP-L1-06-Q010",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q010): What does the man suggest to the woman?",
+      "options": [
+        "Reorganize the microfilm cabinet alphabetically.",
+        "Travel to the harbor commissioner office tomorrow.",
+        "Draw approximate coastline sketches from memory.",
+        "Look for scanned versions in the library's digital archive."
+      ],
+      "answer": "Look for scanned versions in the library's digital archive.",
+      "acceptedAnswers": [
+        "Look for scanned versions in the library's digital archive."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q010",
+      "sortIndex": 10
+    },
+    {
+      "id": "ITP-L1-06-Q011",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q011): What does the woman imply about the dormitory heating?",
+      "options": [
+        "Her reading packet caught near a warm pipe.",
+        "She turned the radiator down purposely.",
+        "The third-floor heater is still not working.",
+        "Sweaters belong only in winter basement lockers."
+      ],
+      "answer": "The third-floor heater is still not working.",
+      "acceptedAnswers": [
+        "The third-floor heater is still not working."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q011",
+      "sortIndex": 11
+    },
+    {
+      "id": "ITP-L1-06-Q012",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q012): What does the man mean about attending the symphony concert?",
+      "options": [
+        "He wants the woman to write his lab report.",
+        "He expects to join after finishing tomorrow's lab check.",
+        "He dislikes orchestral music and prefers silence.",
+        "Balcony seats sold out before seminar ended."
+      ],
+      "answer": "He expects to join after finishing tomorrow's lab check.",
+      "acceptedAnswers": [
+        "He expects to join after finishing tomorrow's lab check."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-36",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q012",
+      "sortIndex": 12
+    },
+    {
+      "id": "ITP-L1-06-Q013",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q013): What does the woman imply about Professor Kwon's syllabus?",
+      "options": [
+        "The professor actually increased the reading workload.",
+        "All archival monographs became optional extras.",
+        "Students voted to drop two chapters peacefully.",
+        "Next week's classes were replaced by field walks."
+      ],
+      "answer": "The professor actually increased the reading workload.",
+      "acceptedAnswers": [
+        "The professor actually increased the reading workload."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q013",
+      "sortIndex": 13
+    },
+    {
+      "id": "ITP-L1-06-Q014",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q014): What does the man mean?",
+      "options": [
+        "Alpine snow gauges broke during a blue storm.",
+        "The group rejected ocean data due to gaps.",
+        "They wrote letters for five decades waiting.",
+        "Unexpectedly receiving long ocean records solved their choice."
+      ],
+      "answer": "Unexpectedly receiving long ocean records solved their choice.",
+      "acceptedAnswers": [
+        "Unexpectedly receiving long ocean records solved their choice."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-36",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q014",
+      "sortIndex": 14
+    },
+    {
+      "id": "ITP-L1-06-Q015",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q015): What does the woman advise the man to do?",
+      "options": [
+        "Memorize dictionary definitions for all prepositions.",
+        "Only practice Structure Section questions backwards.",
+        "Isolate modifying phrases to spot the true subject-verb pair swiftly.",
+        "Skip every sentence containing commas."
+      ],
+      "answer": "Isolate modifying phrases to spot the true subject-verb pair swiftly.",
+      "acceptedAnswers": [
+        "Isolate modifying phrases to spot the true subject-verb pair swiftly."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-15",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q015",
+      "sortIndex": 15
+    },
+    {
+      "id": "ITP-L1-06-Q016",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q016): What does the man imply about the campus print shop?",
+      "options": [
+        "The bursar delivers bound copies directly to dorms.",
+        "Her thesis probably will not be finished before four o'clock.",
+        "Print shop clerks close at noon every Friday.",
+        "Law manuals cost less to bind than science theses."
+      ],
+      "answer": "Her thesis probably will not be finished before four o'clock.",
+      "acceptedAnswers": [
+        "Her thesis probably will not be finished before four o'clock."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-36",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q016",
+      "sortIndex": 16
+    },
+    {
+      "id": "ITP-L1-06-Q017",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q017): What does the woman mean about the telescope viewing night?",
+      "options": [
+        "Clouds make the outdoor viewing schedule uncertain right now.",
+        "Tutors suspended lenses from high weather balloons.",
+        "Evening starlight looked unusually sharp inland.",
+        "Students relocated telescopes onto the library steps."
+      ],
+      "answer": "Clouds make the outdoor viewing schedule uncertain right now.",
+      "acceptedAnswers": [
+        "Clouds make the outdoor viewing schedule uncertain right now."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-36",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q017",
+      "sortIndex": 17
+    },
+    {
+      "id": "ITP-L1-06-Q018",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q018): What does the man imply about Nora?",
+      "options": [
+        "She forgot to bring her flashcard box onto the bus.",
+        "She dislikes flashcards and prefers video clips.",
+        "She missed the morning shuttle six weeks in a row.",
+        "She practiced diligently over several weeks before testing."
+      ],
+      "answer": "She practiced diligently over several weeks before testing.",
+      "acceptedAnswers": [
+        "She practiced diligently over several weeks before testing."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q018",
+      "sortIndex": 18
+    },
+    {
+      "id": "ITP-L1-06-Q019",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q019): What does the woman suggest about the wet soil vials?",
+      "options": [
+        "Optical scales require humid soil underneath them.",
+        "Nobody entered the laboratory yesterday afternoon.",
+        "The vials are likely near the drying unit rather than precision balances.",
+        "Assistants threw away all wet sediment samples."
+      ],
+      "answer": "The vials are likely near the drying unit rather than precision balances.",
+      "acceptedAnswers": [
+        "The vials are likely near the drying unit rather than precision balances."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q019",
+      "sortIndex": 19
+    },
+    {
+      "id": "ITP-L1-06-Q020",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q020): What does the man mean?",
+      "options": [
+        "He forgot to illustrate glacial erosion altogether.",
+        "Revising multiple drafts helped clarify his slides.",
+        "He copied an existing slide deck without edits.",
+        "Three colleagues canceled their presentation sections."
+      ],
+      "answer": "Revising multiple drafts helped clarify his slides.",
+      "acceptedAnswers": [
+        "Revising multiple drafts helped clarify his slides."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q020",
+      "sortIndex": 20
+    },
+    {
+      "id": "ITP-L1-06-Q021",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q021): What does the woman imply about borrowing lab calculators?",
+      "options": [
+        "He can borrow one temporarily by leaving his student ID card.",
+        "Non-majors must buy brand-new calculators.",
+        "The math desk closes permanently at five.",
+        "Calculators require an extra cash deposit."
+      ],
+      "answer": "He can borrow one temporarily by leaving his student ID card.",
+      "acceptedAnswers": [
+        "He can borrow one temporarily by leaving his student ID card."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q021",
+      "sortIndex": 21
+    },
+    {
+      "id": "ITP-L1-06-Q022",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q022): What does the man mean about his roommate Daniel?",
+      "options": [
+        "Daniel already climbed the trail earlier alone.",
+        "Daniel lost his hiking boots in the dorm.",
+        "Daniel switched majors from botany to medicine.",
+        "Daniel stayed home resting because he feels unwell."
+      ],
+      "answer": "Daniel stayed home resting because he feels unwell.",
+      "acceptedAnswers": [
+        "Daniel stayed home resting because he feels unwell."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-35",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q022",
+      "sortIndex": 22
+    },
+    {
+      "id": "ITP-L1-06-Q023",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q023): What does the woman imply about the architecture studio?",
+      "options": [
+        "Studio instructors extended the deadline by two weeks.",
+        "Only half the class chose wooden trusses.",
+        "Several students stayed up all night completing their models.",
+        "Wood glue froze solid before midnight."
+      ],
+      "answer": "Several students stayed up all night completing their models.",
+      "acceptedAnswers": [
+        "Several students stayed up all night completing their models."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-36",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q023",
+      "sortIndex": 23
+    },
+    {
+      "id": "ITP-L1-06-Q024",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q024): What does the man mean about the new transit route?",
+      "options": [
+        "The river froze completely last autumn.",
+        "Seasonal fog can reduce the ferry's reliability later on.",
+        "Ferry tickets cost far less than bus passes.",
+        "Downtown buses run faster exclusively in fog."
+      ],
+      "answer": "Seasonal fog can reduce the ferry's reliability later on.",
+      "acceptedAnswers": [
+        "Seasonal fog can reduce the ferry's reliability later on."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q024",
+      "sortIndex": 24
+    },
+    {
+      "id": "ITP-L1-06-Q025",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q025): What does the woman suggest the man do with his draft?",
+      "options": [
+        "Remove redundant words to sharpen the concluding paragraph.",
+        "Double the length of his closing paragraph.",
+        "Ask his advisor to rewrite the conclusion.",
+        "Move the introduction to the end of the paper."
+      ],
+      "answer": "Remove redundant words to sharpen the concluding paragraph.",
+      "acceptedAnswers": [
+        "Remove redundant words to sharpen the concluding paragraph."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-27",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q025",
+      "sortIndex": 25
+    },
+    {
+      "id": "ITP-L1-06-Q026",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q026): What does the man imply about the museum archive tour?",
+      "options": [
+        "Museum guides ban winter coats near manuscripts.",
+        "Manuscript vaults run hot to dry antique ink.",
+        "No visitors may enter before noon.",
+        "Bringing warm jackets is wise because the vault is chilly."
+      ],
+      "answer": "Bringing warm jackets is wise because the vault is chilly.",
+      "acceptedAnswers": [
+        "Bringing warm jackets is wise because the vault is chilly."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q026",
+      "sortIndex": 26
+    },
+    {
+      "id": "ITP-L1-06-Q027",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q027): What does the woman mean?",
+      "options": [
+        "The committee rejected every equipment request.",
+        "Underwater tests moved to a lake Tuesday.",
+        "The decision was delayed until next week's meeting.",
+        "Extra hydrophones arrived inside crates yesterday."
+      ],
+      "answer": "The decision was delayed until next week's meeting.",
+      "acceptedAnswers": [
+        "The decision was delayed until next week's meeting."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-35",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q027",
+      "sortIndex": 27
+    },
+    {
+      "id": "ITP-L1-06-Q028",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q028): What does the man imply about comparing basalt and limestone?",
+      "options": [
+        "Both minerals dissolve at identical speeds.",
+        "The woman stated the rock permeability contrast accurately.",
+        "Limestone blocks seawater better than basalt.",
+        "Heavy waves shatter basalt faster than chalk."
+      ],
+      "answer": "The woman stated the rock permeability contrast accurately.",
+      "acceptedAnswers": [
+        "The woman stated the rock permeability contrast accurately."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-36",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q028",
+      "sortIndex": 28
+    },
+    {
+      "id": "ITP-L1-06-Q029",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q029): What does the woman mean about the seminar schedule?",
+      "options": [
+        "An email announced that the room changed to Room 110.",
+        "Hall 204 gained three extra digital projectors.",
+        "Thursday's colloquium moved to Wednesday morning.",
+        "The paleoclimate guest missed her morning train."
+      ],
+      "answer": "An email announced that the room changed to Room 110.",
+      "acceptedAnswers": [
+        "An email announced that the room changed to Room 110."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q029",
+      "sortIndex": 29
+    },
+    {
+      "id": "ITP-L1-06-Q030",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part A (Pack 6 Q030): What does the man imply about his vocabulary practice?",
+      "options": [
+        "Cramming fifty words once worked best for him.",
+        "He avoided flashcards and studied punctuation alone.",
+        "Reading scores depend solely on guessing speed.",
+        "Repeated spaced flashcard review improved his retention cleanly."
+      ],
+      "answer": "Repeated spaced flashcard review improved his retention cleanly.",
+      "acceptedAnswers": [
+        "Repeated spaced flashcard review improved his retention cleanly."
+      ],
+      "explanation": "Periksa implikasi dan makna idiom pada giliran pembicara kedua.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PA-Q030",
+      "sortIndex": 30
+    },
+    {
+      "id": "ITP-L1-06-Q031",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PB1 Q31): What problem did last fall's orientation booths encounter?",
+      "options": [
+        "No volunteers registered for science booths.",
+        "Fountain splash noise made spoken directions hard to hear.",
+        "Students lost all campus map booklets indoors.",
+        "The courtyard locked before eight o'clock."
+      ],
+      "answer": "Fountain splash noise made spoken directions hard to hear.",
+      "acceptedAnswers": [
+        "Fountain splash noise made spoken directions hard to hear."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PB1",
+      "sortIndex": 31
+    },
+    {
+      "id": "ITP-L1-06-Q032",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PB1 Q32): Where do the speakers decide to place the tables this term?",
+      "options": [
+        "Inside the shaded courtyard arcade",
+        "Beside the noisy water fountain",
+        "Inside the basement cafeteria",
+        "Across the street parking lot"
+      ],
+      "answer": "Inside the shaded courtyard arcade",
+      "acceptedAnswers": [
+        "Inside the shaded courtyard arcade"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PB1",
+      "sortIndex": 32
+    },
+    {
+      "id": "ITP-L1-06-Q033",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PB1 Q33): Why do they plan to test the microphone at eight o'clock?",
+      "options": [
+        "To record musical background tracks",
+        "To measure courthouse echo levels",
+        "To contact missing student ID badges",
+        "To ensure late arrivals can hear shuttle announcements clearly"
+      ],
+      "answer": "To ensure late arrivals can hear shuttle announcements clearly",
+      "acceptedAnswers": [
+        "To ensure late arrivals can hear shuttle announcements clearly"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PB1",
+      "sortIndex": 33
+    },
+    {
+      "id": "ITP-L1-06-Q034",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PB1 Q34): What action still remains incomplete for Sam?",
+      "options": [
+        "Repairing the courtyard fountain",
+        "Mailing paper diplomas",
+        "Confirming Tuesday morning volunteer guide shifts",
+        "Printing QR map cards for dorms"
+      ],
+      "answer": "Confirming Tuesday morning volunteer guide shifts",
+      "acceptedAnswers": [
+        "Confirming Tuesday morning volunteer guide shifts"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PB1",
+      "sortIndex": 34
+    },
+    {
+      "id": "ITP-L1-06-Q035",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PB2 Q35): Why is Elena glad to work with a mechanical engineering senior?",
+      "options": [
+        "Dr. Ortiz cannot read glass jar labels.",
+        "The heavy brass sediment corer needs two operators cleanly.",
+        "Engineering labs supplied extra digital cameras.",
+        "Boats require five certified divers aboard."
+      ],
+      "answer": "The heavy brass sediment corer needs two operators cleanly.",
+      "acceptedAnswers": [
+        "The heavy brass sediment corer needs two operators cleanly."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PB2",
+      "sortIndex": 35
+    },
+    {
+      "id": "ITP-L1-06-Q036",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PB2 Q36): Why did shallow plastic scoops fail during last autumn's sampling?",
+      "options": [
+        "Dense storm-churned gravel under the pier broke them.",
+        "Saltwater melted thin glass handles instantly.",
+        "Deep ocean whales knocked the buoy aside.",
+        "Students packed paper coffee cups instead."
+      ],
+      "answer": "Dense storm-churned gravel under the pier broke them.",
+      "acceptedAnswers": [
+        "Dense storm-churned gravel under the pier broke them."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PB2",
+      "sortIndex": 36
+    },
+    {
+      "id": "ITP-L1-06-Q037",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PB2 Q37): Why will the team record pH aboard the boat?",
+      "options": [
+        "Boat engines erase penciled jar labels.",
+        "Laboratory pH meters only read saltwater indoors.",
+        "Harbor authorities collect fees per dry vial.",
+        "Biological algae can alter water acidity during transport delays."
+      ],
+      "answer": "Biological algae can alter water acidity during transport delays.",
+      "acceptedAnswers": [
+        "Biological algae can alter water acidity during transport delays."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PB2",
+      "sortIndex": 37
+    },
+    {
+      "id": "ITP-L1-06-Q038",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PB2 Q38): What spare containers does Elena mention packing?",
+      "options": [
+        "Wooden map cylinders",
+        "Folding canvas tents",
+        "Extra glass sample jars",
+        "Copper weather vanes"
+      ],
+      "answer": "Extra glass sample jars",
+      "acceptedAnswers": [
+        "Extra glass sample jars"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PB2",
+      "sortIndex": 38
+    },
+    {
+      "id": "ITP-L1-06-Q039",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC1 Q39): What is the main subject of the Pacific navigation talk?",
+      "options": [
+        "Botanical classification of floating island palms",
+        "Traditional non-instrument navigation using horizon stars and ocean swells",
+        "Manufacturing bronze magnetic compasses on atolls",
+        "Modern sonar depth charting across mid-ocean trenches"
+      ],
+      "answer": "Traditional non-instrument navigation using horizon stars and ocean swells",
+      "acceptedAnswers": [
+        "Traditional non-instrument navigation using horizon stars and ocean swells"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC1",
+      "sortIndex": 39
+    },
+    {
+      "id": "ITP-L1-06-Q040",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC1 Q40): Why do rising stars function smoothly as directional guides?",
+      "options": [
+        "They emerge at predictable bearings along the horizon.",
+        "Stars stay stationary overhead throughout every hour.",
+        "Telescopes project artificial lines onto wet clouds.",
+        "Moonlight erases southern stars every winter."
+      ],
+      "answer": "They emerge at predictable bearings along the horizon.",
+      "acceptedAnswers": [
+        "They emerge at predictable bearings along the horizon."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC1",
+      "sortIndex": 40
+    },
+    {
+      "id": "ITP-L1-06-Q041",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC1 Q41): How do navigators locate islands beneath cloudy night skies?",
+      "options": [
+        "By dropping heavy steel anchors repeatedly",
+        "By radioing coastal lighthouse stations",
+        "By following migratory sea turtles blindly",
+        "By sensing refracted ocean swell patterns bouncing past atolls"
+      ],
+      "answer": "By sensing refracted ocean swell patterns bouncing past atolls",
+      "acceptedAnswers": [
+        "By sensing refracted ocean swell patterns bouncing past atolls"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC1",
+      "sortIndex": 41
+    },
+    {
+      "id": "ITP-L1-06-Q042",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC1 Q42): What characteristic of swells makes them useful at long range?",
+      "options": [
+        "Waves glow faintly bright blue over shallow reefs.",
+        "Tides always blow westward year-round.",
+        "Deep ocean swells refract distinctly around submerged island reefs.",
+        "Surface ripples stop completely within ten yards of coral."
+      ],
+      "answer": "Deep ocean swells refract distinctly around submerged island reefs.",
+      "acceptedAnswers": [
+        "Deep ocean swells refract distinctly around submerged island reefs."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-12",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC1",
+      "sortIndex": 42
+    },
+    {
+      "id": "ITP-L1-06-Q043",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC2 Q43): What passive cooling principle does the lecturer emphasize?",
+      "options": [
+        "Replacing mud bricks with thin aluminum sheets",
+        "Pairing high-thermal-mass walls with windcatchers and courtyard evaporation",
+        "Sealing window glass tightly beneath black iron roofs",
+        "Running basement steam boilers during humid nights"
+      ],
+      "answer": "Pairing high-thermal-mass walls with windcatchers and courtyard evaporation",
+      "acceptedAnswers": [
+        "Pairing high-thermal-mass walls with windcatchers and courtyard evaporation"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC2",
+      "sortIndex": 43
+    },
+    {
+      "id": "ITP-L1-06-Q044",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC2 Q44): How does thick earthen masonry manage extreme midday sun?",
+      "options": [
+        "It absorbs daytime heat slowly and releases it once night cools.",
+        "It reflects sunlight back into neighboring alleys exclusively.",
+        "It freezes shallow groundwater pipelines inside floors.",
+        "It spins rooftop turbine blades silently."
+      ],
+      "answer": "It absorbs daytime heat slowly and releases it once night cools.",
+      "acceptedAnswers": [
+        "It absorbs daytime heat slowly and releases it once night cools."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC2",
+      "sortIndex": 44
+    },
+    {
+      "id": "ITP-L1-06-Q045",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC2 Q45): What role do courtyard fountains play inside windcatcher designs?",
+      "options": [
+        "Fountains wash heavy wind dust into street drains.",
+        "Ponds amplify outside street noise indoors.",
+        "Moving water seals wooden doorways shut.",
+        "Evaporative cooling lowers descending breeze temperatures naturally."
+      ],
+      "answer": "Evaporative cooling lowers descending breeze temperatures naturally.",
+      "acceptedAnswers": [
+        "Evaporative cooling lowers descending breeze temperatures naturally."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC2",
+      "sortIndex": 45
+    },
+    {
+      "id": "ITP-L1-06-Q046",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC2 Q46): Roughly how many degrees cooler can rooms stay using passive badgirs?",
+      "options": [
+        "Only one-half degree at midnight",
+        "Fifty degrees warmer than deserts",
+        "Six to eight degrees cooler without electrical power",
+        "Thirty degrees below outdoor zero"
+      ],
+      "answer": "Six to eight degrees cooler without electrical power",
+      "acceptedAnswers": [
+        "Six to eight degrees cooler without electrical power"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC2",
+      "sortIndex": 46
+    },
+    {
+      "id": "ITP-L1-06-Q047",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC3 Q47): What advantage did traditional paper catalog cards retain?",
+      "options": [
+        "Zero physical storage space inside libraries",
+        "Handwritten librarian margin notes alongside catalog entries",
+        "Millisecond searching across forty million pages",
+        "Automatic translation into twenty languages"
+      ],
+      "answer": "Handwritten librarian margin notes alongside catalog entries",
+      "acceptedAnswers": [
+        "Handwritten librarian margin notes alongside catalog entries"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC3",
+      "sortIndex": 47
+    },
+    {
+      "id": "ITP-L1-06-Q048",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC3 Q48): What caveat does the speaker note regarding automated OCR scans?",
+      "options": [
+        "Faded ink or tables can confuse scanners unless humans audit errors.",
+        "Digital files fade permanently after five searches.",
+        "OCR removes punctuation from modern books only.",
+        "Optical scanners refuse black printing ink."
+      ],
+      "answer": "Faded ink or tables can confuse scanners unless humans audit errors.",
+      "acceptedAnswers": [
+        "Faded ink or tables can confuse scanners unless humans audit errors."
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC3",
+      "sortIndex": 48
+    },
+    {
+      "id": "ITP-L1-06-Q049",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC3 Q49): How do leading research archives solve the tradeoff described?",
+      "options": [
+        "Destroying paper catalogs immediately after scanning",
+        "Banning digital search tools inside rare-book halls",
+        "Reprinting every website onto index cards",
+        "Combining human metadata auditing with fast digital full-text search"
+      ],
+      "answer": "Combining human metadata auditing with fast digital full-text search",
+      "acceptedAnswers": [
+        "Combining human metadata auditing with fast digital full-text search"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC3",
+      "sortIndex": 49
+    },
+    {
+      "id": "ITP-L1-06-Q050",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Listening Part B/C (Pack 6 PC3 Q50): What tone best describes the speaker's conclusion?",
+      "options": [
+        "Mocking traditional library workers",
+        "Indifferent to transcription accuracy",
+        "Balanced and pragmatic toward pairing curation with digital search",
+        "Strongly opposed to using any computers"
+      ],
+      "answer": "Balanced and pragmatic toward pairing curation with digital search",
+      "acceptedAnswers": [
+        "Balanced and pragmatic toward pairing curation with digital search"
+      ],
+      "explanation": "Periksa topik pembuka dan detail sebab-akibat yang disampaikan pembicara.",
+      "rationaleSource": "ITP-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP06-PC3",
+      "sortIndex": 50
+    },
+    {
+      "id": "ITP-L1-06-Q051",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q51: That tidal currents redistribute coastal nutrients ___ widely confirmed by acoustic drifter logs.",
+      "options": [
+        "are",
+        "were being",
+        "have",
+        "is"
+      ],
+      "answer": "is",
+      "acceptedAnswers": [
+        "is"
+      ],
+      "explanation": "Klausa nomina subjek 'That...' selalu dihitung tunggal ('is').",
+      "rationaleSource": "ITP-MOD-13",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 51
+    },
+    {
+      "id": "ITP-L1-06-Q052",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q52: Economics, together with urban geography, ___ systematic frameworks for zoning transit corridors.",
+      "options": [
+        "are providing",
+        "have provided",
+        "provides",
+        "provide"
+      ],
+      "answer": "provides",
+      "acceptedAnswers": [
+        "provides"
+      ],
+      "explanation": "'Economics' subjek tunggal dan frasa 'together with...' tidak mengubah jumlah verb.",
+      "rationaleSource": "ITP-MOD-14",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 52
+    },
+    {
+      "id": "ITP-L1-06-Q053",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q53: Mary Anning, ___, uncovered complete Jurassic ichthyosaur skeletons along Lyme Regis cliffs.",
+      "options": [
+        "collected fossils pioneering",
+        "a pioneering fossil collector",
+        "was a pioneering fossil collector",
+        "because she collected fossils"
+      ],
+      "answer": "a pioneering fossil collector",
+      "acceptedAnswers": [
+        "a pioneering fossil collector"
+      ],
+      "explanation": "Appositive di antara dua koma harus berbentuk frasa nomina murni.",
+      "rationaleSource": "ITP-MOD-15",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 53
+    },
+    {
+      "id": "ITP-L1-06-Q054",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q54: The bathymetric chart ___ aboard our survey vessel revealed three uncharted seamounts.",
+      "options": [
+        "compiled",
+        "was compiled",
+        "compiling it",
+        "had compile"
+      ],
+      "answer": "compiled",
+      "acceptedAnswers": [
+        "compiled"
+      ],
+      "explanation": "Past participle modifier 'compiled' menerangkan noun tanpa menggandakan main verb finit.",
+      "rationaleSource": "ITP-MOD-16",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 54
+    },
+    {
+      "id": "ITP-L1-06-Q055",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q55: Archivists inspect brittle paper seams, reinforce loose thread bindings, and ___ high-resolution master scans.",
+      "options": [
+        "storing",
+        "to store",
+        "stored",
+        "store"
+      ],
+      "answer": "store",
+      "acceptedAnswers": [
+        "store"
+      ],
+      "explanation": "Paralelisme present simple ('inspect..., reinforce..., and store').",
+      "rationaleSource": "ITP-MOD-17",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 55
+    },
+    {
+      "id": "ITP-L1-06-Q056",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q56: The observatory ___ dome shutters open automatically sits atop dry volcanic basalt.",
+      "options": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+      ],
+      "answer": "whose",
+      "acceptedAnswers": [
+        "whose"
+      ],
+      "explanation": "Kepemilikan 'the observatory's dome shutters' dinyatakan oleh 'whose'.",
+      "rationaleSource": "ITP-MOD-18",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 56
+    },
+    {
+      "id": "ITP-L1-06-Q057",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q57: The number of certified wetland stewards across coastal towns ___ substantially since 2019.",
+      "options": [
+        "are growing",
+        "has grown",
+        "have grown",
+        "grow"
+      ],
+      "answer": "has grown",
+      "acceptedAnswers": [
+        "has grown"
+      ],
+      "explanation": "'The number of + plural noun' adalah subjek tunggal ('has grown').",
+      "rationaleSource": "ITP-MOD-19",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 57
+    },
+    {
+      "id": "ITP-L1-06-Q058",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q58: Had the seismic buoys transmitted thirty seconds sooner, coastal ferries ___ cleared the harbor channel cleanly.",
+      "options": [
+        "could have",
+        "can have",
+        "will have",
+        "could had"
+      ],
+      "answer": "could have",
+      "acceptedAnswers": [
+        "could have"
+      ],
+      "explanation": "Inversi kondisional tipe 3 memerlukan pasangan 'could/would have + V3'.",
+      "rationaleSource": "ITP-MOD-20",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 58
+    },
+    {
+      "id": "ITP-L1-06-Q059",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q59: Researchers ought to ___ delicate silica cores inside shock-absorbing wooden crates.",
+      "options": [
+        "packs",
+        "packing",
+        "to packing",
+        "pack"
+      ],
+      "answer": "pack",
+      "acceptedAnswers": [
+        "pack"
+      ],
+      "explanation": "'ought to' diikuti verb dasar tanpa -s/-ing ('pack').",
+      "rationaleSource": "ITP-MOD-21",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 59
+    },
+    {
+      "id": "ITP-L1-06-Q060",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q60: Since each weather mast powers ___ radio transmitter via solar panels, outages rarely last.",
+      "options": [
+        "their",
+        "them",
+        "its",
+        "it's"
+      ],
+      "answer": "its",
+      "acceptedAnswers": [
+        "its"
+      ],
+      "explanation": "Rujukan posesif tunggal sebelum nomina 'radio transmitter' ialah 'its'.",
+      "rationaleSource": "ITP-MOD-22",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 60
+    },
+    {
+      "id": "ITP-L1-06-Q061",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q61: Throughout the midnight acoustic sweep, underwater hydrophone signals sounded remarkably ___.",
+      "options": [
+        "clearing",
+        "clear",
+        "clearly",
+        "clearness"
+      ],
+      "answer": "clear",
+      "acceptedAnswers": [
+        "clear"
+      ],
+      "explanation": "Linking verb 'sounded' menuntut predicate adjective 'clear'.",
+      "rationaleSource": "ITP-MOD-23",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 61
+    },
+    {
+      "id": "ITP-L1-06-Q062",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q62: The specific heat capacity of liquid water is significantly greater than ___ dry granite.",
+      "options": [
+        "that of",
+        "those of",
+        "them of",
+        "one"
+      ],
+      "answer": "that of",
+      "acceptedAnswers": [
+        "that of"
+      ],
+      "explanation": "Pembanding benda tak terhitung/tunggal memakai 'that of'.",
+      "rationaleSource": "ITP-MOD-24",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 62
+    },
+    {
+      "id": "ITP-L1-06-Q063",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q63: ___ volcanic basalt, compacted clay tiles resist coastal salt spray without cracking swiftly.",
+      "options": [
+        "Alike",
+        "Liking",
+        "As likely",
+        "Like"
+      ],
+      "answer": "Like",
+      "acceptedAnswers": [
+        "Like"
+      ],
+      "explanation": "Preposisi pembanding di depan nomina ialah 'Like', bukan 'Alike'.",
+      "rationaleSource": "ITP-MOD-26",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 63
+    },
+    {
+      "id": "ITP-L1-06-Q064",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q64: No longer ___ hand-drawn tide notebooks suffice once automated harbor telemetry arrived.",
+      "options": [
+        "are",
+        "was",
+        "did",
+        "have"
+      ],
+      "answer": "did",
+      "acceptedAnswers": [
+        "did"
+      ],
+      "explanation": "Ekspresi negatif pembuka 'No longer' + lampau menuntut auxiliary 'did' sebelum subjek plural + infinitive 'suffice'.",
+      "rationaleSource": "ITP-MOD-27",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 64
+    },
+    {
+      "id": "ITP-L1-06-Q065",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Structure Q65: By next September, municipal engineers ___ upgrading all twelve stormwater retention ponds.",
+      "options": [
+        "finishing",
+        "will have finished",
+        "have finished",
+        "had finish"
+      ],
+      "answer": "will have finished",
+      "acceptedAnswers": [
+        "will have finished"
+      ],
+      "explanation": "Penanda masa depan sebelum titik tertentu ('By next September') memakai Future Perfect.",
+      "rationaleSource": "ITP-MOD-34",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 65
+    },
+    {
+      "id": "ITP-L1-06-Q066",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Neither the lab coordinator [B] nor the visiting fellows [C] has verified [D] the final pipette count.",
+      "options": [
+        "[A] Neither the lab coordinator",
+        "[B] nor the visiting fellows",
+        "[C] has verified",
+        "[D] the final pipette count"
+      ],
+      "answer": "[C] has verified",
+      "acceptedAnswers": [
+        "[C] has verified"
+      ],
+      "explanation": "'Neither A nor B' menyesuaikan kata benda terdekat jamak 'fellows' -> 'have verified'.",
+      "rationaleSource": "ITP-MOD-14",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 66
+    },
+    {
+      "id": "ITP-L1-06-Q067",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Despite of heavy monsoon cloudbursts, [B] solar batteries retained [C] enough reserve charge [D] through Monday.",
+      "options": [
+        "[A] Despite of heavy monsoon cloudbursts,",
+        "[B] solar batteries retained",
+        "[C] enough reserve charge",
+        "[D] through Monday"
+      ],
+      "answer": "[A] Despite of heavy monsoon cloudbursts,",
+      "acceptedAnswers": [
+        "[A] Despite of heavy monsoon cloudbursts,"
+      ],
+      "explanation": "'Despite' langsung diikuti nomina tanpa 'of'.",
+      "rationaleSource": "ITP-MOD-15",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 67
+    },
+    {
+      "id": "ITP-L1-06-Q068",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] The seismic sensors installing [B] along the western fault [C] stream telemetry continuously [D] to the base station.",
+      "options": [
+        "[A] The seismic sensors installing",
+        "[B] along the western fault",
+        "[C] stream telemetry continuously",
+        "[D] to the base station"
+      ],
+      "answer": "[A] The seismic sensors installing",
+      "acceptedAnswers": [
+        "[A] The seismic sensors installing"
+      ],
+      "explanation": "Sensor dipasang secara pasif -> 'installed', bukan 'installing'.",
+      "rationaleSource": "ITP-MOD-16",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 68
+    },
+    {
+      "id": "ITP-L1-06-Q069",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Coastal rangers monitor sea-turtle nests, [B] record hatching weights, [C] and to protect fragile dunes [D] overnight.",
+      "options": [
+        "[A] Coastal rangers monitor sea-turtle nests,",
+        "[B] record hatching weights,",
+        "[C] and to protect fragile dunes",
+        "[D] overnight"
+      ],
+      "answer": "[C] and to protect fragile dunes",
+      "acceptedAnswers": [
+        "[C] and to protect fragile dunes"
+      ],
+      "explanation": "Deretan paralel present plural butuh 'protect', bukan 'to protect'.",
+      "rationaleSource": "ITP-MOD-17",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 69
+    },
+    {
+      "id": "ITP-L1-06-Q070",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Although wetland grass traps silt effectively, [B] but coastal builders [C] occasionally overlook [D] its storm-surge value.",
+      "options": [
+        "[A] Although wetland grass traps silt effectively,",
+        "[B] but coastal builders",
+        "[C] occasionally overlook",
+        "[D] its storm-surge value"
+      ],
+      "answer": "[B] but coastal builders",
+      "acceptedAnswers": [
+        "[B] but coastal builders"
+      ],
+      "explanation": "Jangan menggandakan konektor kontras 'Although' dan 'but' dalam satu kalimat.",
+      "rationaleSource": "ITP-MOD-18",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 70
+    },
+    {
+      "id": "ITP-L1-06-Q071",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Fewer agricultural runoff entered [B] the restored estuary [C] once vegetated buffer strips [D] matured along banks.",
+      "options": [
+        "[A] Fewer agricultural runoff entered",
+        "[B] the restored estuary",
+        "[C] once vegetated buffer strips",
+        "[D] matured along banks"
+      ],
+      "answer": "[A] Fewer agricultural runoff entered",
+      "acceptedAnswers": [
+        "[A] Fewer agricultural runoff entered"
+      ],
+      "explanation": "'Runoff' adalah uncountable noun -> harus 'Less', bukan 'Fewer'.",
+      "rationaleSource": "ITP-MOD-19",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 71
+    },
+    {
+      "id": "ITP-L1-06-Q072",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] It is vital [B] that every field volunteer [C] wears insulated gloves [D] near cryogenic canisters.",
+      "options": [
+        "[A] It is vital",
+        "[B] that every field volunteer",
+        "[C] wears insulated gloves",
+        "[D] near cryogenic canisters"
+      ],
+      "answer": "[C] wears insulated gloves",
+      "acceptedAnswers": [
+        "[C] wears insulated gloves"
+      ],
+      "explanation": "Subjunctive sesudah 'It is vital that...' menuntut bare infinitive 'wear'.",
+      "rationaleSource": "ITP-MOD-20",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 72
+    },
+    {
+      "id": "ITP-L1-06-Q073",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Early astronomers might [B] spotted Jupiter's moons sooner [C] had clearer lenses [D] existed in 1580.",
+      "options": [
+        "[A] Early astronomers might",
+        "[B] spotted Jupiter's moons sooner",
+        "[C] had clearer lenses",
+        "[D] existed in 1580"
+      ],
+      "answer": "[B] spotted Jupiter's moons sooner",
+      "acceptedAnswers": [
+        "[B] spotted Jupiter's moons sooner"
+      ],
+      "explanation": "Modal lampau butuh 'have' -> 'might have spotted'.",
+      "rationaleSource": "ITP-MOD-21",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 73
+    },
+    {
+      "id": "ITP-L1-06-Q074",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Every archival photograph [B] must be cataloged carefully [C] inside their protective [D] acid-free linen sleeve.",
+      "options": [
+        "[A] Every archival photograph",
+        "[B] must be cataloged carefully",
+        "[C] inside their protective",
+        "[D] acid-free linen sleeve"
+      ],
+      "answer": "[C] inside their protective",
+      "acceptedAnswers": [
+        "[C] inside their protective"
+      ],
+      "explanation": "Rujukan subjek tunggal 'Every archival photograph' adalah 'its', bukan 'their'.",
+      "rationaleSource": "ITP-MOD-22",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 74
+    },
+    {
+      "id": "ITP-L1-06-Q075",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Porcelain kiln thermometers [B] must be calibrated [C] careful against certified [D] platinum reference points.",
+      "options": [
+        "[A] Porcelain kiln thermometers",
+        "[B] must be calibrated",
+        "[C] careful against certified",
+        "[D] platinum reference points"
+      ],
+      "answer": "[C] careful against certified",
+      "acceptedAnswers": [
+        "[C] careful against certified"
+      ],
+      "explanation": "Memodifikasi kata kerja pasif 'be calibrated' memerlukan adverb 'carefully'.",
+      "rationaleSource": "ITP-MOD-23",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 75
+    },
+    {
+      "id": "ITP-L1-06-Q076",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Among all four acoustic baffles, [B] the perforated cedar panel [C] absorbed echoes most quietest [D] inside Hall B.",
+      "options": [
+        "[A] Among all four acoustic baffles,",
+        "[B] the perforated cedar panel",
+        "[C] absorbed echoes most quietest",
+        "[D] inside Hall B"
+      ],
+      "answer": "[C] absorbed echoes most quietest",
+      "acceptedAnswers": [
+        "[C] absorbed echoes most quietest"
+      ],
+      "explanation": "Bentuk ganda 'most quietest' salah -> 'most quietly'.",
+      "rationaleSource": "ITP-MOD-24",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 76
+    },
+    {
+      "id": "ITP-L1-06-Q077",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Submersible spotlights depend to [B] pressurized quartz glass [C] to withstand crushing depths [D] beneath ridges.",
+      "options": [
+        "[A] Submersible spotlights depend to",
+        "[B] pressurized quartz glass",
+        "[C] to withstand crushing depths",
+        "[D] beneath ridges"
+      ],
+      "answer": "[A] Submersible spotlights depend to",
+      "acceptedAnswers": [
+        "[A] Submersible spotlights depend to"
+      ],
+      "explanation": "Preposisi pasangan baku adalah 'depend on', bukan 'depend to'.",
+      "rationaleSource": "ITP-MOD-25",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 77
+    },
+    {
+      "id": "ITP-L1-06-Q078",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Graduate botanists often make [B] detailed pollen microscopy [C] before publishing regional [D] forest monographs.",
+      "options": [
+        "[A] Graduate botanists often make",
+        "[B] detailed pollen microscopy",
+        "[C] before publishing regional",
+        "[D] forest monographs"
+      ],
+      "answer": "[A] Graduate botanists often make",
+      "acceptedAnswers": [
+        "[A] Graduate botanists often make"
+      ],
+      "explanation": "Kolokasi kerja riset adalah 'do/conduct', bukan 'make'.",
+      "rationaleSource": "ITP-MOD-26",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 78
+    },
+    {
+      "id": "ITP-L1-06-Q079",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Once the harbor channel [B] opens Tuesday morning, [C] tugboats must return back [D] toward outer buoys.",
+      "options": [
+        "[A] Once the harbor channel",
+        "[B] opens Tuesday morning,",
+        "[C] tugboats must return back",
+        "[D] toward outer buoys"
+      ],
+      "answer": "[C] tugboats must return back",
+      "acceptedAnswers": [
+        "[C] tugboats must return back"
+      ],
+      "explanation": "'return back' bersifat redundan -> cukup 'return'.",
+      "rationaleSource": "ITP-MOD-27",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 79
+    },
+    {
+      "id": "ITP-L1-06-Q080",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] The insulated granite walls [B] proved enough dense [C] to block traffic rumble [D] beside reading desks.",
+      "options": [
+        "[A] The insulated granite walls",
+        "[B] proved enough dense",
+        "[C] to block traffic rumble",
+        "[D] beside reading desks"
+      ],
+      "answer": "[B] proved enough dense",
+      "acceptedAnswers": [
+        "[B] proved enough dense"
+      ],
+      "explanation": "Posisi 'enough' sesudah adjective -> 'dense enough'.",
+      "rationaleSource": "ITP-MOD-27",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 80
+    },
+    {
+      "id": "ITP-L1-06-Q081",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Archaeologists have meticulously [B] lain fragile glass bowls [C] across cushioned velvet trays [D] inside vault drawers.",
+      "options": [
+        "[A] Archaeologists have meticulously",
+        "[B] lain fragile glass bowls",
+        "[C] across cushioned velvet trays",
+        "[D] inside vault drawers"
+      ],
+      "answer": "[B] lain fragile glass bowls",
+      "acceptedAnswers": [
+        "[B] lain fragile glass bowls"
+      ],
+      "explanation": "Kata kerja transitif dengan objek ('fragile glass bowls') memakai past participle 'laid', bukan intransitif 'lain'.",
+      "rationaleSource": "ITP-MOD-29",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 81
+    },
+    {
+      "id": "ITP-L1-06-Q082",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Dr. Lin requested several [B] updated geological informations [C] prior to drafting [D] her field safety briefing.",
+      "options": [
+        "[A] Dr",
+        "[B] updated geological informations",
+        "[C] prior to drafting",
+        "[D] her field safety briefing"
+      ],
+      "answer": "[B] updated geological informations",
+      "acceptedAnswers": [
+        "[B] updated geological informations"
+      ],
+      "explanation": "'Information' adalah noncount singular -> tanpa akhiran -s ('information').",
+      "rationaleSource": "ITP-MOD-31",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 82
+    },
+    {
+      "id": "ITP-L1-06-Q083",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Three optical evaluation criterion [B] govern whether archived glass slides [C] enter the permanent [D] museum vault.",
+      "options": [
+        "[A] Three optical evaluation criterion",
+        "[B] govern whether archived glass slides",
+        "[C] enter the permanent",
+        "[D] museum vault"
+      ],
+      "answer": "[A] Three optical evaluation criterion",
+      "acceptedAnswers": [
+        "[A] Three optical evaluation criterion"
+      ],
+      "explanation": "Sesudah 'Three' wajib bentuk jamak tak beraturan 'criteria'.",
+      "rationaleSource": "ITP-MOD-32",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 83
+    },
+    {
+      "id": "ITP-L1-06-Q084",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Please forward your signed [B] lab waiver form to Professor Lee [C] and myself [D] before Tuesday noon.",
+      "options": [
+        "[A] Please forward your signed",
+        "[B] lab waiver form to Professor Lee",
+        "[C] and myself",
+        "[D] before Tuesday noon"
+      ],
+      "answer": "[C] and myself",
+      "acceptedAnswers": [
+        "[C] and myself"
+      ],
+      "explanation": "Objek preposisi 'to' tanpa kesamaan subjek memakai 'me', bukan 'myself'.",
+      "rationaleSource": "ITP-MOD-33",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 84
+    },
+    {
+      "id": "ITP-L1-06-Q085",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Coastline monitors have tracked [B] mangrove seedling survival [C] since volunteers plant [D] buffer rows in 2016.",
+      "options": [
+        "[A] Coastline monitors have tracked",
+        "[B] mangrove seedling survival",
+        "[C] since volunteers plant",
+        "[D] buffer rows in 2016"
+      ],
+      "answer": "[C] since volunteers plant",
+      "acceptedAnswers": [
+        "[C] since volunteers plant"
+      ],
+      "explanation": "Titik lampau spesifik sesudah 'since' wajib Simple Past ('planted').",
+      "rationaleSource": "ITP-MOD-34",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 85
+    },
+    {
+      "id": "ITP-L1-06-Q086",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Night-shift technicians did not [B] must reset manual switches [C] after automated circuit relays [D] took over.",
+      "options": [
+        "[A] Night-shift technicians did not",
+        "[B] must reset manual switches",
+        "[C] after automated circuit relays",
+        "[D] took over"
+      ],
+      "answer": "[B] must reset manual switches",
+      "acceptedAnswers": [
+        "[B] must reset manual switches"
+      ],
+      "explanation": "Auxiliary 'did not' tidak boleh mendahului modal murni 'must' -> 'did not have to reset'.",
+      "rationaleSource": "ITP-MOD-35",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 86
+    },
+    {
+      "id": "ITP-L1-06-Q087",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Alike dry desert basins, [B] high alpine plateaus lose soil heat [C] swiftly once afternoon [D] clouds clear.",
+      "options": [
+        "[A] Alike dry desert basins,",
+        "[B] high alpine plateaus lose soil heat",
+        "[C] swiftly once afternoon",
+        "[D] clouds clear"
+      ],
+      "answer": "[A] Alike dry desert basins,",
+      "acceptedAnswers": [
+        "[A] Alike dry desert basins,"
+      ],
+      "explanation": "'Alike' tidak dapat berdiri sebagai preposisi sebelum frasa nomina -> ganti 'Like'.",
+      "rationaleSource": "ITP-MOD-26",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 87
+    },
+    {
+      "id": "ITP-L1-06-Q088",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Between all five regional stations, [B] North Pier logged [C] the steadiest barometric trace [D] last autumn.",
+      "options": [
+        "[A] Between all five regional stations,",
+        "[B] North Pier logged",
+        "[C] the steadiest barometric trace",
+        "[D] last autumn"
+      ],
+      "answer": "[A] Between all five regional stations,",
+      "acceptedAnswers": [
+        "[A] Between all five regional stations,"
+      ],
+      "explanation": "Lebih dari dua kelompok memakai 'Among', bukan 'Between'.",
+      "rationaleSource": "ITP-MOD-25",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 88
+    },
+    {
+      "id": "ITP-L1-06-Q089",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Botanists separated [B] both endangered seedlings and [C] kept it safely inside [D] misted glass nurseries.",
+      "options": [
+        "[A] Botanists separated",
+        "[B] both endangered seedlings and",
+        "[C] kept it safely inside",
+        "[D] misted glass nurseries"
+      ],
+      "answer": "[C] kept it safely inside",
+      "acceptedAnswers": [
+        "[C] kept it safely inside"
+      ],
+      "explanation": "Rujukan jamak 'both endangered seedlings' menuntut pronoun objek 'them', bukan 'it'.",
+      "rationaleSource": "ITP-MOD-22",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 89
+    },
+    {
+      "id": "ITP-L1-06-Q090",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Seldom the desert observatory [B] suspends laser calibrations [C] during clear autumn nights [D] free of dust.",
+      "options": [
+        "[A] Seldom the desert observatory",
+        "[B] suspends laser calibrations",
+        "[C] during clear autumn nights",
+        "[D] free of dust"
+      ],
+      "answer": "[A] Seldom the desert observatory",
+      "acceptedAnswers": [
+        "[A] Seldom the desert observatory"
+      ],
+      "explanation": "Adverb pembuka negatif 'Seldom' memicu inversi auxiliary 'does' -> 'Seldom does the desert observatory suspend...'.",
+      "rationaleSource": "ITP-MOD-20",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 90
+    },
+    {
+      "id": "ITP-L1-06-Q091",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q1/10: What is the main idea of this passage?",
+      "options": [
+        "Coral islands reflect starlight bright enough to illuminate horizon lines.",
+        "Pacific wayfinders navigated accurately across open ocean using systematic star arcs and wave refraction.",
+        "European brass compasses replaced double-hulled canoes everywhere by 1400.",
+        "Overcast nights halted every ancient Polynesian sea voyage immediately."
+      ],
+      "answer": "Pacific wayfinders navigated accurately across open ocean using systematic star arcs and wave refraction.",
+      "acceptedAnswers": [
+        "Pacific wayfinders navigated accurately across open ocean using systematic star arcs and wave refraction."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 91
+    },
+    {
+      "id": "ITP-L1-06-Q092",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q2/10: Why do equatorial navigators switch between multiple rising stars during a night?",
+      "options": [
+        "Each equatorial star climbs rapidly away from the horizon reference belt.",
+        "Wind gusts extinguish faint starlight every two hours.",
+        "Stars revolve randomly southward across tropical oceans.",
+        "Double-hulled canoes block views of zenith constellations."
+      ],
+      "answer": "Each equatorial star climbs rapidly away from the horizon reference belt.",
+      "acceptedAnswers": [
+        "Each equatorial star climbs rapidly away from the horizon reference belt."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 92
+    },
+    {
+      "id": "ITP-L1-06-Q093",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q3/10: In the passage, the word 'successive' is closest in meaning to:",
+      "options": [
+        "stationary",
+        "accidental",
+        "broken",
+        "consecutive"
+      ],
+      "answer": "consecutive",
+      "acceptedAnswers": [
+        "consecutive"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 93
+    },
+    {
+      "id": "ITP-L1-06-Q094",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q4/10: How do coral atolls help navigators during cloudy weather?",
+      "options": [
+        "Reefs silence underwater fish sounds completely.",
+        "Atolls block wind gusts fifty kilometers upstream.",
+        "Atolls bend oncoming deep ocean swells into recognizable intersecting wave patterns.",
+        "Lagoon sands tint surrounding seawater bright emerald."
+      ],
+      "answer": "Atolls bend oncoming deep ocean swells into recognizable intersecting wave patterns.",
+      "acceptedAnswers": [
+        "Atolls bend oncoming deep ocean swells into recognizable intersecting wave patterns."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 94
+    },
+    {
+      "id": "ITP-L1-06-Q095",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q5/10: Where does the author explain how navigators measure bearings during daylight or cloud cover?",
+      "options": [
+        "Nowhere in the passage",
+        "Sentences 4 and 5 (hull swell reading)",
+        "Sentence 1 alone",
+        "Only the definition of European compasses"
+      ],
+      "answer": "Sentences 4 and 5 (hull swell reading)",
+      "acceptedAnswers": [
+        "Sentences 4 and 5 (hull swell reading)"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 95
+    },
+    {
+      "id": "ITP-L1-06-Q096",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q6/10: The pronoun 'it' does not appear, whereas 'they' in implied navigators—which phrase defines 'star compasses'?",
+      "options": [
+        "Mental maps organizing horizon rising and setting points of over a hundred stars",
+        "Brass needles sealed inside mahogany housings",
+        "Printed paper almanacs carried inside hulls",
+        "Wooden paddles carved to match star shapes"
+      ],
+      "answer": "Mental maps organizing horizon rising and setting points of over a hundred stars",
+      "acceptedAnswers": [
+        "Mental maps organizing horizon rising and setting points of over a hundred stars"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 96
+    },
+    {
+      "id": "ITP-L1-06-Q097",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q7/10: Which detail is NOT mentioned in the passage?",
+      "options": [
+        "Master navigators trained for decades.",
+        "Star arcs rise steeply near the equator.",
+        "Refracted swells reveal islands beyond visual horizon.",
+        "Polynesian canoes carried magnetized iron needles inside clay bowls."
+      ],
+      "answer": "Polynesian canoes carried magnetized iron needles inside clay bowls.",
+      "acceptedAnswers": [
+        "Polynesian canoes carried magnetized iron needles inside clay bowls."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 97
+    },
+    {
+      "id": "ITP-L1-06-Q098",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q8/10: The word 'legible' in the final sentence is closest in meaning to:",
+      "options": [
+        "hazardous",
+        "hidden",
+        "readable",
+        "frozen"
+      ],
+      "answer": "readable",
+      "acceptedAnswers": [
+        "readable"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 98
+    },
+    {
+      "id": "ITP-L1-06-Q099",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q9/10: It can be inferred from the passage that Pacific wayfinding:",
+      "options": [
+        "avoided nocturnal sailing altogether.",
+        "relied on rigorous empirical observation passed across generations.",
+        "depended purely on lucky drift toward windward reefs.",
+        "worked exclusively within sight of volcanic peaks."
+      ],
+      "answer": "relied on rigorous empirical observation passed across generations.",
+      "acceptedAnswers": [
+        "relied on rigorous empirical observation passed across generations."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 99
+    },
+    {
+      "id": "ITP-L1-06-Q100",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 1 ('Polynesian Star Paths and Swell Reading') — Q10/10: What contrasts ancient Pacific voyages with European crossings in Sentence 1?",
+      "options": [
+        "Absence of metallic magnetic instruments aboard Pacific canoes",
+        "Use of steel steam engines on island ferries",
+        "Larger passenger capacities on river barges",
+        "Shorter daylight hours in high latitudes"
+      ],
+      "answer": "Absence of metallic magnetic instruments aboard Pacific canoes",
+      "acceptedAnswers": [
+        "Absence of metallic magnetic instruments aboard Pacific canoes"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-05",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P1",
+      "audioAssetId": null,
+      "sortIndex": 100
+    },
+    {
+      "id": "ITP-L1-06-Q101",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q1/10: What primary topic does the passage examine?",
+      "options": [
+        "How clay bricks crack rapidly under winter freezing cycles.",
+        "Commercial manufacturing quotas for rooftop electrical chillers.",
+        "History of iron aqueduct pipelines beneath coastal Rome.",
+        "Passive thermal and evaporative cooling strategies in desert windcatcher architecture."
+      ],
+      "answer": "Passive thermal and evaporative cooling strategies in desert windcatcher architecture.",
+      "acceptedAnswers": [
+        "Passive thermal and evaporative cooling strategies in desert windcatcher architecture."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 101
+    },
+    {
+      "id": "ITP-L1-06-Q102",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q2/10: According to paragraph text, what property helps thick adobe walls stabilize indoor afternoon comfort?",
+      "options": [
+        "Pressurized brine pipes coiled inside roofs",
+        "Transparent glass corners reflecting sky glare",
+        "High thermal inertia delaying daytime heat penetration",
+        "Mirror-like aluminum coatings blocking street winds"
+      ],
+      "answer": "High thermal inertia delaying daytime heat penetration",
+      "acceptedAnswers": [
+        "High thermal inertia delaying daytime heat penetration"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 102
+    },
+    {
+      "id": "ITP-L1-06-Q103",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q3/10: Why are windcatcher shafts built high above courtyard rooftops?",
+      "options": [
+        "To shade neighboring market umbrellas",
+        "To capture cleaner, stronger upper breezes above dusty ground alleys",
+        "To collect winter rainwater runoff for farming",
+        "To anchor wireless city telegraph cables"
+      ],
+      "answer": "To capture cleaner, stronger upper breezes above dusty ground alleys",
+      "acceptedAnswers": [
+        "To capture cleaner, stronger upper breezes above dusty ground alleys"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-05",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 103
+    },
+    {
+      "id": "ITP-L1-06-Q104",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q4/10: The word 'vernacular' in the final sentence most closely means:",
+      "options": [
+        "locally evolved traditional",
+        "expensive imported",
+        "temporary wooden",
+        "digitally automated"
+      ],
+      "answer": "locally evolved traditional",
+      "acceptedAnswers": [
+        "locally evolved traditional"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 104
+    },
+    {
+      "id": "ITP-L1-06-Q105",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q5/10: Which mechanism directly cools descending tower air before it enters sitting rooms?",
+      "options": [
+        "Ice blocks trucked weekly from mountain glaciers",
+        "Solar-heated sand pits under bedrooms",
+        "Sulfur burners mounted inside brick chimneys",
+        "Water evaporation absorbing latent heat inside courtyards"
+      ],
+      "answer": "Water evaporation absorbing latent heat inside courtyards",
+      "acceptedAnswers": [
+        "Water evaporation absorbing latent heat inside courtyards"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 105
+    },
+    {
+      "id": "ITP-L1-06-Q106",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q6/10: All of the following are mentioned EXCEPT:",
+      "options": [
+        "Upper air funnels downward across damp jars or basins.",
+        "Modern architects study passive towers to curb peak cooling demand.",
+        "Windcatchers require constant diesel backup generators.",
+        "Adobe masonry absorbs solar heat slowly."
+      ],
+      "answer": "Windcatchers require constant diesel backup generators.",
+      "acceptedAnswers": [
+        "Windcatchers require constant diesel backup generators."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 106
+    },
+    {
+      "id": "ITP-L1-06-Q107",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q7/10: The word 'brisk' in Sentence 3 is closest in meaning to:",
+      "options": [
+        "deafening",
+        "lively and cool",
+        "stagnant",
+        "corrosive"
+      ],
+      "answer": "lively and cool",
+      "acceptedAnswers": [
+        "lively and cool"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 107
+    },
+    {
+      "id": "ITP-L1-06-Q108",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q8/10: What can be inferred about peak urban electricity demand in arid regions?",
+      "options": [
+        "Integrating passive thermal design could reduce reliance on mechanical cooling.",
+        "Mud-brick walls increase midday air-conditioner loads.",
+        "Windcatchers work solely in foggy rainy climates.",
+        "Courtyard ponds double residential electricity bills."
+      ],
+      "answer": "Integrating passive thermal design could reduce reliance on mechanical cooling.",
+      "acceptedAnswers": [
+        "Integrating passive thermal design could reduce reliance on mechanical cooling."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 108
+    },
+    {
+      "id": "ITP-L1-06-Q109",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q9/10: In Sentence 2, the word 'it' refers to:",
+      "options": [
+        "sun-dried adobe's thermal mass absorbing heat",
+        "cool night air",
+        "lime quarries",
+        "interior space / stored heat in 'high thermal inertia...'"
+      ],
+      "answer": "interior space / stored heat in 'high thermal inertia...'",
+      "acceptedAnswers": [
+        "interior space / stored heat in 'high thermal inertia...'"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-05",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 109
+    },
+    {
+      "id": "ITP-L1-06-Q110",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 2 ('Earth-Brick Windcatchers in Arid Cities') — Q10/10: Which sentence discusses modern architectural interest in passive cooling towers?",
+      "options": [
+        "Sentence 3 only",
+        "None of the sentences",
+        "Sentence 5",
+        "Sentence 1 only"
+      ],
+      "answer": "Sentence 5",
+      "acceptedAnswers": [
+        "Sentence 5"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P2",
+      "audioAssetId": null,
+      "sortIndex": 110
+    },
+    {
+      "id": "ITP-L1-06-Q111",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q1/10: What is the main focus of this passage?",
+      "options": [
+        "Architectural wood grain patterns inside fir logs.",
+        "The symbiotic nutrient and carbon exchange between tree roots and underground fungi.",
+        "Why overstory maples shed bark early during dry summers.",
+        "How synthetic nitrogen fertilizers sterilize clay farmland."
+      ],
+      "answer": "The symbiotic nutrient and carbon exchange between tree roots and underground fungi.",
+      "acceptedAnswers": [
+        "The symbiotic nutrient and carbon exchange between tree roots and underground fungi."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-05",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 111
+    },
+    {
+      "id": "ITP-L1-06-Q112",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q2/10: How do fungal hyphae help trees access limited soil minerals?",
+      "options": [
+        "Fine microscopic threads penetrate tiny pores inaccessible to thicker roots.",
+        "Fungi freeze topsoil water around deep taproots.",
+        "Threads drill directly into solid limestone aquifers.",
+        "Mushrooms attract pollinating beetles onto trunks."
+      ],
+      "answer": "Fine microscopic threads penetrate tiny pores inaccessible to thicker roots.",
+      "acceptedAnswers": [
+        "Fine microscopic threads penetrate tiny pores inaccessible to thicker roots."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 112
+    },
+    {
+      "id": "ITP-L1-06-Q113",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q3/10: What do canopy trees provide to fungal partners in return?",
+      "options": [
+        "Compressed leaf litter shields against winter snow",
+        "Metallic iron ions pulled from tree bark",
+        "Acoustic vibrations deterring tunneling rodents",
+        "Sugars produced through sunlight photosynthesis"
+      ],
+      "answer": "Sugars produced through sunlight photosynthesis",
+      "acceptedAnswers": [
+        "Sugars produced through sunlight photosynthesis"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 113
+    },
+    {
+      "id": "ITP-L1-06-Q114",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q4/10: The word 'surplus' in Sentence 3 is closest in meaning to:",
+      "options": [
+        "contaminated",
+        "frozen",
+        "excess",
+        "scarce"
+      ],
+      "answer": "excess",
+      "acceptedAnswers": [
+        "excess"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 114
+    },
+    {
+      "id": "ITP-L1-06-Q115",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q5/10: What did harmless carbon isotope tracing reveal about mature forest trees?",
+      "options": [
+        "Saplings refuse mineral nitrogen until autumn.",
+        "Overstory trees can channel modest sugars toward shaded young saplings.",
+        "Old maples absorb soil sugars backward into bark.",
+        "Isotopes kill symbiotic fungal hyphae within days."
+      ],
+      "answer": "Overstory trees can channel modest sugars toward shaded young saplings.",
+      "acceptedAnswers": [
+        "Overstory trees can channel modest sugars toward shaded young saplings."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 115
+    },
+    {
+      "id": "ITP-L1-06-Q116",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q6/10: What cautionary note do ecologists express in the final sentence?",
+      "options": [
+        "Scientists avoid describing trees as possessing human-like conscious intent.",
+        "Fungi prevent selective tree harvesting altogether.",
+        "Undisturbed forest soils block sapling sprouting.",
+        "Carbon isotopes remain radioactive for millennia."
+      ],
+      "answer": "Scientists avoid describing trees as possessing human-like conscious intent.",
+      "acceptedAnswers": [
+        "Scientists avoid describing trees as possessing human-like conscious intent."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 116
+    },
+    {
+      "id": "ITP-L1-06-Q117",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q7/10: The word 'intricate' in Sentence 1 most nearly means:",
+      "options": [
+        "shallow",
+        "audible",
+        "artificial",
+        "complex and finely woven"
+      ],
+      "answer": "complex and finely woven",
+      "acceptedAnswers": [
+        "complex and finely woven"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 117
+    },
+    {
+      "id": "ITP-L1-06-Q118",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q8/10: Which detail is NOT stated in the passage?",
+      "options": [
+        "Symbiotic exchange trades minerals for sugars.",
+        "Protecting fungal soil mats helps logged woodlands recover faster.",
+        "Tree roots rely solely on broad leaves to absorb soil phosphorus.",
+        "Hyphae expand absorptive root reach."
+      ],
+      "answer": "Tree roots rely solely on broad leaves to absorb soil phosphorus.",
+      "acceptedAnswers": [
+        "Tree roots rely solely on broad leaves to absorb soil phosphorus."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 118
+    },
+    {
+      "id": "ITP-L1-06-Q119",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q9/10: What practical forestry implication follows from the final sentence?",
+      "options": [
+        "Woodland litter should be burned before replanting.",
+        "Minimizing severe soil disturbance aids post-harvest forest regrowth.",
+        "Clearing away soil fungi speeds timber growth threefold.",
+        "Shaded saplings always die without synthetic spray."
+      ],
+      "answer": "Minimizing severe soil disturbance aids post-harvest forest regrowth.",
+      "acceptedAnswers": [
+        "Minimizing severe soil disturbance aids post-harvest forest regrowth."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 119
+    },
+    {
+      "id": "ITP-L1-06-Q120",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 3 ('Mycorrhizal Fungal Networks in Temperate Forests') — Q10/10: Where does the author explain the laboratory evidence supporting sugar movement between trees?",
+      "options": [
+        "Sentence 4 (isotope tracer experiments)",
+        "Sentence 1",
+        "Sentence 2",
+        "Sentence 5 alone"
+      ],
+      "answer": "Sentence 4 (isotope tracer experiments)",
+      "acceptedAnswers": [
+        "Sentence 4 (isotope tracer experiments)"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P3",
+      "audioAssetId": null,
+      "sortIndex": 120
+    },
+    {
+      "id": "ITP-L1-06-Q121",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q1/10: What is the central subject of the passage?",
+      "options": [
+        "How pocket-watch jewel bearings reduced mechanical friction cleanly.",
+        "Why telegraph operators refused evening shifts before 1890.",
+        "Architectural differences between Boston and Buffalo brick stations.",
+        "Why expanding rail networks prompted the shift from local solar clocks to standardized time zones."
+      ],
+      "answer": "Why expanding rail networks prompted the shift from local solar clocks to standardized time zones.",
+      "acceptedAnswers": [
+        "Why expanding rail networks prompted the shift from local solar clocks to standardized time zones."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 121
+    },
+    {
+      "id": "ITP-L1-06-Q122",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q2/10: Why did eleven-minute clock differences pose little trouble during stagecoach travel?",
+      "options": [
+        "Drivers refused to carry watches on dusty highways.",
+        "Boston and New York shared identical solar noon.",
+        "Horse-drawn travel moved slowly enough that small local offsets rarely affected schedules.",
+        "Every stagecoach carried synchronized telegraph receivers."
+      ],
+      "answer": "Horse-drawn travel moved slowly enough that small local offsets rarely affected schedules.",
+      "acceptedAnswers": [
+        "Horse-drawn travel moved slowly enough that small local offsets rarely affected schedules."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 122
+    },
+    {
+      "id": "ITP-L1-06-Q123",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q3/10: What geometric rule anchored the 1883 hourly North American time zones?",
+      "options": [
+        "Distances measured in stagecoach axles",
+        "Boundaries spaced every fifteen degrees of Earth longitude",
+        "Every municipal river bend resetting minutes to zero",
+        "Alternating winter and spring harbor tides"
+      ],
+      "answer": "Boundaries spaced every fifteen degrees of Earth longitude",
+      "acceptedAnswers": [
+        "Boundaries spaced every fifteen degrees of Earth longitude"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 123
+    },
+    {
+      "id": "ITP-L1-06-Q124",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q4/10: The word 'compelling' in Sentence 4 is closest in meaning to:",
+      "options": [
+        "pressuring into adoption",
+        "forbidding quietly",
+        "measuring by weight",
+        "splitting apart"
+      ],
+      "answer": "pressuring into adoption",
+      "acceptedAnswers": [
+        "pressuring into adoption"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 124
+    },
+    {
+      "id": "ITP-L1-06-Q125",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q5/10: All of the following were consequences of uniform railway time EXCEPT:",
+      "options": [
+        "Telegraphic dispatches gained synchronized timestamps.",
+        "Factory shifts standardized around track clocks.",
+        "Single-track train dispatching became safer.",
+        "Horse-drawn stagecoach routes expanded tenfold nationwide."
+      ],
+      "answer": "Horse-drawn stagecoach routes expanded tenfold nationwide.",
+      "acceptedAnswers": [
+        "Horse-drawn stagecoach routes expanded tenfold nationwide."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 125
+    },
+    {
+      "id": "ITP-L1-06-Q126",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q6/10: The word 'offset' isn't used, whereas 'synchronizing' / 'dispatches'—what caused dispatch hazards on single-track rail lines?",
+      "options": [
+        "Excess snow burying longitude posts",
+        "Pocket watches rusting in harbor mist",
+        "Train crews working from conflicting local town solar clocks",
+        "Melting copper rails inside summer canyons"
+      ],
+      "answer": "Train crews working from conflicting local town solar clocks",
+      "acceptedAnswers": [
+        "Train crews working from conflicting local town solar clocks"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-05",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 126
+    },
+    {
+      "id": "ITP-L1-06-Q127",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q7/10: It can be inferred that prior to 1883:",
+      "options": [
+        "Every American factory followed Boston time.",
+        "Two towns fifty kilometers west or east routinely set noon several minutes apart.",
+        "International hourly time zones already governed Atlantic ships.",
+        "Municipal leaders banned pocket watches on trains."
+      ],
+      "answer": "Two towns fifty kilometers west or east routinely set noon several minutes apart.",
+      "acceptedAnswers": [
+        "Two towns fifty kilometers west or east routinely set noon several minutes apart."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 127
+    },
+    {
+      "id": "ITP-L1-06-Q128",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q8/10: The word 'distinct' in Sentence 1 most nearly means:",
+      "options": [
+        "separate and individual",
+        "dimly lit",
+        "broken",
+        "identical"
+      ],
+      "answer": "separate and individual",
+      "acceptedAnswers": [
+        "separate and individual"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 128
+    },
+    {
+      "id": "ITP-L1-06-Q129",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q9/10: Where does the author list non-rail domains transformed by standardized time?",
+      "options": [
+        "Sentence 1",
+        "Sentence 2",
+        "Sentence 3",
+        "Sentence 5"
+      ],
+      "answer": "Sentence 5",
+      "acceptedAnswers": [
+        "Sentence 5"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 129
+    },
+    {
+      "id": "ITP-L1-06-Q130",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 4 ('Standardization of Nineteenth-Century Timekeeping') — Q10/10: What best characterizes the author's presentation throughout the passage?",
+      "options": [
+        "Technical watch-repair tutorial",
+        "Argument opposing modern time zones",
+        "Historical cause-and-effect explanation",
+        "Humorous personal anecdote"
+      ],
+      "answer": "Historical cause-and-effect explanation",
+      "acceptedAnswers": [
+        "Historical cause-and-effect explanation"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-05",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P4",
+      "audioAssetId": null,
+      "sortIndex": 130
+    },
+    {
+      "id": "ITP-L1-06-Q131",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q1/10: What is the main topic of this passage?",
+      "options": [
+        "How deep-sea submarines avoid tropical lagoons.",
+        "How natural underwater soundscapes guide juvenile reef organisms back to healthy coral habitats.",
+        "Why snapping shrimp hunt nocturnal urchins near sandy flats.",
+        "Acoustic insulation formulas for aluminum hydrophone tubes."
+      ],
+      "answer": "How natural underwater soundscapes guide juvenile reef organisms back to healthy coral habitats.",
+      "acceptedAnswers": [
+        "How natural underwater soundscapes guide juvenile reef organisms back to healthy coral habitats."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 131
+    },
+    {
+      "id": "ITP-L1-06-Q132",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q2/10: Why do drifting fish and coral larvae depend on reef sound?",
+      "options": [
+        "Biological crackles serve as long-range directional cues toward shelter.",
+        "Loud shrimp clicks push waves swiftly toward open sea.",
+        "Sunlight never reaches shallow sandy flats.",
+        "Predators flee wherever underwater sounds echo."
+      ],
+      "answer": "Biological crackles serve as long-range directional cues toward shelter.",
+      "acceptedAnswers": [
+        "Biological crackles serve as long-range directional cues toward shelter."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 132
+    },
+    {
+      "id": "ITP-L1-06-Q133",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q3/10: What happens acoustically when severe heat bleaching degrades a reef?",
+      "options": [
+        "Coral rubble begins crackling twice as loudly.",
+        "Hydrophones melt within lukewarm tropical lagoons.",
+        "Larvae swim toward silent flats preferentially.",
+        "Resident marine life dwindles and the acoustic chorus grows quiet."
+      ],
+      "answer": "Resident marine life dwindles and the acoustic chorus grows quiet.",
+      "acceptedAnswers": [
+        "Resident marine life dwindles and the acoustic chorus grows quiet."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 133
+    },
+    {
+      "id": "ITP-L1-06-Q134",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q4/10: The word 'allure' in Sentence 4 is closest in meaning to:",
+      "options": [
+        "toxicity",
+        "altitude",
+        "attraction",
+        "weight"
+      ],
+      "answer": "attraction",
+      "acceptedAnswers": [
+        "attraction"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 134
+    },
+    {
+      "id": "ITP-L1-06-Q135",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q5/10: What outcome occurred during acoustic playback experiments on damaged rubble?",
+      "options": [
+        "Snapping shrimp stopped clicking near speakers.",
+        "Juvenile fish arrival rates doubled inside one lunar cycle.",
+        "Adult whales abandoned nearby channels immediately.",
+        "Bleached corals regained pigments overnight."
+      ],
+      "answer": "Juvenile fish arrival rates doubled inside one lunar cycle.",
+      "acceptedAnswers": [
+        "Juvenile fish arrival rates doubled inside one lunar cycle."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 135
+    },
+    {
+      "id": "ITP-L1-06-Q136",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q6/10: The word 'barren' in Sentence 3 most nearly means:",
+      "options": [
+        "empty of thriving life",
+        "crowded",
+        "noisy",
+        "frozen"
+      ],
+      "answer": "empty of thriving life",
+      "acceptedAnswers": [
+        "empty of thriving life"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-30",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 136
+    },
+    {
+      "id": "ITP-L1-06-Q137",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q7/10: All of the following are true according to the passage EXCEPT:",
+      "options": [
+        "Snapping shrimp and damselfish contribute to reef noise.",
+        "Reef sounds travel kilometers offshore.",
+        "Sound playback can assist early fish recruitment.",
+        "Coral reefs generate almost no measurable sound underwater."
+      ],
+      "answer": "Coral reefs generate almost no measurable sound underwater.",
+      "acceptedAnswers": [
+        "Coral reefs generate almost no measurable sound underwater."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 137
+    },
+    {
+      "id": "ITP-L1-06-Q138",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q8/10: Which organisms actively generate the reef chorus mentioned in Sentence 1?",
+      "options": [
+        "Deep-water sharks and polar seals",
+        "Tidal turbines and harbor ferries",
+        "Snapping shrimp, grunting fish, and grazing sea urchins",
+        "Giant kelp blades and drifting jellyfish"
+      ],
+      "answer": "Snapping shrimp, grunting fish, and grazing sea urchins",
+      "acceptedAnswers": [
+        "Snapping shrimp, grunting fish, and grazing sea urchins"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-05",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 138
+    },
+    {
+      "id": "ITP-L1-06-Q139",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q9/10: What conservation application is supported by Sentence 5?",
+      "options": [
+        "Fishing boats should anchor only near noisy shrimp beds.",
+        "Acoustic enrichment alongside habitat care may speed damaged-reef repopulation.",
+        "Hydrophones alone rebuild concrete breakwater walls.",
+        "Silencing reefs preserves juvenile coral colonies."
+      ],
+      "answer": "Acoustic enrichment alongside habitat care may speed damaged-reef repopulation.",
+      "acceptedAnswers": [
+        "Acoustic enrichment alongside habitat care may speed damaged-reef repopulation."
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 139
+    },
+    {
+      "id": "ITP-L1-06-Q140",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "Pack 6 Passage 5 ('Acoustic Ecology of Shallow Coral Reefs') — Q10/10: Where does the author contrast thriving reefs with open sandy flats for drifting larvae?",
+      "options": [
+        "Sentence 3",
+        "Sentence 1",
+        "Sentence 2",
+        "Sentence 4"
+      ],
+      "answer": "Sentence 3",
+      "acceptedAnswers": [
+        "Sentence 3"
+      ],
+      "explanation": "Periksa gagasan utama, detail bacaan, dan kosakata dalam konteks.",
+      "rationaleSource": "ITP-MOD-28",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP06-P5",
+      "audioAssetId": null,
+      "sortIndex": 140
+    }
+  ],
+  "checksum": "58237c7a5967190df157e5fbc26b63ef4dacb9426caa052dcd51959494492cd3"
+}

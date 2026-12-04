@@ -122,7 +122,12 @@ class ResultsViewModel @Inject constructor(
             val evals = sessionDao.getEvaluationsForSession(sessionId)
             val overall = if (objTotal > 0) scoreEstimator.estimate(examId, objCorrect, objTotal, objSkipped) else null
             val settings = preferences.settingsFlow.first()
-            val itpReport = if (examId == ExamId.ITP_L1) {
+            val itpLevel = when (examId) {
+                ExamId.ITP_L1 -> com.englishprep.ai.scoring.ItpLevel.LEVEL_1
+                ExamId.ITP_L2 -> com.englishprep.ai.scoring.ItpLevel.LEVEL_2
+                else -> null
+            }
+            val itpReport = if (itpLevel != null) {
                 fun toRawInput(sec: ExamSection, itpType: ItpSectionType): ItpSectionRawInput? {
                     val t = itpRawBySection[sec] ?: return null
                     if (t.first + t.second + t.third <= 0) return null
@@ -133,6 +138,7 @@ class ResultsViewModel @Inject constructor(
                     structure = toRawInput(ExamSection.STRUCTURE, ItpSectionType.STRUCTURE),
                     reading = toRawInput(ExamSection.READING, ItpSectionType.READING),
                     targetScore = settings.itpTargetScore,
+                    level = itpLevel,
                 )
             } else null
             val itpPresetLabel = if (itpReport != null) {

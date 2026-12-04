@@ -361,3 +361,14 @@ data class ImportJobEntity(
     val createdAt: Long,
     val completedAt: Long?,
 )
+
+@Entity(tableName = "vocab_reviews")
+data class VocabReviewEntity(
+    @PrimaryKey val entryId: String,
+    val intervalDays: Int,
+    val easeFactor: Double,
+    val repetitions: Int,
+    val lapses: Int,
+    val lastReviewedAt: Long,
+    val nextReviewAt: Long,
+)

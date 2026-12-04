@@ -57,6 +57,7 @@ import com.englishprep.ai.ui.feature.profile.ModelManagerRoute
 import com.englishprep.ai.ui.feature.profile.ProfileRoute
 import com.englishprep.ai.ui.feature.progress.ProgressRoute
 import com.englishprep.ai.ui.feature.results.ResultsRoute
+import com.englishprep.ai.ui.feature.vocab.VocabFlashcardRoute
 import com.englishprep.ai.ui.navigation.AppRoute
 import com.englishprep.ai.ui.navigation.TopLevelDestination
 import com.englishprep.ai.ui.theme.EnglishPrepTheme
@@ -211,12 +212,14 @@ fun EnglishPrepRootApp() {
                             onOpenPractice = { navigateToTopLevel(TopLevelDestination.PRACTICE) },
                             onOpenChat = { navController.navigate(AppRoute.Chat(null)) },
                             onOpenProfileAi = { navController.navigate(AppRoute.ModelManager) },
+                            onOpenVocab = { navController.navigate(AppRoute.VocabFlashcards) },
                         )
                     }
                     composable<AppRoute.Learn> {
                         LearnRoute(
                             onOpenModule = { mid -> navController.navigate(AppRoute.ModuleDetail(mid)) },
                             onAskTutor = { srcId -> navController.navigate(AppRoute.Chat(srcId)) },
+                            onOpenVocab = { navController.navigate(AppRoute.VocabFlashcards) },
                         )
                     }
                     composable<AppRoute.ModuleDetail> {
@@ -263,6 +266,7 @@ fun EnglishPrepRootApp() {
                             onOpenResults = { sid -> navController.navigate(AppRoute.Results(sid)) },
                             onOpenModule = { mid -> navController.navigate(AppRoute.ModuleDetail(mid)) },
                             onOpenPractice = { navigateToTopLevel(TopLevelDestination.PRACTICE) },
+                            onOpenRetrySession = { sid -> navController.navigate(AppRoute.Exam(sid)) },
                         )
                     }
                     composable<AppRoute.Profile> {
@@ -272,6 +276,11 @@ fun EnglishPrepRootApp() {
                     }
                     composable<AppRoute.ModelManager> {
                         ModelManagerRoute(
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable<AppRoute.VocabFlashcards> {
+                        VocabFlashcardRoute(
                             onBack = { navController.popBackStack() },
                         )
                     }

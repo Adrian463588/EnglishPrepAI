@@ -28,6 +28,7 @@ local-signing/
 
 # Copyrighted third-party reference PDFs stay local-only per AGENTS.md Rule 8
 material_bank/official_reference_pdfs/*.pdf
+material_bank/TOEFLITP/
 
 # Local TTS synthesis cache
 tools/.tts_cache/

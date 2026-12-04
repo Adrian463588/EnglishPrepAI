@@ -33,7 +33,10 @@ object DatabaseModule {
             context,
             EnglishPrepDatabase::class.java,
             "english_prep.db",
-        ).addMigrations(EnglishPrepDatabase.MIGRATION_1_2).build()
+        ).addMigrations(
+            EnglishPrepDatabase.MIGRATION_1_2,
+            EnglishPrepDatabase.MIGRATION_2_3,
+        ).build()
 
     @Provides
     fun provideCatalogDao(db: EnglishPrepDatabase): CatalogDao = db.catalogDao()

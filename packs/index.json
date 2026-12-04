@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-16",
-  "totalPacks": 15,
+  "generatedAt": "2026-12-04",
+  "totalPacks": 18,
   "packs": [
     {
       "packId": "ITP-L1-01",
@@ -87,6 +87,40 @@
       "fileName": "ITP-L1-05.json",
       "checksum": "d75adf0a913fc753cc6879a8002aff44c88fb1af73831eab1f887bfbab3909db",
       "audioBytes": 5684788
+    },
+    {
+      "packId": "ITP-L1-06",
+      "exam": "ITP_L1",
+      "edition": "2026.2",
+      "title": "ITP Paket 6 — Comprehensive 677 Mastery Simulation",
+      "theme": "Full 140-item mastery form synthesizing all 19 Structure patterns, Word Forms, Idioms, Reading tactics, and acoustic/science passages.",
+      "status": "READY",
+      "blueprintCount": 140,
+      "availableCount": 140,
+      "durationMinutes": 115,
+      "blueprintDurationMinutes": 115,
+      "license": "Original",
+      "provenance": "EnglishPrepAI-Original-2026",
+      "fileName": "ITP-L1-06.json",
+      "checksum": "58237c7a5967190df157e5fbc26b63ef4dacb9426caa052dcd51959494492cd3",
+      "audioBytes": 4758580
+    },
+    {
+      "packId": "ITP-L2-01",
+      "exam": "ITP_L2",
+      "edition": "2026.2",
+      "title": "ITP Level 2 Paket 1 — Core Academic Foundations",
+      "theme": "Full 95-item / 70-min TOEFL ITP Level 2 simulation (30 Listening, 25 Structure/WE, 40 Reading & Vocabulary).",
+      "status": "READY",
+      "blueprintCount": 95,
+      "availableCount": 95,
+      "durationMinutes": 70,
+      "blueprintDurationMinutes": 70,
+      "license": "Original",
+      "provenance": "EnglishPrepAI-Original-2026",
+      "fileName": "ITP-L2-01.json",
+      "checksum": "b7da80ee638622ba267b274956b767df854c56efe2718b80dd760dac60e6b151",
+      "audioBytes": 2437612
     },
     {
       "packId": "IBT26-01",
@@ -257,6 +291,23 @@
       "fileName": "IELTS-A-05.json",
       "checksum": "8e9ce78866e4b6b71707b87ebce6395271fa4e6ea15972adbaa629b84f8acfcc",
       "audioBytes": 2551204
+    },
+    {
+      "packId": "IELTS-G-01",
+      "exam": "IELTS_GENERAL",
+      "edition": "2026.2",
+      "title": "IELTS General Training Paket 1 — Civic Life & Workplace Communication",
+      "theme": "Full 85-item / 165-min IELTS General Training simulation (Community Hall, Trail Orientation, Workplace Ergonomics, Seed Libraries, Safety Letter & Workweek Essay).",
+      "status": "READY",
+      "blueprintCount": 85,
+      "availableCount": 85,
+      "durationMinutes": 165,
+      "blueprintDurationMinutes": 165,
+      "license": "Original",
+      "provenance": "EnglishPrepAI-Original-2026",
+      "fileName": "IELTS-G-01.json",
+      "checksum": "5be557d47dd935f96126bdb6b511cbfada74e9153dde7c43a24e239d2cdc0487",
+      "audioBytes": 1589096
     }
   ]
 }

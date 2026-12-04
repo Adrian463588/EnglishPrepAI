@@ -34,6 +34,7 @@ interface ExamCatalogRepository {
     suspend fun loadQuestionsByIds(questionIds: List<String>): PackPlayBundle?
     suspend fun searchLocalCurriculum(examId: ExamId?, query: String, limit: Int = 5): List<RagSnippet>
     suspend fun getMaterialBankEntries(examId: ExamId? = null): List<MaterialBankEntry> = emptyList()
+    suspend fun loadVocabBank(): List<com.englishprep.ai.domain.models.VocabEntry> = emptyList()
 }
 
 interface SessionProgressRepository {
@@ -92,6 +93,13 @@ interface SessionProgressRepository {
     suspend fun getLatestRecordingTranscript(sessionId: String, questionId: String): Pair<String, String?>?
     suspend fun getStrictAudioPlays(sessionId: String): List<String>
     suspend fun tryStartStrictAudio(sessionId: String, assetId: String): Boolean
+    fun observeVocabReviews(): Flow<List<com.englishprep.ai.data.room.VocabReviewEntity>> = kotlinx.coroutines.flow.flowOf(emptyList())
+    suspend fun recordVocabReview(
+        entryId: String,
+        rating: com.englishprep.ai.domain.learning.ReviewRating,
+        nowMs: Long = System.currentTimeMillis(),
+    ) {}
+    suspend fun getRecentWrongQuestionIds(examId: ExamId, limit: Int = 8): List<String> = emptyList()
     suspend fun exportBackupJson(): String
     suspend fun restoreBackupJson(jsonText: String): Result<Int>
     suspend fun clearAllUserData()

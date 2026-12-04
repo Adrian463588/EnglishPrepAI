@@ -198,6 +198,26 @@ class ExamCatalogRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun loadVocabBank(): List<com.englishprep.ai.domain.models.VocabEntry> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val raw = appContext.assets.open("curriculum/vocab_bank.json").bufferedReader().use { it.readText() }
+                json.decodeFromString<com.englishprep.ai.data.room.VocabBankRootDto>(raw).entries.map { dto ->
+                    com.englishprep.ai.domain.models.VocabEntry(
+                        id = dto.id,
+                        category = com.englishprep.ai.domain.models.VocabCategory.valueOf(dto.category),
+                        term = dto.term,
+                        ipa = dto.ipa,
+                        indonesian = dto.indonesian,
+                        definition = dto.definition,
+                        example = dto.example,
+                        extraForms = dto.extraForms,
+                        examScope = dto.examScope,
+                    )
+                }
+            }.getOrDefault(emptyList())
+        }
+
     private fun toDomainModule(m: CourseModuleEntity): CourseModuleItem {
         val drills = runCatching {
             json.decodeFromString<List<CurriculumDrillDto>>(m.drillsJson)

@@ -221,7 +221,7 @@ class RubricFeedbackAnalyzer @Inject constructor() {
             } else {
                 appendLine("• Panjang kata sudah memenuhi target minimal latihan.")
             }
-            if (examId == ExamId.IELTS_ACADEMIC && paragraphs < 3) {
+            if ((examId == ExamId.IELTS_ACADEMIC || examId == ExamId.IELTS_GENERAL) && paragraphs < 3) {
                 appendLine("• Saran IELTS: Pisahkan minimal menjadi Intro/Overview, Body 1, dan Body 2/Kesimpulan agar Coherence & Cohesion terbaca jelas.")
             }
             append("• Rubrik acuan: $criteriaLine. Untuk pembahasan tambahan, atur tutor di Profil.")

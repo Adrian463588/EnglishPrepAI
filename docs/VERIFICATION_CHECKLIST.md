@@ -1,6 +1,6 @@
 # Checklist Verifikasi Implementasi - English Prep AI
 
-Status: Diverifikasi aktual pada **2026-12-04** (`v1.3.0` / `versionCode = 5`, Sprint 014 Editorial Reader, Grouped Profile & Intent-Aware AI Tutor — `:core:scoring:test` + `:core:model:test` + `:app:testDebugUnitTest` + Roborazzi 14 baselines + Lint + Debug APK + R8 Release APK + `:app:connectedDebugAndroidTest` & QA langsung `SM-G988B` Android 13 `arm64-v8a` tanpa crash).
+Status: Diverifikasi aktual pada **2026-12-04** (Sprint 015 Comprehensive Learning Platform, 5 Exam Tracks, 70 Modules, 18 READY Packs / 2.045 Soal, 219 Vocab/SM-2 Flashcards, Buku Kesalahan & 200-Case AI Eval — `:core:scoring:test` `19/19`, `:core:model:test` `5/5`, `:app:testDebugUnitTest` `79/79`, Roborazzi `vocab_flashcard_{light,dark}` + `home_*` terverifikasi, `lintDebug` `0` error, Debug APK `209.61 MB`, R8 Release APK `189.74 MB`, `:app:connectedDebugAndroidTest` `6/6` & QA langsung `SM-G988B` Android 13 `arm64-v8a` tanpa crash).
 
 ## 1. Spec-Driven Development & Arsitektur
 - [x] **Spec Kit** terpasang & terisi: `.specify/memory/constitution.md`, `specs/001`..`012` (`specs/012-exam-mate/{spec,plan,tasks,acceptance,sources}.md`) + `specs/ui-ux-redesign`.

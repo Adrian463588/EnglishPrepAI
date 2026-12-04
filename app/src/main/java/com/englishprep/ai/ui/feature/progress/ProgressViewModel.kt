@@ -7,6 +7,7 @@ import com.englishprep.ai.data.datastore.UserPreferencesRepository
 import com.englishprep.ai.data.room.ExamSessionEntity
 import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamSection
+import com.englishprep.ai.domain.models.MistakeRecordItem
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @Immutable
@@ -47,6 +49,7 @@ data class ProgressUiState(
     val recentTrendPercents: ImmutableList<Int> = persistentListOf(),
     val recentSessions: ImmutableList<ExamSessionEntity> = persistentListOf(),
     val weakModules: ImmutableList<WeakModuleRow> = persistentListOf(),
+    val mistakeItems: ImmutableList<MistakeRecordItem> = persistentListOf(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -107,6 +110,18 @@ class ProgressViewModel @Inject constructor(
                     )
                 }
 
+            val wrongIds = sessionRepository.getRecentWrongQuestionIds(exam, 8)
+            val mistakeBundle = if (wrongIds.isNotEmpty()) catalogRepository.loadQuestionsByIds(wrongIds) else null
+            val mistakeItems = mistakeBundle?.questions.orEmpty().map { q ->
+                MistakeRecordItem(
+                    questionId = q.id,
+                    prompt = q.prompt,
+                    sectionLabel = q.section.label,
+                    examId = exam,
+                    moduleId = q.moduleId,
+                )
+            }
+
             ProgressUiState(
                 isLoading = false,
                 selectedExam = exam,
@@ -115,6 +130,7 @@ class ProgressViewModel @Inject constructor(
                 recentTrendPercents = trend.toPersistentList(),
                 recentSessions = submitted.take(10).toPersistentList(),
                 weakModules = weakMods.toPersistentList(),
+                mistakeItems = mistakeItems.toPersistentList(),
             )
         }
     }.stateIn(
@@ -122,4 +138,18 @@ class ProgressViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = ProgressUiState(),
     )
+
+    fun retryMistakes(onOpenSession: (String) -> Unit) {
+        val current = uiState.value
+        val ids = current.mistakeItems.map { it.questionId }
+        if (ids.isEmpty()) return
+        viewModelScope.launch {
+            val session = sessionRepository.createMistakeRetrySession(
+                examId = current.selectedExam,
+                questionIds = ids,
+                title = "Ulangi Kesalahan • ${current.selectedExam.title}",
+            )
+            onOpenSession(session.id)
+        }
+    }
 }

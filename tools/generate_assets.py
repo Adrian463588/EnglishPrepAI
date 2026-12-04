@@ -14,7 +14,9 @@ from ima_adpcm_wav import encode_pcm16_to_ima_adpcm_wav
 from pack_schema_helpers import validate_pack_collection
 from packs_ibt import IBT_PACKS
 from packs_ielts import IELTS_PACKS
+from packs_ielts_gt import IELTS_GT_PACKS
 from packs_itp import ITP_PACKS
+from packs_itp2 import ITP2_PACKS
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_ROOT = ROOT / "packs"
@@ -44,9 +46,9 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def validate_all():
-    all_packs = ITP_PACKS + IBT_PACKS + IELTS_PACKS
-    assert len(CURRICULUM_MODULES) == 30, f"Expected 30 curriculum modules, got {len(CURRICULUM_MODULES)}"
-    assert len(all_packs) == 15, f"Expected 15 packs, got {len(all_packs)}"
+    all_packs = ITP_PACKS + ITP2_PACKS + IBT_PACKS + IELTS_PACKS + IELTS_GT_PACKS
+    assert len(CURRICULUM_MODULES) == 70, f"Expected 70 curriculum modules, got {len(CURRICULUM_MODULES)}"
+    assert len(all_packs) == 18, f"Expected 18 packs, got {len(all_packs)}"
     mod_ids = {m["id"] for m in CURRICULUM_MODULES}
     seen_qids = set()
     for m in CURRICULUM_MODULES:
@@ -261,7 +263,7 @@ def main():
 
     index_doc = {
         "schemaVersion": 1,
-        "generatedAt": "2026-11-16",
+        "generatedAt": "2026-12-04",
         "totalPacks": len(index_entries),
         "packs": index_entries,
     }
@@ -273,9 +275,8 @@ def main():
         "schemaVersion": 1,
         "modules": CURRICULUM_MODULES,
     }
-    (ASSETS_CURR / "curriculum.json").write_text(
-        json.dumps(curr_doc, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
+    (ASSETS_CURR / "curriculum.json").write_bytes(
+        (json.dumps(curr_doc, indent=2, ensure_ascii=False) + "\n").encode("utf-8"),
     )
 
     total_audio_mb = sum(f.stat().st_size for f in ASSETS_AUDIO.glob("*.wav")) / (1024 * 1024)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 - 2026-12-04
+
+- **Comprehensive Learning Platform, TOEFL ITP Ingestion, 5-Track Exam Expansion & SM-2 Flashcards (`specs/015-comprehensive-learning-platform`)**:
+  - **TOEFLITP Reference Inventory & Private SAF Converter (`tools/ingest_toeflitp_bank.py`, `tools/build_private_toeflitp_saf_pack.py`, `docs/content/*`)**: Inventoried all `14` commercial files in `material_bank/TOEFLITP/` (including *TOEFL Top Score 677 Seri Plus*, *100% Siap Meraih Skor TOEFL Tinggi*, and `Ets-E`/`ETSA-V3`/`ETS-0505`) with SHA-256 & competency mapping while keeping raw files excluded via `.gitignore` (`AGENTS.md` Rule 8) and providing a local SAF ZIP builder for private practice sets.
+  - **70 Curriculum Modules, 18 READY Packs (2,045 Questions) & 219 Vocabulary Entries (`tools/curriculum_toeflitp_comprehensive.py`, `tools/curriculum_itp2_and_ielts_gt.py`, `tools/build_vocab_bank.py`)**: Expanded from 3 to 5 exam tracks (`ITP_L1`, `ITP_L2`, `IBT_2026`, `IELTS_ACADEMIC`, `IELTS_GENERAL`), generating `70` modules (`36 ITP_L1` covering Patterns 1-19 + Ch. 1-15, `6 ITP_L2`, `10 IBT_2026`, `10 IELTS_ACADEMIC`, `8 IELTS_GENERAL`), `18` READY packs (`2,045` Qs) + `3` QuALITY `SAMPLE` packs (`12` Qs), `452` IMA-ADPCM WAVs (`65.38 MB`), and `219` categorized vocabulary entries (`ACADEMIC`, `IDIOM`, `PHRASAL_VERB`, `IRREGULAR_VERB`) indexed in Room FTS4.
+  - **SM-2 Flashcards, Offline Pronunciation & Mistake Notebook (`SpacedRepetitionScheduler.kt`, `EnglishPrepDatabase.kt` v3, `VocabFlashcardScreen.kt`, `ProgressScreen.kt`)**: Added `vocab_reviews` table via non-destructive `MIGRATION_2_3`, pure SM-2 spacing scheduler, `VocabFlashcardScreen` (`Kamus` + `Flashcards` + Android `TextToSpeech`), entry points from `HomeScreen`/`LearnScreens`, and `Buku Kesalahan` (`Ulangi Soal Salah`) in `ProgressViewModel`/`ProgressScreen`.
+  - **Verification**: Authored `SpacedRepetitionSchedulerTest` (`3/3`), `TutorEvaluationSuiteTest` (`200` deterministic AI tutor & rubric cases), updated `AssetSeederAndFtsTest`, `UiAndAccessibilityTest`, `ExamMateScreenshotTest` (`vocab_flashcard_{light,dark}`), and `ExamMateMigrationTest` (v1 -> v3). Verified `12/12` Python tests, `devsecops_scan.py` (`0` alerts), `19/19` `:core:scoring:test`, `5/5` `:core:model:test`, `79/79` `:app:testDebugUnitTest`, `:app:verifyRoborazziDebug`, `lintDebug` (`0` errors, `82` warnings), R8 `assembleRelease` (`189.74 MB`, `aapt2` verified `0` `INTERNET`), `6/6` `:app:connectedDebugAndroidTest` on `SM-G988B` (`RRCN3008VYE`), and live `mobile-mcp` QA (`0` crashes).
+
 ## 1.3.0 - 2026-12-04
 
 - **Academic Editorial UI, Interactive Reader & Intent-Aware Tutor (`specs/014-editorial-reader-ai-tutor`)**:

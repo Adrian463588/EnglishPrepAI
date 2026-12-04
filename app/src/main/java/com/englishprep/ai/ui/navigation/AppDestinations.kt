@@ -20,6 +20,7 @@ sealed interface AppRoute {
     @Serializable data object Progress : AppRoute
     @Serializable data object Profile : AppRoute
     @Serializable data object ModelManager : AppRoute
+    @Serializable data object VocabFlashcards : AppRoute
 }
 
 enum class TopLevelDestination(

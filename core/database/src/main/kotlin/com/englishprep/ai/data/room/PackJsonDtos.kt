@@ -173,3 +173,23 @@ data class MaterialBankEntryDto(
     val redistributable: Boolean = false,
     val excerpt: String,
 )
+
+@Serializable
+data class VocabBankRootDto(
+    val schemaVersion: Int = 1,
+    val totalEntries: Int = 0,
+    val entries: List<VocabEntryDto> = emptyList(),
+)
+
+@Serializable
+data class VocabEntryDto(
+    val id: String,
+    val category: String,
+    val term: String,
+    val ipa: String,
+    val indonesian: String,
+    val definition: String,
+    val example: String,
+    val extraForms: String = "",
+    val examScope: String = "ALL",
+)

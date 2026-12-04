@@ -73,6 +73,7 @@ fun HomeRoute(
     onOpenPractice: () -> Unit,
     onOpenChat: (String?) -> Unit,
     onOpenProfileAi: () -> Unit,
+    onOpenVocab: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -86,6 +87,7 @@ fun HomeRoute(
         onOpenPractice = onOpenPractice,
         onOpenChat = { onOpenChat(null) },
         onOpenProfileAi = onOpenProfileAi,
+        onOpenVocab = onOpenVocab,
         onOpenTargetSheet = { viewModel.setTargetSheetVisible(true) },
         onDismissTargetSheet = { viewModel.setTargetSheetVisible(false) },
         onSelectTarget = viewModel::selectItpTarget,
@@ -105,6 +107,7 @@ fun HomeScreen(
     onOpenChat: () -> Unit,
     onOpenProfileAi: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenVocab: () -> Unit = {},
     onOpenTargetSheet: () -> Unit = {},
     onDismissTargetSheet: () -> Unit = {},
     onSelectTarget: (String, Int) -> Unit = { _, _ -> },
@@ -282,6 +285,19 @@ fun HomeScreen(
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                         }
+                    },
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                PreferenceRow(
+                    title = "Kosakata & Flashcards",
+                    subtitle = "219 istilah akademik, idiom, phrasal & irregular verbs",
+                    onClick = onOpenVocab,
+                    trailing = {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
                     },
                 )
             }

@@ -1,0 +1,610 @@
+"""26 comprehensive original TOEFL ITP modules (ITP-MOD-11..36, 78 drills)
+synthesizing 100% of chapters & patterns from both TOEFL ITP reference books without
+copying copyrighted examples or prose."""
+
+
+def _m(mid, section, title, obj, theory, ex, mistake, diff, mins, idx, prov, drills):
+    return {
+        "id": mid,
+        "examId": "ITP_L1",
+        "section": section,
+        "title": title,
+        "objective": obj,
+        "theory": theory,
+        "workedExample": ex,
+        "commonMistake": mistake,
+        "difficulty": diff,
+        "estimatedMinutes": mins,
+        "sortIndex": idx,
+        "license": "Original",
+        "provenance": prov,
+        "audioScript": None,
+        "drills": drills,
+    }
+
+
+def _d(did, prompt, opts, cidx, exp, ttype="CHOICE_SINGLE"):
+    return {
+        "id": did,
+        "taskType": ttype,
+        "prompt": prompt,
+        "options": opts,
+        "answer": opts[cidx],
+        "explanation": exp,
+    }
+
+
+COMPREHENSIVE_ITP_MODULES = [
+    _m(
+        "ITP-MOD-11", "READING",
+        "Strategi TOEFL ITP, Sistem Skor 310-677 & Manajemen Waktu",
+        "Menguasai peta format Listening, Structure, Reading, konversi skala 310-677 tanpa penalti salah, serta strategi pacing tiga seksi.",
+        "(1) TOEFL ITP Level 1 terdiri dari Listening Comprehension (50 soal, 35 menit), Structure & Written Expression (40 soal, 25 menit), dan Reading Comprehension (50 soal, 55 menit). "
+        "(2) Tidak ada pengurangan nilai untuk jawaban salah, sehingga tidak boleh ada nomor yang dibiarkan kosong saat waktu hampir habis. "
+        "(3) Skor mentah tiap seksi dikonversi ke skala ETS 31-68 (Listening/Structure) dan 31-67 (Reading), lalu dijumlahkan, dikali 10, dan dibagi 3.",
+        "Skor mentah target LPDP Magister Dalam Negeri (500): perkiraan ~33 Listening, ~27 Structure, ~34 Reading | Pacing Structure: ~35 detik per butir, tandai soal ragu lalu tebak terarah di akhir.",
+        "Mengosongkan 5 nomor terakhir di Reading karena kehabisan waktu atau menghabiskan 2 menit pada satu soal Structure Part A.",
+        "B1", 12, 11, "ITP-TOP-INTRO",
+        [
+            _d("DRILL-ITP-11-Q1", "In TOEFL ITP Level 1, which tactic maximizes score when 20 seconds remain on a section?",
+               ["Fill every remaining answer bubble strategically because wrong answers carry zero penalty", "Leave uncertain questions blank to avoid negative marking", "Ask the proctor to transfer unused minutes from Listening", "Erase earlier answers to match fewer options"],
+               0, "TOEFL ITP tidak mengenakan penalti pengurangan skor atas jawaban keliru."),
+            _d("DRILL-ITP-11-Q2", "Approximately how much time is allocated per question in Structure & Written Expression (40 items / 25 minutes)?",
+               ["About 37 seconds per question", "About 90 seconds per question", "About 10 seconds per question", "About 3 minutes per question"],
+               0, "25 menit (1.500 detik) dibagi 40 butir menghasilkan rata-rata 37,5 detik per nomor."),
+            _d("DRILL-ITP-11-Q3", "Which three sections belong to standard TOEFL ITP Level 1?",
+               ["Listening Comprehension, Structure and Written Expression, and Reading Comprehension", "Listening, Writing Essay, and Speaking Interview", "Vocabulary Dictation, Essay Writing, and Grammar", "Reading, Speaking, and Computer Adaptive Math"],
+               0, "TOEFL ITP Level 1 mengukur Listening, Structure & Written Expression, dan Reading (140 butir / 115 menit)."),
+        ],
+    ),
+    _m(
+        "ITP-MOD-12", "LISTENING",
+        "Listening Pola Lengkap: Dialog Singkat, Percakapan Panjang & Kuliah Akademik",
+        "Mengenali variasi strategi Listening mulai restatement, negative emphasis, conditional/wish, phrasal verbs, hingga organisasi topik kuliah.",
+        "(1) Short Dialogues: fokus pada garis terakhir pembicara kedua; hindari jebakan kata bunyi mirip (sound-alike distractors). "
+        "(2) Long Conversations & Long Talks: simak dua kalimat pembuka untuk menangkap topik utama, lokasi, pembicara, serta urutan kronologis rincian. "
+        "(3) Kenali perbedaan variasi soal format CBT/iBT seperti memilih dua jawaban atau menyusun urutan proses.",
+        "W: 'Could I borrow your lab coat?' M: 'Hardly a day goes by without someone asking, and mine is at the cleaners.' | Implikasi: Peminjam tidak dapat memakainya karena jas masih di binatu.",
+        "Memilih jawaban karena kata 'cleaners' atau 'coat' persis terdengar pada audio padahal makna klausa bertolak belakang.",
+        "B2", 18, 12, "ITP-TOP-L-POLA13",
+        [
+            _d("DRILL-ITP-12-Q1", "Man: 'Did Dr. Lin approve the field trip budget?' Woman: 'If only the dean had signed the form before Friday!' — What does the woman mean?",
+               ["The budget has not been approved yet because a signature is still missing.", "The dean signed the approval last Thursday.", "Dr. Lin canceled the field trip permanently.", "Both speakers forgot to write the budget proposal."],
+               0, "Klausa 'If only + past perfect' mengungkapkan fakta berlawanan: tanda tangan belum diperoleh."),
+            _d("DRILL-ITP-12-Q2", "When listening to a 2-minute university lecture (Part C), where is the main topic most commonly introduced?",
+               ["Within the first two or three sentences", "Only inside the very last sentence", "Inside the fourth question option", "Before the narrator begins speaking"],
+               0, "Pembicara Part C hampir selalu memperkenalkan tema kuliah pada dua kalimat pembuka."),
+            _d("DRILL-ITP-12-Q3", "Which distraction trap appears most frequently in Listening Part A?",
+               ["Options repeating similar-sounding words from the audio with distorted meaning", "Options printed in a different language", "Options listing five grammatical tags", "Options referencing graphs not shown in ITP"],
+               0, "Pengalih bunyi mirip (homofon/kata sama) sering menjebak peserta yang tidak menyimak makna keseluruhan."),
+        ],
+    ),
+    _m(
+        "ITP-MOD-13", "STRUCTURE",
+        "Structure Pola 1: Subjek, Objek & Klausa Nomina (Noun Clauses)",
+        "Mengenali berbagai bentuk pengisi subjek dan objek kalimat akademik termasuk noun phrase, gerund phrase, to-infinitive phrase, dan noun clause.",
+        "(1) Setiap klausa utama berbahasa Inggris wajib memiliki minimal satu Subject dan satu Main Verb finit. "
+        "(2) Posisi Subject/Object dapat diisi oleh noun, pronoun, gerund ('Studying regularly helps'), infinitive, maupun noun clause ('What geologists discovered reshaped dating methods'). "
+        "(3) Pada noun clause pembuka dengan konektor what/that/whether, urutan sesudah konektor adalah Subject + Verb (bukan inversi tanya).",
+        "'That tidal turbines generate steady power ___ well documented.' -> 'is' (seluruh klausa 'That...' dihitung subjek tunggal) | 'Scientists examine how ocean currents distribute heat.' (urutan S+V sesudah 'how').",
+        "Mengulang subjek ganda setelah frasa panjang (misalnya 'The coastal aquifer it supplies...') atau memakai inversi tanya di dalam noun clause.",
+        "B2", 18, 13, "ITP-TOP-S-P01",
+        [
+            _d("DRILL-ITP-13-Q1", "___ geothermal vents support dense deep-sea ecosystems surprised early twentieth-century oceanographers.",
+               ["That", "What", "Which", "Where that"],
+               0, "'That + Subject + Verb' membentuk noun clause penuh yang berfungsi sebagai subjek kalimat."),
+            _d("DRILL-ITP-13-Q2", "Archivists are investigating why ___ damaged during the winter storage transfer.",
+               ["the parchment scrolls were", "were the parchment scrolls", "did the parchment scrolls", "parchment scrolls being"],
+               0, "Di dalam noun clause ('why...'), urutan wajibnya adalah Subject + Verb ('the parchment scrolls were')."),
+            _d("DRILL-ITP-13-Q3", "Identify the error: '[A] Developing reliable urban microgrids [B] require steady [C] coordination among [D] municipal utilities.'",
+               ["[A] Developing reliable urban microgrids", "[B] require steady", "[C] coordination among", "[D] municipal utilities"],
+               1, "Gerund phrase tunggal 'Developing...' menuntut kata kerja tunggal 'requires'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-14", "STRUCTURE",
+        "Structure Pola 2: Kesesuaian Subjek & Kata Kerja Lanjutan (Verb Agreement)",
+        "Menentukan kesesuaian tunggal/jamak ketika subjek dipisahkan frasa preposisi, klausa relatif, korelatif, atau nama bidang studi/penyakit.",
+        "(1) Pisahkan frasa preposisi ('of...', 'with...', 'together with...', 'as well as...') agar subjek inti terlihat jelas. "
+        "(2) Kata benda berakhiran -s seperti physics, economics, statistics (nama ilmu), news, measles bersifat tunggal. "
+        "(3) Pada konstruksi 'Either A or B' dan 'Neither A nor B', verb mengikuti kata benda yang paling dekat dengan verb (B).",
+        "'The catalog of rare botanical illustrations ___ stored upstairs.' -> 'is' | 'Neither the sensors nor the main barometer ___ calibrated.' -> 'was'.",
+        "Mengira kata benda jamak di dalam frasa preposisi ('of the islands', 'with five colleagues') menentukan bentuk kata kerja.",
+        "B1-B2", 16, 14, "ITP-TOP-S-P02",
+        [
+            _d("DRILL-ITP-14-Q1", "Economics, along with urban demography, ___ insights into housing affordability trends.",
+               ["offers", "offer", "are offering", "have offered"],
+               0, "'Economics' adalah nama bidang studi tunggal, dan 'along with...' tidak menjamakkan subjek."),
+            _d("DRILL-ITP-14-Q2", "Neither the assistant curator nor the senior archivists ___ located the missing ledger yet.",
+               ["have", "has", "was", "is"],
+               0, "Pada 'Neither A nor B', kata benda terdekat ('archivists') jamak sehingga memakai 'have'."),
+            _d("DRILL-ITP-14-Q3", "Identify the error: '[A] A flock of migratory cranes [B] were spotted [C] resting beside [D] the thawed marsh.'",
+               ["[A] A flock of migratory cranes", "[B] were spotted", "[C] resting beside", "[D] the thawed marsh"],
+               1, "Inti subjek tunggal adalah 'flock' ('a flock'), sehingga verb yang tepat adalah 'was spotted'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-15", "STRUCTURE",
+        "Structure Pola 3: Objek Preposisi & Appositive",
+        "Membedakan objek preposisi maupun appositive dari subjek asli kalimat agar tidak terjadi kekosongan verb atau subjek ganda.",
+        "(1) Nomina sesudah preposisi ('in, on, at, for, by, with, from, across, despite') selalu menjadi Object of Preposition dan TIDAK pernah menjadi Subject kalimat. "
+        "(2) Appositive adalah frasa nomina di antara koma yang menjelaskan nomina di sebelahnya dan bukan kata kerja kalimat. "
+        "(3) Bila kalimat diawali frasa appositive + koma + noun, pastikan masih ada main verb finit di belakangnya.",
+        "'By analyzing pollen cores, botanists reconstruct ancient climates.' (pollen cores = objek preposisi; botanists = subjek) | 'George Washington Carver, a pioneer in soil science, promoted crop rotation.'",
+        "Menganggap kata setelah 'For/With/During' sebagai subjek sehingga lupa menghadirkan subjek nyata atau verb finit.",
+        "B1-B2", 16, 15, "ITP-TOP-S-P03",
+        [
+            _d("DRILL-ITP-15-Q1", "Rachel Carson, ___, published Silent Spring in 1962 to warn against indiscriminate pesticide use.",
+               ["an influential marine biologist", "was an influential marine biologist", "because she was a biologist", "influential marine biology"],
+               0, "Ruang kosong di antara dua koma membutuhkan frasa appositive nomina murni tanpa verb atau konjungsi."),
+            _d("DRILL-ITP-15-Q2", "Inside the shaded cedar greenhouse ___ twenty trays of propagated orchids.",
+               ["sit", "sitting", "sits them", "to sit"],
+               0, "Frasa preposisi tempat di awal memicu inversi verb sebelum subjek jamak 'twenty trays' -> 'sit'."),
+            _d("DRILL-ITP-15-Q3", "Identify the error: '[A] Despite of the prolonged drought, [B] the cedar trees [C] maintained deep green needles [D] through August.'",
+               ["[A] Despite of the prolonged drought,", "[B] the cedar trees", "[C] maintained deep green needles", "[D] through August"],
+               0, "'Despite' tidak pernah memakai 'of' ('Despite the prolonged drought' atau 'In spite of').", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-16", "STRUCTURE",
+        "Structure Pola 4: Present Participle (-ing) & Past Participle (-ed/V3)",
+        "Membedakan participle sebagai bagian kata kerja (didahului be/have) vs participial adjective (pengurang klausa aktif/pasif).",
+        "(1) Present Participle (V-ing): bila didahului 'to be' bertindak sebagai verb progresif; bila berdiri sendiri sesudah noun berfungsi sebagai adjective bermakna aktif ('The turbine spinning silently produces electricity'). "
+        "(2) Past Participle (V3): bila didahului 'have/has/had' menjadi perfect verb atau didahului 'to be' menjadi pasif; bila tanpa be/have berfungsi sebagai adjective pasif ('The bridge completed last winter eased congestion'). "
+        "(3) Pastikan tidak ada dua verb finit tanpa konektor ketika kalimat hanya perlu participial modifier.",
+        "'The manuscript translated in Alexandria...' ('translated' = adjective pasif; main verb datang sesudahnya) | 'The manuscript was translated in Alexandria.' ('was translated' = passive verb).",
+        "Mengira kata V3 di tengah kalimat ('designed in 1910') adalah main verb sehingga kalimat utama tidak punya kata kerja finit.",
+        "B2", 18, 16, "ITP-TOP-S-P04",
+        [
+            _d("DRILL-ITP-16-Q1", "The bathymetric map ___ by oceanographers last summer reveals three unexplored underwater ridges.",
+               ["compiled", "was compiled", "compiling it", "had compiled"],
+               0, "Kalimat sudah memiliki main verb 'reveals', jadi butuh past participle pasif 'compiled' sebagai modifier."),
+            _d("DRILL-ITP-16-Q2", "___ steadily for four hours, the ceramic kiln finally reached its vitrification temperature.",
+               ["Heating", "Heated", "Having heat", "Was heating"],
+               1, "Kiln dipanaskan (bermakna pasif), sehingga frasa pembuka menggunakan past participle 'Heated'."),
+            _d("DRILL-ITP-16-Q3", "Identify the error: '[A] The solar panels [B] installing on the flat roof [C] generate nearly half of [D] the laboratory demand.'",
+               ["[A] The solar panels", "[B] installing on the flat roof", "[C] generate nearly half of", "[D] the laboratory demand"],
+               1, "Panel surya dipasang (pasif), bukan memasang sendiri -> perbaiki menjadi 'installed on the flat roof'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-17", "STRUCTURE",
+        "Structure Pola 5-6: Subordinasi Penuh & Struktur Paralel",
+        "Menjaga keseimbangan bentuk kata/frasa/klausa pada koordinasi (and, but, or) serta pasangan korelatif (both...and, not only...but also).",
+        "(1) Kalimat majemuk dengan N klausa tepat membutuhkan N-1 konektor klausanya; jangan memasang dua subjek-verb tanpa penghubung. "
+        "(2) Unsur yang dihubungkan 'and, or, but' maupun korelatif 'both A and B', 'not only A but also B', 'either A or B', 'neither A nor B' wajib setara secara gramatikal (noun dengan noun, gerund dengan gerund, klausa dengan klausa). "
+        "(3) Dalam deretan tiga unsur A, B, and C, periksa bentuk item terakhir yang paling sering diuji pada Written Expression.",
+        "Paralel: 'Archivists classify letters by date, preserve fragile bindings, and digitize faded maps.' (tiga verb dasar paralel) | Korelatif: 'Not only did wind speeds rise, but humidity also dropped.'",
+        "Mencampur 'to + verb' dengan 'verb-ing' atau noun dalam satu daftar paralel, atau salah memasang 'neither ... or'.",
+        "B2", 18, 17, "ITP-TOP-S-P0506",
+        [
+            _d("DRILL-ITP-17-Q1", "Wind turbines capture kinetic energy cleanly, reduce shoreline coal emissions, and ___ steady rural electricity.",
+               ["supply", "supplying", "to supply", "supplies"],
+               0, "Kesejajaran dengan 'capture' dan 'reduce' menuntut bentuk plural present 'supply'."),
+            _d("DRILL-ITP-17-Q2", "Urban planners seek walkways that are safe, shaded, and ___.",
+               ["accessible", "can access", "accessibility", "accessibly"],
+               0, "Ketiga pelengkap 'are' harus paralel berupa adjective: 'safe, shaded, and accessible'."),
+            _d("DRILL-ITP-17-Q3", "Identify the error: '[A] The field team measured soil pH, [B] logged rainfall rates, [C] and to map granite outcrops [D] across the valley.'",
+               ["[A] The field team measured soil pH,", "[B] logged rainfall rates,", "[C] and to map granite outcrops", "[D] across the valley"],
+               2, "Paralelisme past verb ('measured..., logged..., and mapped') menolak infinitive '[C] and to map'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-18", "STRUCTURE",
+        "Structure Pola 7: Konjungsi Klausa Adverbial, Adjektival & Reduksi",
+        "Memilih konjungsi waktu/sebab/kontras/syarat yang tepat serta mengenali relative pronoun (who, whom, whose, which, that) dan klausa tereduksi.",
+        "(1) Bedakan conjunction + Subject + Verb ('although, because, since, while, unless') vs preposition + Noun Phrase ('despite, because of, due to, during'). "
+        "(2) Pada adjective clause: 'who' (subjek manusia), 'whom' (objek/sesudah preposisi), 'whose' (kepemilikan + noun), 'which/that' (benda). Jangan pernah menambah pronoun objek ganda di akhir klausa ('the bridge that engineers built it'). "
+        "(3) Adverb/adjective clause yang subjeknya sama dapat direduksi dengan mempertahankan participle sesudah konektor ('While orbiting Jupiter, the probe recorded magnetic storms').",
+        "'Although solar panels cost less today, grid storage remains vital.' | 'The geologist whose core samples melted lost six months of data.'",
+        "Memasang preposisi + S+V ('Despite temperatures dropped...') atau menyisakan pronoun redundan di ujung klausa relatif.",
+        "B2-C1", 20, 18, "ITP-TOP-S-P07",
+        [
+            _d("DRILL-ITP-18-Q1", "The telescope ___ mirror was polished in Tucson now orbits 1.5 million kilometers from Earth.",
+               ["whose", "which", "who", "whom"],
+               0, "Kepemilikan 'the telescope's mirror' diungkapkan oleh relative pronoun 'whose + noun'."),
+            _d("DRILL-ITP-18-Q2", "___ migrating across open ocean basins, gray whales navigate using coastal bathymetry and magnetic cues.",
+               ["While", "During", "Despite", "Because of"],
+               0, "Konektor klausa 'While' diikuti present participle tereduksi 'migrating'; preposisi 'During/Despite' butuh nomina."),
+            _d("DRILL-ITP-18-Q3", "Identify the error: '[A] Because coastal wetlands absorb [B] storm surges, [C] so municipal planners [D] increasingly protect them.'",
+               ["[A] Because coastal wetlands absorb", "[B] storm surges,", "[C] so municipal planners", "[D] increasingly protect them"],
+               2, "Subordinator 'Because' dan koordinator 'so' tidak boleh hadir bersamaan untuk dua klausa yang sama.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-19", "STRUCTURE",
+        "Structure Pola 8-9: Keterangan Waktu Kata Kerja & Ungkapan Kuantitas",
+        "Menjaga konsistensi tense dengan penanda waktu serta membedakan penanda kuantitas benda terhitung (count) vs tak terhitung (noncount).",
+        "(1) Penanda lampau spesifik ('in 1984, yesterday, ago') wajib memakai Simple Past; penanda durasi sampai kini ('since, for decades, over the past century') memakai Present Perfect; dua peristiwa lampau berurutan memakai Past Perfect untuk yang lebih awal. "
+        "(2) Countable plural memakai 'many, few, a number of, several'; Uncountable memakai 'much, little, an amount of'. "
+        "(3) Hati-hati perbedaan 'A number of students ARE...' (jamak) vs 'The number of students IS...' (tunggal).",
+        "'The number of marine sanctuaries HAS tripled since 2010.' | 'A number of coastal cities ARE investing in tidal gates.' | Uncountable TOEFL klasik: equipment, furniture, information, research, advice.",
+        "Menganggap 'equipments', 'informations', atau 'furnitures' jamak terhitung atau tertukar verb 'a number of' vs 'the number of'.",
+        "B2", 18, 19, "ITP-TOP-S-P0809",
+        [
+            _d("DRILL-ITP-19-Q1", "The number of automated weather buoys along the Pacific coast ___ steadily since 2018.",
+               ["has risen", "have risen", "were rising", "are rising"],
+               0, "'The number of + plural noun' bertindak sebagai subjek tunggal sehingga menuntut 'has risen'."),
+            _d("DRILL-ITP-19-Q2", "Oceanographers must store sensitive sonar ___ in dry, shock-insulated cases.",
+               ["equipment", "equipments", "an equipment", "many equipment"],
+               0, "'Equipment' adalah kata benda tak terhitung (noncount) sehingga tidak menerima akhiran -s atau 'many'."),
+            _d("DRILL-ITP-19-Q3", "Identify the error: '[A] Fewer rainfall during spring [B] delayed seed germination [C] across [D] eastern wheat farms.'",
+               ["[A] Fewer rainfall during spring", "[B] delayed seed germination", "[C] across", "[D] eastern wheat farms"],
+               0, "'Rainfall' adalah nomina tak terhitung, jadi harus memakai 'Less rainfall', bukan 'Fewer'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-20", "STRUCTURE",
+        "Structure Pola 10: Kasus Pengecualian (Inversion, Subjunctive & Causative)",
+        "Menguasai pola pengecualian berfrekuensi tinggi di TOEFL ITP: inversi negatif/kondisional, subjunctive mandat, serta struktur causative active/passive.",
+        "(1) Inversi setelah kata negatif pembuka ('Never, Seldom, Rarely, Not only, Only by, Little') dan kondisi tanpa 'if' ('Had we known, Were it not, Should temperatures rise'). "
+        "(2) Subjunctive: sesudah kata kerja/sifat desakan ('suggest, recommend, insist, require, it is essential/vital that + S + V1/be'). "
+        "(3) Causative: 'have/make + person + V1', 'get + person + to V1', dan pasif 'have/get + object + V3'.",
+        "'Only after 1953 was DNA's double helix confirmed.' | 'The committee urged that the bridge be inspected monthly.' | 'We had the roof tiles replaced before monsoon season.'",
+        "Menulis 'that every sample is checked' di belakang 'recommended that' alih-alih bentuk bare infinitive 'be checked'.",
+        "B2-C1", 20, 20, "ITP-TOP-S-P10",
+        [
+            _d("DRILL-ITP-20-Q1", "___ earlier, the seismologists could have positioned portable sensors closer to the fault line.",
+               ["Had the grant arrived", "If the grant had arrived it", "Did the grant arrived", "Has the grant arrived"],
+               0, "Inversi kondisional tipe 3 tanpa 'if': 'Had + Subject + V3' setara 'If the grant had arrived'."),
+            _d("DRILL-ITP-20-Q2", "It is essential that each water-quality technician ___ protective goggles inside the titration room.",
+               ["wear", "wears", "wearing", "to wear"],
+               0, "Ekspresi urgensi 'It is essential that...' diikuti subjunctive bare infinitive 'wear'."),
+            _d("DRILL-ITP-20-Q3", "Identify the error: '[A] The museum director had [B] the conservators [C] to restore two fragile [D] bronze astrolabes.'",
+               ["[A] The museum director had", "[B] the conservators", "[C] to restore two fragile", "[D] bronze astrolabes"],
+               2, "Causative aktif 'have + person + V1' tidak memakai 'to' -> harusnya 'restore'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-21", "STRUCTURE",
+        "Structure Pola 11: Kata Kerja Setelah Modal Auxiliaries",
+        "Memastikan kesempurnaan bentuk verb dasar setelah modal murni maupun perbedaan modal logika waktu kini vs lampau (modal + have + V3).",
+        "(1) Setiap modal murni ('can, could, may, might, must, shall, should, will, would') selalu diikuti bare infinitive (V1 tanpa 'to', tanpa '-s', tanpa '-ed/-ing'). "
+        "(2) Deduksi logis peristiwa lampau memakai 'must have + V3' (pasti telah), 'might/could have + V3' (mungkin telah), dan 'should have + V3' (seharusnya telah namun tidak dilakukan). "
+        "(3) Bedakan phrasal/semi-modal ('ought to V1', 'had better V1', 'be able to V1').",
+        "'Ancient mariners must have navigated by star altitudes.' | 'Visitors ought to silence handheld radios before entering the planetarium.'",
+        "Menambahkan -s/-ed atau 'to' setelah modal ('can to improves', 'might discovered' padahal perlu 'might have discovered').",
+        "B1-B2", 15, 21, "ITP-TOP-S-P11",
+        [
+            _d("DRILL-ITP-21-Q1", "Judging from the charred clay layers, volcanic ash ___ the settlement before residents returned.",
+               ["must have buried", "must buried", "must to bury", "must burying"],
+               0, "Simpulan logis atas kejadian masa lalu menggunakan 'must have + past participle (buried)'."),
+            _d("DRILL-ITP-21-Q2", "Solar-powered telemetry buoys can ___ salinity levels every fifteen minutes without external batteries.",
+               ["measure", "measures", "to measure", "measuring"],
+               0, "Modal 'can' selalu diikuti verb dasar tanpa infleksi ('measure')."),
+            _d("DRILL-ITP-21-Q3", "Identify the error: '[A] Early surveyors had better [B] to verify compass bearings [C] before sketching [D] boundary lines.'",
+               ["[A] Early surveyors had better", "[B] to verify compass bearings", "[C] before sketching", "[D] boundary lines"],
+               1, "Ungkapan modal 'had better' diikuti V1 tanpa 'to' ('verify', bukan 'to verify').", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-22", "STRUCTURE",
+        "Structure Pola 12 & Pronomina: Posisi Subjek, Objek, Kepemilikan & Refleksif",
+        "Menempatkan pronoun secara presisi sesuai fungsi kalimat: subject, object, possessive determiner, possessive pronoun, reflexive, dan indefinite pronoun.",
+        "(1) Gunakan subject pronoun ('I, he, she, we, they') di posisi subjek dan object pronoun ('me, him, her, us, them') di belakang verb atau preposisi ('between you and me'). "
+        "(2) Bedakan possessive adjective ('its, their, whose' + noun) vs possessive pronoun mandiri ('hers, theirs, ours') dan hindari mencampur 'it's' (= it is) dengan 'its' (miliknya). "
+        "(3) Indefinite pronouns ('each, everyone, anyone, nobody, neither, either') selalu mengambil verb dan rujukan tunggal, sedangkan reflexive ('themselves, itself') hanya dipakai jika subjek melakukan aksi ke diri sendiri.",
+        "'Between the curator and him, the catalog dates matched.' | 'The kelp forest sustains itself through rapid blade growth.' | 'Each specimen carries its own label.'",
+        "Menulis 'Between she and I' sesudah preposisi atau memakai 'their' untuk merujuk subjek 'Each of the lakes'.",
+        "B1-B2", 16, 22, "ITP-TOP-S-P12",
+        [
+            _d("DRILL-ITP-22-Q1", "Because the sea otter grooms ___ fur daily, trapped air bubbles insulate its body in icy kelp beds.",
+               ["its", "it's", "their", "itself"],
+               0, "Bentuk posesif sebelum nomina tunggal 'fur' adalah 'its' (tanpa apostrof)."),
+            _d("DRILL-ITP-22-Q2", "Every research assistant should submit ___ calibration checklist before leaving the cleanroom.",
+               ["his or her", "them", "theirs", "himself"],
+               0, "Subjek 'Every research assistant' bermakna tunggal dan menuntut possessive determiner tunggal di depan 'calibration checklist'."),
+            _d("DRILL-ITP-22-Q3", "Identify the error: '[A] Each of the alpine weather stations [B] transmits [C] their wind-speed readings [D] via radio.'",
+               ["[A] Each of the alpine weather stations", "[B] transmits", "[C] their wind-speed readings", "[D] via radio"],
+               2, "Rujukan subjek tunggal 'Each' harus tunggal ('its wind-speed readings'), bukan 'their'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-23", "STRUCTURE",
+        "Structure Pola 13: Kata Sifat (Adjective) vs Kata Keterangan (Adverb)",
+        "Membedakan modifier untuk nomina/pronoun vs modifier untuk kata kerja, adjektiva, atau adverb lain, termasuk linking verbs & -ly adjectives.",
+        "(1) Adjective menerangkan noun/pronoun dan muncul di belakang linking verbs ('be, seem, appear, become, feel, look, remain, smell, sound, taste'). "
+        "(2) Adverb (umumnya berakhiran -ly) menerangkan verb aksi, adjective, adverb lain, atau seluruh kalimat. "
+        "(3) Waspadai kata bermuka ganda ('fast, hard, late, early') dan adjective berakhiran '-ly' seperti 'friendly, costly, likely, lively, timely'.",
+        "'The acoustic tiles sound remarkably clear.' (remarkably = adverb menjelaskan adjective clear setelah linking verb sound) | 'The instrument performed reliably under cold pressure.'",
+        "Memakai bentuk adjective ('rapid', 'accurate') langsung setelah verb aksi seperti 'operated rapid' alih-alih 'operated rapidly'.",
+        "B1-B2", 15, 23, "ITP-TOP-S-P13",
+        [
+            _d("DRILL-ITP-23-Q1", "After the optical mirror was polished, the distant nebula images appeared ___ sharp.",
+               ["remarkably", "remarkable", "remark", "remarkableness"],
+               0, "Untuk menerangkan adjective 'sharp', dibutuhkan adverb 'remarkably'."),
+            _d("DRILL-ITP-23-Q2", "Despite heavy monsoon gusts, the timber suspension bridge remained ___ above the gorge.",
+               ["stable", "stably", "stability", "stabilize"],
+               0, "Linking verb 'remained' diikuti adjective 'stable', bukan adverb."),
+            _d("DRILL-ITP-23-Q3", "Identify the error: '[A] Deep-ocean pressure gauges [B] must be sealed [C] tight against corrosive [D] saltwater intrusion.'",
+               ["[A] Deep-ocean pressure gauges", "[B] must be sealed", "[C] tight against corrosive", "[D] saltwater intrusion"],
+               2, "Verb pasif 'be sealed' memerlukan adverb manner 'tightly'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-24", "STRUCTURE",
+        "Structure Pola 14: Kalimat Perbandingan (Comparative, Superlative & Double Comparative)",
+        "Menyusun struktur perbandingan setara, lebih, paling, korelatif 'The + comparative..., the + comparative...', serta perbandingan logis ('that of / those of').",
+        "(1) Comparative (1 suku kata: -er + than; >=2 suku kata: more/less + adj/adv + than). Jangan pernah menggabungkan 'more' dan '-er' sekaligus ('more clearer'). "
+        "(2) Superlative (the + -est / the most/least + ... + in/of/among). "
+        "(3) Double comparative: 'The warmer the current, the faster coastal ice melts.' serta wajib pakai 'that of' (tunggal) / 'those of' (jamak) saat membandingkan atribut dua benda.",
+        "'Copper's thermal conductivity is higher than THAT OF cast iron.' | 'The deeper the core sample, the older the trapped pollen grains.'",
+        "Menulis perbandingan tidak setara seperti 'The climate of Bogor is cooler than Jakarta' tanpa 'that of' atau 'more larger than'.",
+        "B2", 16, 24, "ITP-TOP-S-P14",
+        [
+            _d("DRILL-ITP-24-Q1", "The refractive index of flint glass is noticeably higher than ___ ordinary window glass.",
+               ["that of", "those of", "it is", "one of"],
+               0, "Membandingkan nomina tunggal 'The refractive index' membutuhkan pengganti 'that of'."),
+            _d("DRILL-ITP-24-Q2", "___ the ocean trench lies below sea level, the higher the ambient hydrostatic pressure climbs.",
+               ["The deeper", "Deeper", "The deepest", "More deep"],
+               0, "Korelasi sebab-akibat bertingkat memakai pola 'The + comparative ..., the + comparative ...'."),
+            _d("DRILL-ITP-24-Q3", "Identify the error: '[A] Among all three prototypes, [B] the titanium turbine blade [C] rotated most quieter [D] during endurance tests.'",
+               ["[A] Among all three prototypes,", "[B] the titanium turbine blade", "[C] rotated most quieter", "[D] during endurance tests"],
+               2, "Superlative ganda 'most quieter' salah -> perbaiki menjadi 'most quietly'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-25", "STRUCTURE",
+        "Structure Pola 15-16: Kalimat Pasif & Penggunaan Preposisi Khusus",
+        "Memilih konstruksi pasif ('be + V3') sesuai konteks makna serta memasangkan preposisi idiomatis dengan verb, noun, dan adjective secara akurat.",
+        "(1) Active vs Passive: periksa apakah subjek menjadi pelaku atau penerima aksi ('The canal was widened in 1998' bukan 'The canal widened' jika ada objek agen/tujuan eksternal). "
+        "(2) Preposisi ruang/waktu ('at, on, in, between vs among, during vs for, since vs until') dan pasangan wajib adjective/verb + preposisi ('capable of, depend on, consist of, different from, accustomed to + V-ing'). "
+        "(3) Sesudah semua preposisi, bentuk kata kerja wajib berbentuk gerund (-ing).",
+        "'Marine sponges consist primarily of porous silica frames.' | 'Researchers succeeded in isolating the thermophilic enzyme.'",
+        "Menggunakan 'between' untuk lebih dari dua benda terpisah atau memakai 'consist' dalam bentuk pasif ('is consisted of').",
+        "B2", 18, 25, "ITP-TOP-S-P1516",
+        [
+            _d("DRILL-ITP-25-Q1", "Freshwater wetlands play an essential role ___ filtering agricultural runoff before it reaches estuaries.",
+               ["in", "to", "for", "of"],
+               0, "Kolokasi baku: 'play a role in + V-ing'."),
+            _d("DRILL-ITP-25-Q2", "Before standardized clocks, coastal ports ___ local solar noon readings.",
+               ["relied on", "were relied", "relied to", "relying of"],
+               0, "Pasangan preposisi kata kerja intransitif yang benar adalah 'rely on'."),
+            _d("DRILL-ITP-25-Q3", "Identify the error: '[A] Several archival bronze bells [B] were carefully cataloged [C] between [D] all six regional museums.'",
+               ["[A] Several archival bronze bells", "[B] were carefully cataloged", "[C] between", "[D] all six regional museums"],
+               2, "Preposisi distribusi untuk lebih dari dua kelompok ('all six regional museums') memakai 'among', bukan 'between'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-26", "STRUCTURE",
+        "Structure Pola 17: Pilihan Kata Khusus (Make vs Do, Like vs Alike, Another vs Other)",
+        "Membedakan pasangan kata yang mirip tetapi berbeda posisi dan fungsi gramatikal pada Written Expression: make/do, like/alike, another/other/others, say/tell.",
+        "(1) Like (preposisi + noun sebelum/di awal kalimat) vs Alike (predicative adjective di akhir setelah 'are/look/sound', tanpa noun di belakangnya). "
+        "(2) 'Another + singular noun', 'Other + plural/uncount noun', 'Others' (pronoun jamak tanpa noun di belakang), 'The other' (sisa spesifik). "
+        "(3) 'Make' berfokus pada penciptaan/keputusan ('make a discovery, make progress'), sedangkan 'Do' berfokus pada aktivitas/tugas ('do research, do an experiment'); 'Tell + listener + info' vs 'Say + words'.",
+        "'Alike' vs 'Like': 'Like cedar, cypress resists decay.' vs 'Cedar and cypress are remarkably alike.' | 'Scientists conducted other experiments.' vs 'No others matched.'",
+        "Menulis 'Alike tropical storms...' di depan noun atau 'Another regions...' sebelum plural noun.",
+        "B2", 18, 26, "ITP-TOP-S-P17",
+        [
+            _d("DRILL-ITP-26-Q1", "___ obsidian, volcanic pumice cools rapidly during explosive eruptions, though pumice traps numerous gas bubbles.",
+               ["Like", "Alike", "Liking", "Likely"],
+               0, "Di depan nomina 'obsidian', kata pembanding yang berfungsi preposisi adalah 'Like'; 'Alike' tidak bisa mendahului nomina."),
+            _d("DRILL-ITP-26-Q2", "When one coastal tidal gauge malfunctions, marine stations consult two ___ nearby gauges to cross-check readings.",
+               ["other", "another", "others", "the others"],
+               0, "'Two other + plural noun (gauges)' adalah struktur yang tepat; 'another' khusus tunggal dan 'others' berdiri tanpa nomina."),
+            _d("DRILL-ITP-26-Q3", "Identify the error: '[A] Botanists often make [B] extensive field research [C] before classifying [D] newly discovered orchids.'",
+               ["[A] Botanists often make", "[B] extensive field research", "[C] before classifying", "[D] newly discovered orchids"],
+               0, "Kolokasi baku di TOEFL ITP adalah 'do/conduct research', bukan 'make research'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-27", "STRUCTURE",
+        "Structure Pola 18-19: Pengulangan Tidak Perlu (Redundancy) & Urutan Kata (Word Order)",
+        "Menghapus sinonim ganda atau pengulangan makna pada Written Expression serta menyusun urutan frasa nomina/adverb/tanya tak langsung.",
+        "(1) Redundancy yang sering diuji: 'return back -> return', 'repeat again -> repeat', 'advance forward -> advance', 'same identical -> identical', 'two twins -> twins', 'reason ... is because -> reason ... is that'. "
+        "(2) Word Order: 'enough + noun' tetapi 'adjective/adverb + enough' ('strong enough', bukan 'enough strong'); Noun Clause mempertahankan urutan Subject + Verb ('where the ship sank', bukan 'where did the ship sink'). "
+        "(3) Urutan modifier nomina: Determiner -> Opinion -> Size -> Age -> Color -> Origin -> Material -> Noun.",
+        "Salah: 'The instruments did not remain enough stable.' -> Benar: 'stable enough' | Salah: 'Proceed forward to return back.' -> Benar: 'Proceed to return.'",
+        "Menerima frasa 'advance forward' atau 'reason is because' karena terdengar wajar dalam percakapan sehari-hari.",
+        "B2-C1", 18, 27, "ITP-TOP-S-P1819",
+        [
+            _d("DRILL-ITP-27-Q1", "The insulated acoustic wall panels proved ___ to block low-frequency traffic rumble.",
+               ["dense enough", "enough dense", "so dense enough", "densely enough"],
+               0, "Posisi baku 'enough' terhadap adjective adalah setelah adjective ('dense enough')."),
+            _d("DRILL-ITP-27-Q2", "Engineers asked ___ installed inside the flooded tunnel.",
+               ["how quickly the backup pumps were", "how quickly were the backup pumps", "that how quickly were pumps", "quickly how the pumps were"],
+               0, "Pertanyaan tidak langsung di dalam objek verb 'asked' menggunakan urutan normal Subject + Verb."),
+            _d("DRILL-ITP-27-Q3", "Identify the error: '[A] Once calibration finishes, [B] the technician must [C] repeat the baseline scan again [D] before logging values.'",
+               ["[A] Once calibration finishes,", "[B] the technician must", "[C] repeat the baseline scan again", "[D] before logging values"],
+               2, "Kata 'repeat' sudah bermakna mengulang kembali; kata 'again' bersifat redundan.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-28", "READING",
+        "Reading Pola 1-6: Stated/Unstated Details, Inference & Where Questions",
+        "Membedakan pertanyaan detail tersurat, pengecualian NOT/EXCEPT, penyimpulan tersirat, serta menemukan lokasi baris/paragraf informasi.",
+        "(1) Main Idea / Title: sintetiskan kalimat topik semua paragraf tanpa memilih detail sempit atau klaim melampaui teks. "
+        "(2) Stated vs Unstated Detail (NOT / EXCEPT): cari tiga opsi yang cocok dengan teks; opsi yang bertentangan atau tidak tercantum adalah jawabannya. "
+        "(3) Where Questions & Reference: lacak kata kunci khusus dalam pertanyaan untuk menentukan paragraf tepat dan rujukan kata ganti di kalimat sebelumnya.",
+        "Tips Unstated Detail: Pindai kata kunci unik soal di bacaan, cocokkan opsi A-D satu per satu secara eliminatif agar tidak terkecoh asumsi luar bacaan.",
+        "Menjawab soal Reading dari ingatan pengetahuan umum sendiri alih-alih bukti yang tertulis di teks.",
+        "B2", 20, 28, "ITP-TOP-R-P16",
+        [
+            _d("DRILL-ITP-28-Q1", "When an ITP Reading question asks 'All of the following are mentioned EXCEPT...', what must the correct option be?",
+               ["An option either unmentioned in or contradicted by the passage", "The longest option matching Paragraph 1 verbatim", "A synonym of the passage title", "The first noun phrase in the conclusion"],
+               0, "Pada soal EXCEPT/NOT TRUE, tiga pengalih benar menurut bacaan, dan jawaban benar adalah yang tidak disebut/bertentangan."),
+            _d("DRILL-ITP-28-Q2", "When solving 'Where in the passage does the author describe...', which strategy is fastest?",
+               ["Scan paragraphs for key nouns or technical terms mentioned in the question stem", "Read every paragraph backward word by word", "Guess Paragraph 1 for every Where question", "Focus solely on transitional adverbs like 'however'"],
+               0, "Memindai nomina/istilah khusus membantu menunjuk paragraf yang relevan dalam hitungan detik."),
+            _d("DRILL-ITP-28-Q3", "If a passage states 'Unlike copper, which corrodes slowly in salt air, titanium resists marine pitting indefinitely,' what can be inferred?",
+               ["Titanium is better suited than copper for long-term submerged marine sensors.", "Copper breaks instantly upon touching freshwater.", "Titanium weighs twice as much as cast copper.", "Marine sensors cannot use metallic housings."],
+               0, "Inferensi logis langsung menyimpulkan keunggulan daya tahan titanium atas tembaga di lingkungan laut."),
+        ],
+    ),
+    _m(
+        "ITP-MOD-29", "STRUCTURE",
+        "Extras A-B: Regular/Irregular Verbs & Pembentukan Kata (Affixes / Word Forms)",
+        "Menghindari kesalahan bentuk V2/V3 pada kata kerja tak beraturan serta menentukan kelas kata (Noun, Verb, Adjective, Adverb) lewat akhiran (suffix).",
+        "(1) Kuasai bentuk tak beraturan berisiko tinggi: lie-lay-lain (berbaring) vs lay-laid-laid (meletakkan); rise-rose-risen (naik) vs raise-raised-raised (mengangkat); hang-hung-hung vs sink-sank-sunk. "
+        "(2) Akhiran Pembentuk Kata: Noun (-tion, -ment, -ness, -ity, -ance/-ence); Verb (-ize, -ify, -ate, -en); Adjective (-al, -ous, -ive, -ic, -able); Adverb (-ly). "
+        "(3) Pada Written Expression, periksa kecocokan posisi sintaksis dengan kelas kata (mis. noun sesudah article/determiner, adjective sebelum noun).",
+        "Salah: 'The city lies a new cable' -> Benar: 'lays' (membutuhkan objek) | Kelas kata: 'create (V) -> creation (N) -> creative (Adj) -> creatively (Adv)'.",
+        "Tertukar pasangan 'lie/lay' dan 'rise/raise' atau memakai noun ('significance') di posisi adjective sebelum nomina.",
+        "B1-B2", 18, 29, "ITP-TOP-EX-AB",
+        [
+            _d("DRILL-ITP-29-Q1", "After the heavy snowstorm melted, water levels along the lower riverbank ___ nearly two meters.",
+               ["rose", "raised", "risen", "raising"],
+               0, "Intransitif tanpa objek membutuhkan bentuk Simple Past dari 'rise' yaitu 'rose'; 'raise' menuntut objek langsung."),
+            _d("DRILL-ITP-29-Q2", "Archivists praised the ___ restoration of the nineteenth-century maritime atlas.",
+               ["meticulous", "meticulously", "meticulousness", "meticulosity"],
+               0, "Sebelum nomina 'restoration' dibutuhkan adjective 'meticulous'."),
+            _d("DRILL-ITP-29-Q3", "Identify the error: '[A] Archaeologists have [B] carefully laid [C] the fragile clay bowl on velvet [D] and lie beside it to sketch.'",
+               ["[A] Archaeologists have", "[B] carefully laid", "[C] the fragile clay bowl on velvet", "[D] and lie beside it to sketch"],
+               3, "Kesesuaian paralel dengan 'have carefully laid' atau bentuk present lain? Konteks lampau/present: sesudah 'have laid', aksi paralel 'have lain' -> lebih tepat memakai past participle atau finite paralel; tetapi '[D] lie' salah bentuk jika V3 -> 'lain' tidak punya objek. Bentuk 'to sketch' berpasangan dengan aksi present jika kalimat lampau; dengan 'have laid', '[D] lie' salah bentuk (seharusnya 'lain').", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-30", "READING",
+        "Extras C-D: Sinonim Akademik, Antonim, Homofon & Homograf",
+        "Memperkaya ketepatan makna kosakata TOEFL ITP lewat relasi sinonim/antonim akademik serta membedakan kata berbunyi sama atau berejaan sama.",
+        "(1) Sinonim & Antonim TOEFL: 'abundant <-> scarce', 'mitigate <-> intensify', 'lucid <-> obscure', 'plausible <-> implausible', 'ephemeral <-> enduring'. Gunakan konteks petunjuk kontras/sejajar pada bacaan. "
+        "(2) Homofon (bunyi sama, arti dan ejaan beda — krusial untuk Listening): 'bare/bear, stationary/stationery, brake/break, principle/principal, complement/compliment'. "
+        "(3) Homograf (ejaan sama, pelafalan/arti berbeda): 'lead (memimpin / timbal)', 'minute (menit / sangat kecil)', 'wind (angin / memutar)'.",
+        "Listening homofon: 'stationary sensors' (sensor diam) berbeda makna dengan 'stationery supplies' (alat tulis) meski terdengar mirip.",
+        "Tertukar homofon 'principal' (kepala sekolah / utama) dengan 'principle' (prinsip dasar) atau memilih sinonim literal di luar konteks kalimat.",
+        "B2", 16, 30, "ITP-TOP-EX-CD",
+        [
+            _d("DRILL-ITP-30-Q1", "In 'The committee proposed measures to mitigate coastal erosion', the word 'mitigate' is opposite in meaning to:",
+               ["intensify", "lessen", "measure", "prevent"],
+               0, "'Mitigate' bermakna meredakan/mengurangi dampak; antonim langsungnya adalah 'intensify' (memperparah)."),
+            _d("DRILL-ITP-30-Q2", "Which sentence uses the homophone 'principle' vs 'principal' correctly?",
+               ["Thermodynamic conservation is a foundational principle of turbine engineering.", "The school principle opened the annual robotics showcase.", "Always test the core principal before running water trials.", "Solar heat provides principle moisture to coastal clouds."],
+               0, "'Principle' (kata benda) berarti asas/kaidah ilmiah; 'principal' merujuk orang/utama."),
+            _d("DRILL-ITP-30-Q3", "Which pair illustrates homographs (identical spelling with different pronunciation and meaning)?",
+               ["minute (60 seconds) / minute (extremely small)", "pair / pear", "brake / break", "write / right"],
+               0, "'minute' (/mɪnɪt/ waktu vs /maɪˈnjuːt/ sangat kecil) berejaan sama namun beda lafal dan makna."),
+        ],
+    ),
+    _m(
+        "ITP-MOD-31", "STRUCTURE",
+        "Nouns Dasar (Ch. 1-2): Common, Proper, Countable & Uncountable Nouns",
+        "Mengklasifikasikan nomina umum/khusus serta menentukan penggunaan determiner tepat untuk benda terhitung dan tak terhitung.",
+        "(1) Common nouns merujuk entitas umum tanpa huruf kapital ('ocean, theory'), sedangkan Proper nouns merujuk entitas unik berkapital ('Pacific Ocean, Jakarta, Albert Einstein'). "
+        "(2) Countable nouns memiliki bentuk jamak dan dapat diawali 'a/an, several, many, few'; Uncountable nouns hanya berbentuk tunggal dan memakai 'some, much, little, a piece of'. "
+        "(3) Benda akademis yang kerap dikira countable padahal uncountable: research, information, evidence, equipment, weather, luggage.",
+        "Salah: 'many equipments' / 'an advice' -> Benar: 'much equipment' / 'a piece of advice' / 'two studies' (study dapat dihitung sebagai penelitian).",
+        "Menambahkan akhiran -s pada 'evidence', 'research', atau 'weather' atau memakai artikel 'a/an' sebelum nomina tak terhitung.",
+        "B1", 15, 31, "ITP-177-CH0102",
+        [
+            _d("DRILL-ITP-31-Q1", "Before launching field trials, graduate researchers compiled ___ from thirty archival stations.",
+               ["valuable evidence", "many evidences", "an evidence", "a few evidence"],
+               0, "'Evidence' bersifat uncountable sehingga tidak diberi akhiran -s, 'a', atau 'many'."),
+            _d("DRILL-ITP-31-Q2", "Which noun pair contains two uncountable nouns frequently tested on TOEFL ITP?",
+               ["luggage and machinery", "planet and crater", "thesis and hypothesis", "bridge and canal"],
+               0, "'Luggage' dan 'machinery' selalu uncountable (tanpa jamak -s/-ies)."),
+            _d("DRILL-ITP-31-Q3", "Identify the error: '[A] Dr. Hasan collected [B] several new informations [C] regarding coastal erosion [D] along Java.'",
+               ["[A] Dr. Hasan collected", "[B] several new informations", "[C] regarding coastal erosion", "[D] along Java"],
+               1, "'Information' tidak berbentuk jamak dan tidak dipasangkan dengan 'several' -> 'some new information'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-32", "STRUCTURE",
+        "Nouns Lanjutan (Ch. 3-5): Singular/Plural, Collective, Abstract & Possessive Nouns",
+        "Menguasai bentuk jamak tak beraturan, perlakuan kata kerja bagi nomina kolektif/abstrak, serta penulisan apostrof kepemilikan.",
+        "(1) Irregular plurals penting dalam teks akademis: datum->data, phenomenon->phenomena, criterion->criteria, thesis->theses, analysis->analyses, radius->radii, bacterium->bacteria. "
+        "(2) Collective nouns ('committee, staff, audience, flock') dianggap tunggal bila bertindak sebagai satu unit. Abstract nouns ('accuracy, durability, democracy') hampir selalu tunggal. "
+        "(3) Possessive apostrophe: tunggal memakai 's ('the researcher's notebook'), jamak berakhiran -s cukup memakai apostrof ('the students' essays'), dan jamak tak beraturan memakai 's ('children's books').",
+        "'Those three natural phenomena require long-term satellite study.' | 'The faculty's joint report earned national funding.'",
+        "Menganggap 'phenomena' atau 'criteria' sebagai tunggal ('a criteria') atau memindahkan apostrof di tempat yang keliru.",
+        "B1-B2", 16, 32, "ITP-177-CH0305",
+        [
+            _d("DRILL-ITP-32-Q1", "Two strict evaluation ___ determine whether the archival film qualifies for cold storage.",
+               ["criteria", "criterion", "criterions", "criterias"],
+               0, "Sesudah 'Two', dibutuhkan bentuk jamak tak beraturan dari 'criterion' yaitu 'criteria'."),
+            _d("DRILL-ITP-32-Q2", "All four visiting ___ laboratory logs were archived inside the central vault.",
+               ["chemists'", "chemist's", "chemists's", "chemists"],
+               0, "Possessive untuk noun jamak beraturan berakhiran -s ('chemists') memakai apostrof sesudah huruf s."),
+            _d("DRILL-ITP-32-Q3", "Identify the error: '[A] That atmospheric phenomenon [B] have repeatedly puzzled [C] meteorologists across [D] polar observatories.'",
+               ["[A] That atmospheric phenomenon", "[B] have repeatedly puzzled", "[C] meteorologists across", "[D] polar observatories"],
+               1, "Subjek 'That atmospheric phenomenon' berbentuk tunggal, sehingga verb wajib 'has repeatedly puzzled'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-33", "STRUCTURE",
+        "Pronouns Lengkap (Ch. 6-10): Personal, Demonstrative, Reflexive & Interrogative",
+        "Menggunakan seluruh jenis pronoun secara tepat: penunjuk jarak (this/that vs these/those), refleksif penekanan, serta tanya/konektor interogatif.",
+        "(1) Demonstrative: 'this/that' menunjuk tunggal; 'these/those' menunjuk jamak; pada perbandingan formal, 'those of' menggantikan nomina jamak sebelumnya. "
+        "(2) Reflexive/Emphatic ('myself, itself, themselves'): hanya digunakan ketika objek identik dengan subjek atau untuk penekanan langsung ('The dean herself inspected the wing'), BUKAN pengganti subjek/objek biasa ('Contact Maya or myself' -> SALAH). "
+        "(3) Interrogative pronouns ('who, whom, whose, what, which') menjadi kata hubung klausa nomina bila masuk ke kalimat pernyataan.",
+        "'The rainfall patterns of Sumatra differ from THOSE OF Kalimantan.' | 'The automated buoy calibrates itself every noon.'",
+        "Memakai 'these/those' bersama kata benda tunggal atau menaruh 'myself' sebagai pengganti 'me' di akhir frasa.",
+        "B1-B2", 16, 33, "ITP-177-CH0610",
+        [
+            _d("DRILL-ITP-33-Q1", "The mineral densities of basalt boulders exceed ___ most sedimentary sandstone slabs.",
+               ["those of", "that of", "this of", "them"],
+               0, "'The mineral densities' berbentuk jamak sehingga diwakili oleh demonstrative jamak 'those of'."),
+            _d("DRILL-ITP-33-Q2", "___ invented the marine chronometer earned lasting recognition from eighteenth-century navigators.",
+               ["Whoever", "Whomever", "Which", "Whom"],
+               0, "Berfungsi sebagai subjek klausa ('...invented...') sekaligus subjek kalimat utama, maka gunakan 'Whoever'."),
+            _d("DRILL-ITP-33-Q3", "Identify the error: '[A] Please send both [B] draft chapters to Dr. Sari [C] and myself [D] before Tuesday noon.'",
+               ["[A] Please send both", "[B] draft chapters to Dr. Sari", "[C] and myself", "[D] before Tuesday noon"],
+               2, "Objek preposisi 'to' tanpa kesamaan subjek harus memakai 'me', bukan reflexive 'myself'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-34", "STRUCTURE",
+        "Sistem Kala Waktu (Ch. 11-13): Present, Past & Future Tenses Lengkap",
+        "Menyusun urutan waktu yang akurat pada aspek Simple, Continuous, Perfect, dan Perfect Continuous dalam kalimat masa kini, lampau, dan mendatang.",
+        "(1) Present Family: fakta ilmiah permanen selalu Simple Present ('Water boils at 100 C'); tindakan berlanjut hingga kini menggunakan Present Perfect (Continuous). "
+        "(2) Past Family: peristiwa rampung di titik lampau memakai Simple Past; aksi lebih awal sebelum aksi lampau lain memakai Past Perfect ('had + V3'); aksi berproses ketika terpotong aksi lain memakai Past Continuous. "
+        "(3) Future Family: rencana umum memakai 'will + V1'; aksi selesai sebelum waktu tertentu di masa depan memakai Future Perfect ('By 2030, engineers will have finished the line').",
+        "'By the time winter storms arrived, teams had sealed every hatch.' | 'By next October, the observatory will have logged five years of gamma readings.'",
+        "Memakai Simple Past sesudah 'since 2015' atau mencampur will/future langsung ke dalam klausa waktu ('when the tide will rise').",
+        "B1-B2", 18, 34, "ITP-177-CH1113",
+        [
+            _d("DRILL-ITP-34-Q1", "By the time the relief supply ship reached the island, local volunteers ___ rainwater filtration tents.",
+               ["had already assembled", "have already assembled", "will assemble", "were assemble"],
+               0, "Kejadian yang tuntas sebelum titik lampau ('reached') wajib menggunakan Past Perfect ('had already assembled')."),
+            _d("DRILL-ITP-34-Q2", "Once the coastal sensor array ___ its diagnostic cycle tomorrow, field teams will download the archive.",
+               ["completes", "will complete", "had completed", "completed"],
+               0, "Klausa waktu bersyarat 'Once...' bermakna masa depan memakai Simple Present ('completes'), bukan 'will complete'."),
+            _d("DRILL-ITP-34-Q3", "Identify the error: '[A] Marine biologists [B] have observed this reef corridor [C] since they establish [D] the sanctuary in 2014.'",
+               ["[A] Marine biologists", "[B] have observed this reef corridor", "[C] since they establish", "[D] the sanctuary in 2014"],
+               2, "Kejadian awal penanda 'in 2014' setelah 'since' wajib berbentuk Simple Past ('established').", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-35", "STRUCTURE",
+        "Modals & Phrasal Verbs Akademik (Ch. 14-15)",
+        "Menguasai nuansa fungsi modal (ability, obligation, deduction) serta makna phrasal verbs yang kerap muncul dalam Reading dan Listening ITP.",
+        "(1) Modals & Semimodals: 'must/have to' (keharusan), 'must not' (larangan) berbeda jauh dengan 'do not have to' (tidak perlu); 'used to + V1' (kebiasaan lampau) vs 'be used to + V-ing' (terbiasa). "
+        "(2) Phrasal Verbs inti: 'bring about' (menyebabkan), 'carry out' (melaksanakan), 'come across' (menemukan tanpa sengaja), 'figure out' (memecahkan), 'put off' (menunda), 'turn down' (menolak), 'run out of' (kehabisan). "
+        "(3) Pronoun objek pada separable phrasal verb wajib diletakkan di tengah ('turn it down', bukan 'turn down it').",
+        "'Scientists carried out three trials to bring about cleaner smelting.' | 'Night-shift observers are used to working under red lamp light.'",
+        "Menaruh objek pronoun di belakang partikel ('put off it') atau salah mengartikan 'mustn't' sebagai tidak wajib.",
+        "B2", 18, 35, "ITP-177-CH1415",
+        [
+            _d("DRILL-ITP-35-Q1", "Field technicians ___ working inside humid mangrove stations because they complete annual rotations there.",
+               ["are used to", "used to", "are used for", "using to"],
+               0, "'Be used to + V-ing (working)' berarti sudah terbiasa terhadap suatu kondisi."),
+            _d("DRILL-ITP-35-Q2", "When the committee requested an extra revision week, the journal editor politely decided to ___ until Monday.",
+               ["put it off", "put off it", "put off them", "putting it off"],
+               0, "Objek pronoun 'it' pada separable phrasal verb 'put off' wajib diletakkan di antara verb dan partikel."),
+            _d("DRILL-ITP-35-Q3", "Identify the error: '[A] Research assistants [B] did not must calibrate [C] the spectrometer twice [D] during idle weekends.'",
+               ["[A] Research assistants", "[B] did not must calibrate", "[C] the spectrometer twice", "[D] during idle weekends"],
+               1, "Modal 'must' tidak pernah digabungkan dengan auxiliary 'did not' -> gunakan 'did not have to calibrate'.", "ERROR_IDENTIFICATION"),
+        ],
+    ),
+    _m(
+        "ITP-MOD-36", "LISTENING",
+        "Dialog Sehari-hari, Ungkapan Idiom & Slang Kampus (Listening Practice Mastery)",
+        "Mengenali ungkapan idiomatis dan percakapan keseharian kampus Amerika Utara agar respons Listening Part A cepat dan akurat.",
+        "(1) Pembicara mahasiswa sering memakai idiom informal daripada pernyataan literal: 'call it a day' (mengakhiri pekerjaan hari ini), 'hit the books' (belajar giat), 'under the weather' (kurang enak badan), 'out of the blue' (tiba-tiba), 'pull an all-nighter' (begadang belajar/mengerjakan tugas). "
+        "(2) 'I couldn't agree more' berarti setuju penuh; 'You can say that again' berarti membenarkan pernyataan lawan bicara; 'Count me in' berarti ikut serta; 'Up in the air' berarti belum pasti. "
+        "(3) Jangan pernah menerjemahkan idiom kata demi kata secara harfiah.",
+        "M: 'Are we keeping the outdoor botany lecture despite the wind?' | W: 'Our plans are still up in the air.' | Makna: Keputusan akhir belum ditentukan.",
+        "Mengira 'up in the air' berkaitan dengan penerbangan pesawat atau 'burn the midnight oil' mengenai kompor minyak.",
+        "B1-B2", 15, 36, "ITP-177-IDIOM",
+        [
+            _d("DRILL-ITP-36-Q1", "Woman: 'My optics notes are still disorganized and the quiz is tomorrow.' Man: 'Looks like you'll be burning the midnight oil tonight.' — What does the man mean?",
+               ["The woman will probably study late into the night.", "The woman should light oil lamps in her dorm.", "The optics laboratory has a fuel leak.", "Tomorrow's quiz was canceled."],
+               0, "'Burn the midnight oil' berarti bekerja atau belajar hingga larut malam."),
+            _d("DRILL-ITP-36-Q2", "Man: 'This acoustic booth is impossibly cramped.' Woman: 'You can say that again!' — How does the woman react?",
+               ["She strongly agrees with the man's complaint.", "She could not hear what the man said.", "She wants the man to repeat the measurement.", "She prefers studying inside the cramped booth."],
+               0, "'You can say that again!' mengekspresikan persetujuan kuat, bukan permintaan mengulang ucapan."),
+            _d("DRILL-ITP-36-Q3", "Which idiom means 'postpone a decision because nothing is settled yet'?",
+               ["up in the air", "on cloud nine", "a piece of cake", "cost an arm and a leg"],
+               0, "'Up in the air' merujuk situasi atau jadwal yang masih belum diputuskan."),
+        ],
+    ),
+]

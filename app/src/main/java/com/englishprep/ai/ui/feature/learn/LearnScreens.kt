@@ -94,6 +94,7 @@ import kotlinx.coroutines.launch
 fun LearnRoute(
     onOpenModule: (String) -> Unit,
     onAskTutor: (String) -> Unit = {},
+    onOpenVocab: () -> Unit = {},
     viewModel: LearnViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -105,6 +106,7 @@ fun LearnRoute(
         onToggleMaterialExpanded = viewModel::toggleMaterialExpanded,
         onOpenModule = onOpenModule,
         onAskTutor = onAskTutor,
+        onOpenVocab = onOpenVocab,
     )
 }
 
@@ -117,6 +119,7 @@ fun LearnScreen(
     onSelectMaterialBank: () -> Unit = {},
     onToggleMaterialExpanded: (String) -> Unit = {},
     onAskTutor: (String) -> Unit = {},
+    onOpenVocab: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     if (state.isLoading) {
@@ -127,8 +130,8 @@ fun LearnScreen(
     }
 
     val availableSections = when (state.selectedExam) {
-        ExamId.ITP_L1 -> listOf(ExamSection.LISTENING, ExamSection.STRUCTURE, ExamSection.READING)
-        ExamId.IBT_2026, ExamId.IELTS_ACADEMIC -> listOf(
+        ExamId.ITP_L1, ExamId.ITP_L2 -> listOf(ExamSection.LISTENING, ExamSection.STRUCTURE, ExamSection.READING)
+        ExamId.IBT_2026, ExamId.IELTS_ACADEMIC, ExamId.IELTS_GENERAL -> listOf(
             ExamSection.LISTENING,
             ExamSection.READING,
             ExamSection.WRITING,
@@ -189,6 +192,14 @@ fun LearnScreen(
                                     modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
                                 )
                             }
+                        }
+                        item {
+                            FilterChip(
+                                selected = false,
+                                onClick = onOpenVocab,
+                                label = { Text("Kosakata") },
+                                modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                            )
                         }
                     }
                     state.lastReadModuleId?.let { lastId ->

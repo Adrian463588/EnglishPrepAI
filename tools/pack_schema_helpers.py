@@ -9,12 +9,22 @@ REQUIRED_SECTIONS_BLUEPRINT = {
         "duration": 115,
         "sections": {"LISTENING": 50, "STRUCTURE": 40, "READING": 50},
     },
+    "ITP_L2": {
+        "total": 95,
+        "duration": 70,
+        "sections": {"LISTENING": 30, "STRUCTURE": 25, "READING": 40},
+    },
     "IBT_2026": {
         "total": 120,
         "duration": 90,
         "sections": {"READING": 50, "LISTENING": 47, "WRITING": 12, "SPEAKING": 11},
     },
     "IELTS_ACADEMIC": {
+        "total": 85,
+        "duration": 165,
+        "sections": {"LISTENING": 40, "READING": 40, "WRITING": 2, "SPEAKING": 3},
+    },
+    "IELTS_GENERAL": {
         "total": 85,
         "duration": 165,
         "sections": {"LISTENING": 40, "READING": 40, "WRITING": 2, "SPEAKING": 3},

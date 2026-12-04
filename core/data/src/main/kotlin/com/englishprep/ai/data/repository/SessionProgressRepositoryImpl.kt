@@ -255,6 +255,45 @@ class SessionProgressRepositoryImpl @Inject constructor(
     override suspend fun tryStartStrictAudio(sessionId: String, assetId: String): Boolean =
         sessionDao.insertStrictAudioPlay(StrictAudioPlayEntity(sessionId, assetId)) != -1L
 
+    override fun observeVocabReviews(): Flow<List<com.englishprep.ai.data.room.VocabReviewEntity>> =
+        sessionDao.observeVocabReviews()
+
+    override suspend fun recordVocabReview(
+        entryId: String,
+        rating: com.englishprep.ai.domain.learning.ReviewRating,
+        nowMs: Long,
+    ) {
+        val existing = sessionDao.getVocabReview(entryId)
+        val prevState = if (existing != null) {
+            com.englishprep.ai.domain.learning.ReviewCardState(
+                entryId = existing.entryId,
+                intervalDays = existing.intervalDays,
+                easeFactor = existing.easeFactor,
+                repetitions = existing.repetitions,
+                lapses = existing.lapses,
+                lastReviewedAt = existing.lastReviewedAt,
+                nextReviewAt = existing.nextReviewAt,
+            )
+        } else {
+            com.englishprep.ai.domain.learning.ReviewCardState(entryId = entryId)
+        }
+        val next = com.englishprep.ai.domain.learning.SpacedRepetitionScheduler.scheduleNext(prevState, rating, nowMs)
+        sessionDao.upsertVocabReview(
+            com.englishprep.ai.data.room.VocabReviewEntity(
+                entryId = next.entryId,
+                intervalDays = next.intervalDays,
+                easeFactor = next.easeFactor,
+                repetitions = next.repetitions,
+                lapses = next.lapses,
+                lastReviewedAt = next.lastReviewedAt,
+                nextReviewAt = next.nextReviewAt,
+            ),
+        )
+    }
+
+    override suspend fun getRecentWrongQuestionIds(examId: ExamId, limit: Int): List<String> =
+        sessionDao.getRecentWrongQuestionIds(examId.name, limit * 2).distinct().take(limit)
+
     override suspend fun exportBackupJson(): String {
         val payload = BackupPayloadDto(
             schemaVersion = 1,

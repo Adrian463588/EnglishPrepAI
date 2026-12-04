@@ -24,6 +24,8 @@ import com.englishprep.ai.domain.models.PassageItem
 import com.englishprep.ai.domain.models.QuestionItem
 import com.englishprep.ai.domain.models.ScoreEstimate
 import com.englishprep.ai.domain.models.TaskType
+import com.englishprep.ai.domain.models.VocabCategory
+import com.englishprep.ai.domain.models.VocabEntry
 import com.englishprep.ai.data.datastore.UserSettings
 import com.englishprep.ai.scoring.ItpScoringEngine
 import com.englishprep.ai.scoring.ItpSectionRawInput
@@ -44,6 +46,8 @@ import com.englishprep.ai.ui.feature.profile.ProfileUiState
 import com.englishprep.ai.ui.feature.results.QuestionReviewRow
 import com.englishprep.ai.ui.feature.results.ResultsScreen
 import com.englishprep.ai.ui.feature.results.ResultsUiState
+import com.englishprep.ai.ui.feature.vocab.VocabFlashcardScreen
+import com.englishprep.ai.ui.feature.vocab.VocabUiState
 import com.englishprep.ai.ui.theme.EnglishPrepTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.collections.immutable.persistentListOf
@@ -605,6 +609,60 @@ class ExamMateScreenshotTest {
             onSeekAudio = {},
             onSetSpeed = {},
             onToggleBookmark = {},
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun vocab_flashcard_light() {
+        capture("vocab_flashcard_light") {
+            EnglishPrepTheme(darkTheme = false, reduceMotion = true) {
+                SampleVocabFlashcard()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp")
+    fun vocab_flashcard_dark() {
+        capture("vocab_flashcard_dark") {
+            EnglishPrepTheme(darkTheme = true, reduceMotion = true) {
+                SampleVocabFlashcard()
+            }
+        }
+    }
+
+    @Composable
+    private fun SampleVocabFlashcard() {
+        VocabFlashcardScreen(
+            state = VocabUiState(
+                isLoading = false,
+                isFlashcardMode = true,
+                entries = persistentListOf(
+                    VocabEntry(
+                        id = "VOCAB-001",
+                        category = VocabCategory.ACADEMIC,
+                        term = "mitigate",
+                        ipa = "/ˈmɪt.ɪ.ɡeɪt/",
+                        indonesian = "mengurangi / meredakan",
+                        definition = "To make less severe, harmful, or painful.",
+                        example = "Coastal wetlands help mitigate storm surges during tropical cyclones.",
+                        extraForms = "mitigation (n.), mitigated (adj.)",
+                        examScope = "ALL",
+                    ),
+                ),
+                cardRevealed = true,
+                dueCount = 12,
+                totalCount = 219,
+            ),
+            onBack = {},
+            onSelectCategory = {},
+            onSearchChange = {},
+            onSetFlashcardMode = {},
+            onRevealCard = {},
+            onRateCard = { _, _ -> },
+            onNextCard = {},
+            onSpeak = {},
         )
     }
 }

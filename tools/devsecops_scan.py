@@ -51,7 +51,7 @@ def check_gradlew_executable() -> list[str]:
 def check_forbidden_tracked_paths(files: list[str]) -> list[str]:
     errors: list[str] = []
     cred_re = re.compile(r"\.(jks|keystore|p12|pem|key)$|(^|/)(keystore|local)\.properties$")
-    ml_re = re.compile(r"\.(litertlm|onnx|gguf|tflite)$|^material_bank/official_reference_pdfs/.*\.pdf$")
+    ml_re = re.compile(r"\.(litertlm|onnx|gguf|tflite)$|^material_bank/(official_reference_pdfs/.*\.pdf|TOEFLITP/)")
     for path in files:
         if cred_re.search(path):
             errors.append(f"Tracked credential/keystore artifact forbidden in Git: {path}")
@@ -118,15 +118,23 @@ def check_offline_packs_and_bank() -> list[str]:
     errors: list[str] = []
     idx = json.loads((ROOT / "packs/index.json").read_text(encoding="utf-8"))
     packs = idx["packs"] if isinstance(idx, dict) else idx
-    if len(packs) != 15:
-        errors.append(f"Expected 15 packs in packs/index.json, found {len(packs)}")
+    if len(packs) != 18:
+        errors.append(f"Expected 18 packs in packs/index.json, found {len(packs)}")
     ready = [p for p in packs if p.get("status") == "READY"]
-    if len(ready) != 15:
-        errors.append(f"Expected 15 READY packs, found {len(ready)}")
+    if len(ready) != 18:
+        errors.append(f"Expected 18 READY packs, found {len(ready)}")
     bank = json.loads((ROOT / "app/src/main/assets/material_bank/material_bank.json").read_text(encoding="utf-8"))
     entries = bank["entries"] if isinstance(bank, dict) else bank
     if len(entries) < 30:
         errors.append(f"Expected >= 30 Material Bank digests, found {len(entries)}")
+    vocab_path = ROOT / "app/src/main/assets/curriculum/vocab_bank.json"
+    if not vocab_path.is_file():
+        errors.append("Missing app/src/main/assets/curriculum/vocab_bank.json")
+    else:
+        vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
+        ventries = vocab["entries"] if isinstance(vocab, dict) else vocab
+        if len(ventries) < 180:
+            errors.append(f"Expected >= 180 Vocab Bank entries, found {len(ventries)}")
     return errors
 
 
@@ -146,7 +154,7 @@ def main() -> int:
 
     print(
         f"DevSecOps scan passed: {len(files)} tracked files, 0 secrets/signing hygiene issues, "
-        "manifest/R8 hardened, 15 READY packs & offline Material Bank intact."
+        "manifest/R8 hardened, 18 READY packs & offline Material Bank + Vocab Bank intact."
     )
     return 0
 

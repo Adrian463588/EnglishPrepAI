@@ -43,4 +43,43 @@ class ExamMateMigrationTest {
             }
         }
     }
+
+    @Test
+    fun upgradesDatabaseFromV1ToV3WithVocabReviewsAndPreservesSessions() {
+        val fileName = "exam-mate-migration-v3.db"
+        InstrumentationRegistry.getInstrumentation().targetContext.deleteDatabase(fileName)
+        migration.createDatabase(fileName, 1).use { database ->
+            database.execSQL(
+                """
+                INSERT INTO exam_sessions (id, examId, packId, mode, title, startAt, deadlineAt,
+                lastSavedAt, state, elapsedMonotonicCheckpointMs, currentQuestionIndex, scorePolicyVersion)
+                VALUES ('attempt-v3', 'ITP_L1', 'ITP-L1-01', 'PRACTICE', 'ITP practice', 100, 1000,
+                200, 'SUBMITTED', 100, 5, 'v1.0-non-official')
+                """.trimIndent(),
+            )
+        }
+        migration.runMigrationsAndValidate(
+            fileName,
+            3,
+            true,
+            EnglishPrepDatabase.MIGRATION_1_2,
+            EnglishPrepDatabase.MIGRATION_2_3,
+        ).use { database ->
+            database.query("SELECT currentQuestionIndex FROM exam_sessions WHERE id = 'attempt-v3'").use {
+                assertTrue(it.moveToFirst())
+                assertEquals(5, it.getInt(0))
+            }
+            database.execSQL(
+                """
+                INSERT INTO vocab_reviews (entryId, intervalDays, easeFactor, repetitions, lapses, lastReviewedAt, nextReviewAt)
+                VALUES ('VOCAB-001', 6, 2.5, 2, 0, 1000, 519400000)
+                """.trimIndent(),
+            )
+            database.query("SELECT intervalDays, repetitions FROM vocab_reviews WHERE entryId = 'VOCAB-001'").use {
+                assertTrue(it.moveToFirst())
+                assertEquals(6, it.getInt(0))
+                assertEquals(2, it.getInt(1))
+            }
+        }
+    }
 }

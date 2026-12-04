@@ -16,13 +16,18 @@ object ExamSchedule {
                 Rule(ExamSection.STRUCTURE, 40, 25),
                 Rule(ExamSection.READING, 50, 55),
             )
+            ExamId.ITP_L2 -> listOf(
+                Rule(ExamSection.LISTENING, 30, 22),
+                Rule(ExamSection.STRUCTURE, 25, 17),
+                Rule(ExamSection.READING, 40, 31),
+            )
             ExamId.IBT_2026 -> listOf(
                 Rule(ExamSection.READING, 50, 30),
                 Rule(ExamSection.LISTENING, 47, 29),
                 Rule(ExamSection.WRITING, 12, 23),
                 Rule(ExamSection.SPEAKING, 11, 8),
             )
-            ExamId.IELTS_ACADEMIC -> listOf(
+            ExamId.IELTS_ACADEMIC, ExamId.IELTS_GENERAL -> listOf(
                 Rule(ExamSection.LISTENING, 40, 30),
                 Rule(ExamSection.READING, 40, 60),
                 Rule(ExamSection.WRITING, 2, 60),

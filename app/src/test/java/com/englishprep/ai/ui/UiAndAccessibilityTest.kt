@@ -37,10 +37,13 @@ import com.englishprep.ai.domain.models.ExamSection
 import com.englishprep.ai.domain.models.GradingOutcome
 import com.englishprep.ai.domain.models.MaterialBankEntry
 import com.englishprep.ai.domain.models.MediaAssetItem
+import com.englishprep.ai.domain.models.MistakeRecordItem
 import com.englishprep.ai.domain.models.PackStatus
 import com.englishprep.ai.domain.models.PassageItem
 import com.englishprep.ai.domain.models.QuestionItem
 import com.englishprep.ai.domain.models.TaskType
+import com.englishprep.ai.domain.models.VocabCategory
+import com.englishprep.ai.domain.models.VocabEntry
 import com.englishprep.ai.domain.security.SecurityPostureEvaluator
 import com.englishprep.ai.scoring.ItpScoringEngine
 import com.englishprep.ai.scoring.ItpSectionRawInput
@@ -71,6 +74,8 @@ import com.englishprep.ai.ui.feature.progress.WeakModuleRow
 import com.englishprep.ai.ui.feature.results.QuestionReviewRow
 import com.englishprep.ai.ui.feature.results.ResultsScreen
 import com.englishprep.ai.ui.feature.results.ResultsUiState
+import com.englishprep.ai.ui.feature.vocab.VocabFlashcardScreen
+import com.englishprep.ai.ui.feature.vocab.VocabUiState
 import com.englishprep.ai.ui.theme.EnglishPrepTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -1306,5 +1311,123 @@ class UiAndAccessibilityTest {
         composeRule.onNodeWithText("Konten & Cadangan Offline").assertIsDisplayed()
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Zona Berbahaya"))
         composeRule.onNodeWithText("Zona Berbahaya").assertIsDisplayed()
+    }
+
+    @Test
+    fun `vocabFlashcardScreen toggles Kamus and Flashcards reveals answer and keeps 48dp rate buttons`() {
+        val sampleVocab = listOf(
+            VocabEntry(
+                id = "VOCAB-001",
+                category = VocabCategory.ACADEMIC,
+                term = "ubiquitous",
+                ipa = "/juːˈbɪk.wɪ.təs/",
+                indonesian = "ada di mana-mana",
+                definition = "Present, appearing, or found everywhere.",
+                example = "Smartphones have become ubiquitous in university classrooms.",
+                examScope = "ALL",
+            ),
+        )
+        var lastRatedId: String? = null
+        composeRule.setContent {
+            var flashcardMode by remember { mutableStateOf(false) }
+            var revealed by remember { mutableStateOf(false) }
+            EnglishPrepTheme(reduceMotion = true) {
+                VocabFlashcardScreen(
+                    state = VocabUiState(
+                        isLoading = false,
+                        isFlashcardMode = flashcardMode,
+                        entries = persistentListOf(sampleVocab[0]),
+                        cardRevealed = revealed,
+                        dueCount = 1,
+                        totalCount = 1,
+                    ),
+                    onBack = {},
+                    onSelectCategory = {},
+                    onSearchChange = {},
+                    onSetFlashcardMode = { flashcardMode = it },
+                    onRevealCard = { revealed = true },
+                    onRateCard = { id, _ -> lastRatedId = id },
+                    onNextCard = {},
+                    onSpeak = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("Kosakata & Flashcards").assertIsDisplayed()
+        composeRule.onNodeWithText("ada di mana-mana").assertIsDisplayed()
+        composeRule.onNodeWithText("Flashcards (1)").performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Tampilkan Arti").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Tampilkan Arti").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Ulangi").performScrollTo().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Ingat").performScrollTo().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Mudah").performScrollTo().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Ingat").performClick()
+        assertEquals("VOCAB-001", lastRatedId)
+    }
+
+    @Test
+    fun `progressScreen renders Buku Kesalahan and triggers mistake retry session`() {
+        var retryClicked = false
+        composeRule.setContent {
+            EnglishPrepTheme(reduceMotion = true) {
+                ProgressScreen(
+                    state = ProgressUiState(
+                        isLoading = false,
+                        selectedExam = ExamId.ITP_L1,
+                        mistakeItems = persistentListOf(
+                            MistakeRecordItem(
+                                questionId = "ITP-L1-01-S12",
+                                prompt = "Never before ____ such rapid sediment shift been recorded.",
+                                sectionLabel = "Structure & Written Expression",
+                                examId = ExamId.ITP_L1,
+                                moduleId = "ITP-MOD-04",
+                            ),
+                        ),
+                    ),
+                    onOpenResults = {},
+                    onOpenModule = {},
+                    onOpenPractice = {},
+                    onRetryMistakes = { retryClicked = true },
+                )
+            }
+        }
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Buku Kesalahan"))
+        composeRule.onNodeWithText("Buku Kesalahan").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Ulangi Soal Salah (1)"))
+        composeRule.onNodeWithText("Ulangi Soal Salah (1)").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Ulangi Soal Salah (1)").performClick()
+        assertTrue(retryClicked)
+    }
+
+    @Test
+    fun `homeScreen shows 5-exam switcher including TOEFL ITP Level 2 and IELTS General Training`() {
+        composeRule.setContent {
+            var showSwitcher by remember { mutableStateOf(false) }
+            EnglishPrepTheme(reduceMotion = true) {
+                HomeScreen(
+                    state = HomeUiState(
+                        isLoading = false,
+                        selectedExam = ExamId.ITP_L1,
+                        showExamSwitcher = showSwitcher,
+                    ),
+                    onOpenSwitcher = { showSwitcher = true },
+                    onDismissSwitcher = { showSwitcher = false },
+                    onSelectExam = {},
+                    onPrimaryAction = {},
+                    onOpenModule = {},
+                    onOpenPractice = {},
+                    onOpenChat = {},
+                    onOpenProfileAi = {},
+                    onOpenVocab = {},
+                )
+            }
+        }
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Kosakata & Flashcards"))
+        composeRule.onNodeWithText("Kosakata & Flashcards").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("English Prep"))
+        composeRule.onNodeWithContentDescription("Ganti jenis ujian (TOEFL ITP Level 1)").performClick()
+        composeRule.onNodeWithText("TOEFL ITP Level 2").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("IELTS General Training").performScrollTo().assertIsDisplayed()
     }
 }

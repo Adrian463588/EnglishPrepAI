@@ -223,6 +223,23 @@ interface SessionDao {
 
     @Query("DELETE FROM study_progress")
     suspend fun clearAllStudyProgress()
+
+    @Query("SELECT * FROM vocab_reviews ORDER BY nextReviewAt ASC")
+    fun observeVocabReviews(): Flow<List<VocabReviewEntity>>
+
+    @Query("SELECT * FROM vocab_reviews WHERE entryId = :entryId LIMIT 1")
+    suspend fun getVocabReview(entryId: String): VocabReviewEntity?
+
+    @Upsert
+    suspend fun upsertVocabReview(review: VocabReviewEntity)
+
+    @Query(
+        "SELECT ua.questionId FROM user_answers ua " +
+            "INNER JOIN exam_sessions es ON ua.sessionId = es.id " +
+            "WHERE es.examId = :examId AND es.state = 'SUBMITTED' AND ua.autoCheckResultJson LIKE 'false|%' " +
+            "ORDER BY ua.updatedAt DESC LIMIT :limit",
+    )
+    suspend fun getRecentWrongQuestionIds(examId: String, limit: Int = 12): List<String>
 }
 
 @Dao

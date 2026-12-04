@@ -1830,6 +1830,2326 @@
         }
       ],
       "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-11",
+      "examId": "ITP_L1",
+      "section": "READING",
+      "title": "Strategi TOEFL ITP, Sistem Skor 310-677 & Manajemen Waktu",
+      "objective": "Menguasai peta format Listening, Structure, Reading, konversi skala 310-677 tanpa penalti salah, serta strategi pacing tiga seksi.",
+      "theory": "(1) TOEFL ITP Level 1 terdiri dari Listening Comprehension (50 soal, 35 menit), Structure & Written Expression (40 soal, 25 menit), dan Reading Comprehension (50 soal, 55 menit). (2) Tidak ada pengurangan nilai untuk jawaban salah, sehingga tidak boleh ada nomor yang dibiarkan kosong saat waktu hampir habis. (3) Skor mentah tiap seksi dikonversi ke skala ETS 31-68 (Listening/Structure) dan 31-67 (Reading), lalu dijumlahkan, dikali 10, dan dibagi 3.",
+      "workedExample": "Skor mentah target LPDP Magister Dalam Negeri (500): perkiraan ~33 Listening, ~27 Structure, ~34 Reading | Pacing Structure: ~35 detik per butir, tandai soal ragu lalu tebak terarah di akhir.",
+      "commonMistake": "Mengosongkan 5 nomor terakhir di Reading karena kehabisan waktu atau menghabiskan 2 menit pada satu soal Structure Part A.",
+      "difficulty": "B1",
+      "estimatedMinutes": 12,
+      "sortIndex": 11,
+      "license": "Original",
+      "provenance": "ITP-TOP-INTRO",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-11-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "In TOEFL ITP Level 1, which tactic maximizes score when 20 seconds remain on a section?",
+          "options": [
+            "Fill every remaining answer bubble strategically because wrong answers carry zero penalty",
+            "Leave uncertain questions blank to avoid negative marking",
+            "Ask the proctor to transfer unused minutes from Listening",
+            "Erase earlier answers to match fewer options"
+          ],
+          "answer": "Fill every remaining answer bubble strategically because wrong answers carry zero penalty",
+          "explanation": "TOEFL ITP tidak mengenakan penalti pengurangan skor atas jawaban keliru."
+        },
+        {
+          "id": "DRILL-ITP-11-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Approximately how much time is allocated per question in Structure & Written Expression (40 items / 25 minutes)?",
+          "options": [
+            "About 37 seconds per question",
+            "About 90 seconds per question",
+            "About 10 seconds per question",
+            "About 3 minutes per question"
+          ],
+          "answer": "About 37 seconds per question",
+          "explanation": "25 menit (1.500 detik) dibagi 40 butir menghasilkan rata-rata 37,5 detik per nomor."
+        },
+        {
+          "id": "DRILL-ITP-11-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which three sections belong to standard TOEFL ITP Level 1?",
+          "options": [
+            "Listening Comprehension, Structure and Written Expression, and Reading Comprehension",
+            "Listening, Writing Essay, and Speaking Interview",
+            "Vocabulary Dictation, Essay Writing, and Grammar",
+            "Reading, Speaking, and Computer Adaptive Math"
+          ],
+          "answer": "Listening Comprehension, Structure and Written Expression, and Reading Comprehension",
+          "explanation": "TOEFL ITP Level 1 mengukur Listening, Structure & Written Expression, dan Reading (140 butir / 115 menit)."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-12",
+      "examId": "ITP_L1",
+      "section": "LISTENING",
+      "title": "Listening Pola Lengkap: Dialog Singkat, Percakapan Panjang & Kuliah Akademik",
+      "objective": "Mengenali variasi strategi Listening mulai restatement, negative emphasis, conditional/wish, phrasal verbs, hingga organisasi topik kuliah.",
+      "theory": "(1) Short Dialogues: fokus pada garis terakhir pembicara kedua; hindari jebakan kata bunyi mirip (sound-alike distractors). (2) Long Conversations & Long Talks: simak dua kalimat pembuka untuk menangkap topik utama, lokasi, pembicara, serta urutan kronologis rincian. (3) Kenali perbedaan variasi soal format CBT/iBT seperti memilih dua jawaban atau menyusun urutan proses.",
+      "workedExample": "W: 'Could I borrow your lab coat?' M: 'Hardly a day goes by without someone asking, and mine is at the cleaners.' | Implikasi: Peminjam tidak dapat memakainya karena jas masih di binatu.",
+      "commonMistake": "Memilih jawaban karena kata 'cleaners' atau 'coat' persis terdengar pada audio padahal makna klausa bertolak belakang.",
+      "difficulty": "B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 12,
+      "license": "Original",
+      "provenance": "ITP-TOP-L-POLA13",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-12-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Man: 'Did Dr. Lin approve the field trip budget?' Woman: 'If only the dean had signed the form before Friday!' — What does the woman mean?",
+          "options": [
+            "The budget has not been approved yet because a signature is still missing.",
+            "The dean signed the approval last Thursday.",
+            "Dr. Lin canceled the field trip permanently.",
+            "Both speakers forgot to write the budget proposal."
+          ],
+          "answer": "The budget has not been approved yet because a signature is still missing.",
+          "explanation": "Klausa 'If only + past perfect' mengungkapkan fakta berlawanan: tanda tangan belum diperoleh."
+        },
+        {
+          "id": "DRILL-ITP-12-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "When listening to a 2-minute university lecture (Part C), where is the main topic most commonly introduced?",
+          "options": [
+            "Within the first two or three sentences",
+            "Only inside the very last sentence",
+            "Inside the fourth question option",
+            "Before the narrator begins speaking"
+          ],
+          "answer": "Within the first two or three sentences",
+          "explanation": "Pembicara Part C hampir selalu memperkenalkan tema kuliah pada dua kalimat pembuka."
+        },
+        {
+          "id": "DRILL-ITP-12-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which distraction trap appears most frequently in Listening Part A?",
+          "options": [
+            "Options repeating similar-sounding words from the audio with distorted meaning",
+            "Options printed in a different language",
+            "Options listing five grammatical tags",
+            "Options referencing graphs not shown in ITP"
+          ],
+          "answer": "Options repeating similar-sounding words from the audio with distorted meaning",
+          "explanation": "Pengalih bunyi mirip (homofon/kata sama) sering menjebak peserta yang tidak menyimak makna keseluruhan."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-13",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 1: Subjek, Objek & Klausa Nomina (Noun Clauses)",
+      "objective": "Mengenali berbagai bentuk pengisi subjek dan objek kalimat akademik termasuk noun phrase, gerund phrase, to-infinitive phrase, dan noun clause.",
+      "theory": "(1) Setiap klausa utama berbahasa Inggris wajib memiliki minimal satu Subject dan satu Main Verb finit. (2) Posisi Subject/Object dapat diisi oleh noun, pronoun, gerund ('Studying regularly helps'), infinitive, maupun noun clause ('What geologists discovered reshaped dating methods'). (3) Pada noun clause pembuka dengan konektor what/that/whether, urutan sesudah konektor adalah Subject + Verb (bukan inversi tanya).",
+      "workedExample": "'That tidal turbines generate steady power ___ well documented.' -> 'is' (seluruh klausa 'That...' dihitung subjek tunggal) | 'Scientists examine how ocean currents distribute heat.' (urutan S+V sesudah 'how').",
+      "commonMistake": "Mengulang subjek ganda setelah frasa panjang (misalnya 'The coastal aquifer it supplies...') atau memakai inversi tanya di dalam noun clause.",
+      "difficulty": "B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 13,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P01",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-13-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "___ geothermal vents support dense deep-sea ecosystems surprised early twentieth-century oceanographers.",
+          "options": [
+            "That",
+            "What",
+            "Which",
+            "Where that"
+          ],
+          "answer": "That",
+          "explanation": "'That + Subject + Verb' membentuk noun clause penuh yang berfungsi sebagai subjek kalimat."
+        },
+        {
+          "id": "DRILL-ITP-13-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Archivists are investigating why ___ damaged during the winter storage transfer.",
+          "options": [
+            "the parchment scrolls were",
+            "were the parchment scrolls",
+            "did the parchment scrolls",
+            "parchment scrolls being"
+          ],
+          "answer": "the parchment scrolls were",
+          "explanation": "Di dalam noun clause ('why...'), urutan wajibnya adalah Subject + Verb ('the parchment scrolls were')."
+        },
+        {
+          "id": "DRILL-ITP-13-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Developing reliable urban microgrids [B] require steady [C] coordination among [D] municipal utilities.'",
+          "options": [
+            "[A] Developing reliable urban microgrids",
+            "[B] require steady",
+            "[C] coordination among",
+            "[D] municipal utilities"
+          ],
+          "answer": "[B] require steady",
+          "explanation": "Gerund phrase tunggal 'Developing...' menuntut kata kerja tunggal 'requires'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-14",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 2: Kesesuaian Subjek & Kata Kerja Lanjutan (Verb Agreement)",
+      "objective": "Menentukan kesesuaian tunggal/jamak ketika subjek dipisahkan frasa preposisi, klausa relatif, korelatif, atau nama bidang studi/penyakit.",
+      "theory": "(1) Pisahkan frasa preposisi ('of...', 'with...', 'together with...', 'as well as...') agar subjek inti terlihat jelas. (2) Kata benda berakhiran -s seperti physics, economics, statistics (nama ilmu), news, measles bersifat tunggal. (3) Pada konstruksi 'Either A or B' dan 'Neither A nor B', verb mengikuti kata benda yang paling dekat dengan verb (B).",
+      "workedExample": "'The catalog of rare botanical illustrations ___ stored upstairs.' -> 'is' | 'Neither the sensors nor the main barometer ___ calibrated.' -> 'was'.",
+      "commonMistake": "Mengira kata benda jamak di dalam frasa preposisi ('of the islands', 'with five colleagues') menentukan bentuk kata kerja.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 16,
+      "sortIndex": 14,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P02",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-14-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Economics, along with urban demography, ___ insights into housing affordability trends.",
+          "options": [
+            "offers",
+            "offer",
+            "are offering",
+            "have offered"
+          ],
+          "answer": "offers",
+          "explanation": "'Economics' adalah nama bidang studi tunggal, dan 'along with...' tidak menjamakkan subjek."
+        },
+        {
+          "id": "DRILL-ITP-14-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Neither the assistant curator nor the senior archivists ___ located the missing ledger yet.",
+          "options": [
+            "have",
+            "has",
+            "was",
+            "is"
+          ],
+          "answer": "have",
+          "explanation": "Pada 'Neither A nor B', kata benda terdekat ('archivists') jamak sehingga memakai 'have'."
+        },
+        {
+          "id": "DRILL-ITP-14-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] A flock of migratory cranes [B] were spotted [C] resting beside [D] the thawed marsh.'",
+          "options": [
+            "[A] A flock of migratory cranes",
+            "[B] were spotted",
+            "[C] resting beside",
+            "[D] the thawed marsh"
+          ],
+          "answer": "[B] were spotted",
+          "explanation": "Inti subjek tunggal adalah 'flock' ('a flock'), sehingga verb yang tepat adalah 'was spotted'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-15",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 3: Objek Preposisi & Appositive",
+      "objective": "Membedakan objek preposisi maupun appositive dari subjek asli kalimat agar tidak terjadi kekosongan verb atau subjek ganda.",
+      "theory": "(1) Nomina sesudah preposisi ('in, on, at, for, by, with, from, across, despite') selalu menjadi Object of Preposition dan TIDAK pernah menjadi Subject kalimat. (2) Appositive adalah frasa nomina di antara koma yang menjelaskan nomina di sebelahnya dan bukan kata kerja kalimat. (3) Bila kalimat diawali frasa appositive + koma + noun, pastikan masih ada main verb finit di belakangnya.",
+      "workedExample": "'By analyzing pollen cores, botanists reconstruct ancient climates.' (pollen cores = objek preposisi; botanists = subjek) | 'George Washington Carver, a pioneer in soil science, promoted crop rotation.'",
+      "commonMistake": "Menganggap kata setelah 'For/With/During' sebagai subjek sehingga lupa menghadirkan subjek nyata atau verb finit.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 16,
+      "sortIndex": 15,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P03",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-15-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Rachel Carson, ___, published Silent Spring in 1962 to warn against indiscriminate pesticide use.",
+          "options": [
+            "an influential marine biologist",
+            "was an influential marine biologist",
+            "because she was a biologist",
+            "influential marine biology"
+          ],
+          "answer": "an influential marine biologist",
+          "explanation": "Ruang kosong di antara dua koma membutuhkan frasa appositive nomina murni tanpa verb atau konjungsi."
+        },
+        {
+          "id": "DRILL-ITP-15-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Inside the shaded cedar greenhouse ___ twenty trays of propagated orchids.",
+          "options": [
+            "sit",
+            "sitting",
+            "sits them",
+            "to sit"
+          ],
+          "answer": "sit",
+          "explanation": "Frasa preposisi tempat di awal memicu inversi verb sebelum subjek jamak 'twenty trays' -> 'sit'."
+        },
+        {
+          "id": "DRILL-ITP-15-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Despite of the prolonged drought, [B] the cedar trees [C] maintained deep green needles [D] through August.'",
+          "options": [
+            "[A] Despite of the prolonged drought,",
+            "[B] the cedar trees",
+            "[C] maintained deep green needles",
+            "[D] through August"
+          ],
+          "answer": "[A] Despite of the prolonged drought,",
+          "explanation": "'Despite' tidak pernah memakai 'of' ('Despite the prolonged drought' atau 'In spite of')."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-16",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 4: Present Participle (-ing) & Past Participle (-ed/V3)",
+      "objective": "Membedakan participle sebagai bagian kata kerja (didahului be/have) vs participial adjective (pengurang klausa aktif/pasif).",
+      "theory": "(1) Present Participle (V-ing): bila didahului 'to be' bertindak sebagai verb progresif; bila berdiri sendiri sesudah noun berfungsi sebagai adjective bermakna aktif ('The turbine spinning silently produces electricity'). (2) Past Participle (V3): bila didahului 'have/has/had' menjadi perfect verb atau didahului 'to be' menjadi pasif; bila tanpa be/have berfungsi sebagai adjective pasif ('The bridge completed last winter eased congestion'). (3) Pastikan tidak ada dua verb finit tanpa konektor ketika kalimat hanya perlu participial modifier.",
+      "workedExample": "'The manuscript translated in Alexandria...' ('translated' = adjective pasif; main verb datang sesudahnya) | 'The manuscript was translated in Alexandria.' ('was translated' = passive verb).",
+      "commonMistake": "Mengira kata V3 di tengah kalimat ('designed in 1910') adalah main verb sehingga kalimat utama tidak punya kata kerja finit.",
+      "difficulty": "B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 16,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P04",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-16-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "The bathymetric map ___ by oceanographers last summer reveals three unexplored underwater ridges.",
+          "options": [
+            "compiled",
+            "was compiled",
+            "compiling it",
+            "had compiled"
+          ],
+          "answer": "compiled",
+          "explanation": "Kalimat sudah memiliki main verb 'reveals', jadi butuh past participle pasif 'compiled' sebagai modifier."
+        },
+        {
+          "id": "DRILL-ITP-16-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "___ steadily for four hours, the ceramic kiln finally reached its vitrification temperature.",
+          "options": [
+            "Heating",
+            "Heated",
+            "Having heat",
+            "Was heating"
+          ],
+          "answer": "Heated",
+          "explanation": "Kiln dipanaskan (bermakna pasif), sehingga frasa pembuka menggunakan past participle 'Heated'."
+        },
+        {
+          "id": "DRILL-ITP-16-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] The solar panels [B] installing on the flat roof [C] generate nearly half of [D] the laboratory demand.'",
+          "options": [
+            "[A] The solar panels",
+            "[B] installing on the flat roof",
+            "[C] generate nearly half of",
+            "[D] the laboratory demand"
+          ],
+          "answer": "[B] installing on the flat roof",
+          "explanation": "Panel surya dipasang (pasif), bukan memasang sendiri -> perbaiki menjadi 'installed on the flat roof'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-17",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 5-6: Subordinasi Penuh & Struktur Paralel",
+      "objective": "Menjaga keseimbangan bentuk kata/frasa/klausa pada koordinasi (and, but, or) serta pasangan korelatif (both...and, not only...but also).",
+      "theory": "(1) Kalimat majemuk dengan N klausa tepat membutuhkan N-1 konektor klausanya; jangan memasang dua subjek-verb tanpa penghubung. (2) Unsur yang dihubungkan 'and, or, but' maupun korelatif 'both A and B', 'not only A but also B', 'either A or B', 'neither A nor B' wajib setara secara gramatikal (noun dengan noun, gerund dengan gerund, klausa dengan klausa). (3) Dalam deretan tiga unsur A, B, and C, periksa bentuk item terakhir yang paling sering diuji pada Written Expression.",
+      "workedExample": "Paralel: 'Archivists classify letters by date, preserve fragile bindings, and digitize faded maps.' (tiga verb dasar paralel) | Korelatif: 'Not only did wind speeds rise, but humidity also dropped.'",
+      "commonMistake": "Mencampur 'to + verb' dengan 'verb-ing' atau noun dalam satu daftar paralel, atau salah memasang 'neither ... or'.",
+      "difficulty": "B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 17,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P0506",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-17-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Wind turbines capture kinetic energy cleanly, reduce shoreline coal emissions, and ___ steady rural electricity.",
+          "options": [
+            "supply",
+            "supplying",
+            "to supply",
+            "supplies"
+          ],
+          "answer": "supply",
+          "explanation": "Kesejajaran dengan 'capture' dan 'reduce' menuntut bentuk plural present 'supply'."
+        },
+        {
+          "id": "DRILL-ITP-17-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Urban planners seek walkways that are safe, shaded, and ___.",
+          "options": [
+            "accessible",
+            "can access",
+            "accessibility",
+            "accessibly"
+          ],
+          "answer": "accessible",
+          "explanation": "Ketiga pelengkap 'are' harus paralel berupa adjective: 'safe, shaded, and accessible'."
+        },
+        {
+          "id": "DRILL-ITP-17-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] The field team measured soil pH, [B] logged rainfall rates, [C] and to map granite outcrops [D] across the valley.'",
+          "options": [
+            "[A] The field team measured soil pH,",
+            "[B] logged rainfall rates,",
+            "[C] and to map granite outcrops",
+            "[D] across the valley"
+          ],
+          "answer": "[C] and to map granite outcrops",
+          "explanation": "Paralelisme past verb ('measured..., logged..., and mapped') menolak infinitive '[C] and to map'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-18",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 7: Konjungsi Klausa Adverbial, Adjektival & Reduksi",
+      "objective": "Memilih konjungsi waktu/sebab/kontras/syarat yang tepat serta mengenali relative pronoun (who, whom, whose, which, that) dan klausa tereduksi.",
+      "theory": "(1) Bedakan conjunction + Subject + Verb ('although, because, since, while, unless') vs preposition + Noun Phrase ('despite, because of, due to, during'). (2) Pada adjective clause: 'who' (subjek manusia), 'whom' (objek/sesudah preposisi), 'whose' (kepemilikan + noun), 'which/that' (benda). Jangan pernah menambah pronoun objek ganda di akhir klausa ('the bridge that engineers built it'). (3) Adverb/adjective clause yang subjeknya sama dapat direduksi dengan mempertahankan participle sesudah konektor ('While orbiting Jupiter, the probe recorded magnetic storms').",
+      "workedExample": "'Although solar panels cost less today, grid storage remains vital.' | 'The geologist whose core samples melted lost six months of data.'",
+      "commonMistake": "Memasang preposisi + S+V ('Despite temperatures dropped...') atau menyisakan pronoun redundan di ujung klausa relatif.",
+      "difficulty": "B2-C1",
+      "estimatedMinutes": 20,
+      "sortIndex": 18,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P07",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-18-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "The telescope ___ mirror was polished in Tucson now orbits 1.5 million kilometers from Earth.",
+          "options": [
+            "whose",
+            "which",
+            "who",
+            "whom"
+          ],
+          "answer": "whose",
+          "explanation": "Kepemilikan 'the telescope's mirror' diungkapkan oleh relative pronoun 'whose + noun'."
+        },
+        {
+          "id": "DRILL-ITP-18-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "___ migrating across open ocean basins, gray whales navigate using coastal bathymetry and magnetic cues.",
+          "options": [
+            "While",
+            "During",
+            "Despite",
+            "Because of"
+          ],
+          "answer": "While",
+          "explanation": "Konektor klausa 'While' diikuti present participle tereduksi 'migrating'; preposisi 'During/Despite' butuh nomina."
+        },
+        {
+          "id": "DRILL-ITP-18-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Because coastal wetlands absorb [B] storm surges, [C] so municipal planners [D] increasingly protect them.'",
+          "options": [
+            "[A] Because coastal wetlands absorb",
+            "[B] storm surges,",
+            "[C] so municipal planners",
+            "[D] increasingly protect them"
+          ],
+          "answer": "[C] so municipal planners",
+          "explanation": "Subordinator 'Because' dan koordinator 'so' tidak boleh hadir bersamaan untuk dua klausa yang sama."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-19",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 8-9: Keterangan Waktu Kata Kerja & Ungkapan Kuantitas",
+      "objective": "Menjaga konsistensi tense dengan penanda waktu serta membedakan penanda kuantitas benda terhitung (count) vs tak terhitung (noncount).",
+      "theory": "(1) Penanda lampau spesifik ('in 1984, yesterday, ago') wajib memakai Simple Past; penanda durasi sampai kini ('since, for decades, over the past century') memakai Present Perfect; dua peristiwa lampau berurutan memakai Past Perfect untuk yang lebih awal. (2) Countable plural memakai 'many, few, a number of, several'; Uncountable memakai 'much, little, an amount of'. (3) Hati-hati perbedaan 'A number of students ARE...' (jamak) vs 'The number of students IS...' (tunggal).",
+      "workedExample": "'The number of marine sanctuaries HAS tripled since 2010.' | 'A number of coastal cities ARE investing in tidal gates.' | Uncountable TOEFL klasik: equipment, furniture, information, research, advice.",
+      "commonMistake": "Menganggap 'equipments', 'informations', atau 'furnitures' jamak terhitung atau tertukar verb 'a number of' vs 'the number of'.",
+      "difficulty": "B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 19,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P0809",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-19-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "The number of automated weather buoys along the Pacific coast ___ steadily since 2018.",
+          "options": [
+            "has risen",
+            "have risen",
+            "were rising",
+            "are rising"
+          ],
+          "answer": "has risen",
+          "explanation": "'The number of + plural noun' bertindak sebagai subjek tunggal sehingga menuntut 'has risen'."
+        },
+        {
+          "id": "DRILL-ITP-19-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Oceanographers must store sensitive sonar ___ in dry, shock-insulated cases.",
+          "options": [
+            "equipment",
+            "equipments",
+            "an equipment",
+            "many equipment"
+          ],
+          "answer": "equipment",
+          "explanation": "'Equipment' adalah kata benda tak terhitung (noncount) sehingga tidak menerima akhiran -s atau 'many'."
+        },
+        {
+          "id": "DRILL-ITP-19-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Fewer rainfall during spring [B] delayed seed germination [C] across [D] eastern wheat farms.'",
+          "options": [
+            "[A] Fewer rainfall during spring",
+            "[B] delayed seed germination",
+            "[C] across",
+            "[D] eastern wheat farms"
+          ],
+          "answer": "[A] Fewer rainfall during spring",
+          "explanation": "'Rainfall' adalah nomina tak terhitung, jadi harus memakai 'Less rainfall', bukan 'Fewer'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-20",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 10: Kasus Pengecualian (Inversion, Subjunctive & Causative)",
+      "objective": "Menguasai pola pengecualian berfrekuensi tinggi di TOEFL ITP: inversi negatif/kondisional, subjunctive mandat, serta struktur causative active/passive.",
+      "theory": "(1) Inversi setelah kata negatif pembuka ('Never, Seldom, Rarely, Not only, Only by, Little') dan kondisi tanpa 'if' ('Had we known, Were it not, Should temperatures rise'). (2) Subjunctive: sesudah kata kerja/sifat desakan ('suggest, recommend, insist, require, it is essential/vital that + S + V1/be'). (3) Causative: 'have/make + person + V1', 'get + person + to V1', dan pasif 'have/get + object + V3'.",
+      "workedExample": "'Only after 1953 was DNA's double helix confirmed.' | 'The committee urged that the bridge be inspected monthly.' | 'We had the roof tiles replaced before monsoon season.'",
+      "commonMistake": "Menulis 'that every sample is checked' di belakang 'recommended that' alih-alih bentuk bare infinitive 'be checked'.",
+      "difficulty": "B2-C1",
+      "estimatedMinutes": 20,
+      "sortIndex": 20,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P10",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-20-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "___ earlier, the seismologists could have positioned portable sensors closer to the fault line.",
+          "options": [
+            "Had the grant arrived",
+            "If the grant had arrived it",
+            "Did the grant arrived",
+            "Has the grant arrived"
+          ],
+          "answer": "Had the grant arrived",
+          "explanation": "Inversi kondisional tipe 3 tanpa 'if': 'Had + Subject + V3' setara 'If the grant had arrived'."
+        },
+        {
+          "id": "DRILL-ITP-20-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "It is essential that each water-quality technician ___ protective goggles inside the titration room.",
+          "options": [
+            "wear",
+            "wears",
+            "wearing",
+            "to wear"
+          ],
+          "answer": "wear",
+          "explanation": "Ekspresi urgensi 'It is essential that...' diikuti subjunctive bare infinitive 'wear'."
+        },
+        {
+          "id": "DRILL-ITP-20-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] The museum director had [B] the conservators [C] to restore two fragile [D] bronze astrolabes.'",
+          "options": [
+            "[A] The museum director had",
+            "[B] the conservators",
+            "[C] to restore two fragile",
+            "[D] bronze astrolabes"
+          ],
+          "answer": "[C] to restore two fragile",
+          "explanation": "Causative aktif 'have + person + V1' tidak memakai 'to' -> harusnya 'restore'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-21",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 11: Kata Kerja Setelah Modal Auxiliaries",
+      "objective": "Memastikan kesempurnaan bentuk verb dasar setelah modal murni maupun perbedaan modal logika waktu kini vs lampau (modal + have + V3).",
+      "theory": "(1) Setiap modal murni ('can, could, may, might, must, shall, should, will, would') selalu diikuti bare infinitive (V1 tanpa 'to', tanpa '-s', tanpa '-ed/-ing'). (2) Deduksi logis peristiwa lampau memakai 'must have + V3' (pasti telah), 'might/could have + V3' (mungkin telah), dan 'should have + V3' (seharusnya telah namun tidak dilakukan). (3) Bedakan phrasal/semi-modal ('ought to V1', 'had better V1', 'be able to V1').",
+      "workedExample": "'Ancient mariners must have navigated by star altitudes.' | 'Visitors ought to silence handheld radios before entering the planetarium.'",
+      "commonMistake": "Menambahkan -s/-ed atau 'to' setelah modal ('can to improves', 'might discovered' padahal perlu 'might have discovered').",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 15,
+      "sortIndex": 21,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P11",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-21-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Judging from the charred clay layers, volcanic ash ___ the settlement before residents returned.",
+          "options": [
+            "must have buried",
+            "must buried",
+            "must to bury",
+            "must burying"
+          ],
+          "answer": "must have buried",
+          "explanation": "Simpulan logis atas kejadian masa lalu menggunakan 'must have + past participle (buried)'."
+        },
+        {
+          "id": "DRILL-ITP-21-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Solar-powered telemetry buoys can ___ salinity levels every fifteen minutes without external batteries.",
+          "options": [
+            "measure",
+            "measures",
+            "to measure",
+            "measuring"
+          ],
+          "answer": "measure",
+          "explanation": "Modal 'can' selalu diikuti verb dasar tanpa infleksi ('measure')."
+        },
+        {
+          "id": "DRILL-ITP-21-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Early surveyors had better [B] to verify compass bearings [C] before sketching [D] boundary lines.'",
+          "options": [
+            "[A] Early surveyors had better",
+            "[B] to verify compass bearings",
+            "[C] before sketching",
+            "[D] boundary lines"
+          ],
+          "answer": "[B] to verify compass bearings",
+          "explanation": "Ungkapan modal 'had better' diikuti V1 tanpa 'to' ('verify', bukan 'to verify')."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-22",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 12 & Pronomina: Posisi Subjek, Objek, Kepemilikan & Refleksif",
+      "objective": "Menempatkan pronoun secara presisi sesuai fungsi kalimat: subject, object, possessive determiner, possessive pronoun, reflexive, dan indefinite pronoun.",
+      "theory": "(1) Gunakan subject pronoun ('I, he, she, we, they') di posisi subjek dan object pronoun ('me, him, her, us, them') di belakang verb atau preposisi ('between you and me'). (2) Bedakan possessive adjective ('its, their, whose' + noun) vs possessive pronoun mandiri ('hers, theirs, ours') dan hindari mencampur 'it's' (= it is) dengan 'its' (miliknya). (3) Indefinite pronouns ('each, everyone, anyone, nobody, neither, either') selalu mengambil verb dan rujukan tunggal, sedangkan reflexive ('themselves, itself') hanya dipakai jika subjek melakukan aksi ke diri sendiri.",
+      "workedExample": "'Between the curator and him, the catalog dates matched.' | 'The kelp forest sustains itself through rapid blade growth.' | 'Each specimen carries its own label.'",
+      "commonMistake": "Menulis 'Between she and I' sesudah preposisi atau memakai 'their' untuk merujuk subjek 'Each of the lakes'.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 16,
+      "sortIndex": 22,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P12",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-22-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Because the sea otter grooms ___ fur daily, trapped air bubbles insulate its body in icy kelp beds.",
+          "options": [
+            "its",
+            "it's",
+            "their",
+            "itself"
+          ],
+          "answer": "its",
+          "explanation": "Bentuk posesif sebelum nomina tunggal 'fur' adalah 'its' (tanpa apostrof)."
+        },
+        {
+          "id": "DRILL-ITP-22-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Every research assistant should submit ___ calibration checklist before leaving the cleanroom.",
+          "options": [
+            "his or her",
+            "them",
+            "theirs",
+            "himself"
+          ],
+          "answer": "his or her",
+          "explanation": "Subjek 'Every research assistant' bermakna tunggal dan menuntut possessive determiner tunggal di depan 'calibration checklist'."
+        },
+        {
+          "id": "DRILL-ITP-22-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Each of the alpine weather stations [B] transmits [C] their wind-speed readings [D] via radio.'",
+          "options": [
+            "[A] Each of the alpine weather stations",
+            "[B] transmits",
+            "[C] their wind-speed readings",
+            "[D] via radio"
+          ],
+          "answer": "[C] their wind-speed readings",
+          "explanation": "Rujukan subjek tunggal 'Each' harus tunggal ('its wind-speed readings'), bukan 'their'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-23",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 13: Kata Sifat (Adjective) vs Kata Keterangan (Adverb)",
+      "objective": "Membedakan modifier untuk nomina/pronoun vs modifier untuk kata kerja, adjektiva, atau adverb lain, termasuk linking verbs & -ly adjectives.",
+      "theory": "(1) Adjective menerangkan noun/pronoun dan muncul di belakang linking verbs ('be, seem, appear, become, feel, look, remain, smell, sound, taste'). (2) Adverb (umumnya berakhiran -ly) menerangkan verb aksi, adjective, adverb lain, atau seluruh kalimat. (3) Waspadai kata bermuka ganda ('fast, hard, late, early') dan adjective berakhiran '-ly' seperti 'friendly, costly, likely, lively, timely'.",
+      "workedExample": "'The acoustic tiles sound remarkably clear.' (remarkably = adverb menjelaskan adjective clear setelah linking verb sound) | 'The instrument performed reliably under cold pressure.'",
+      "commonMistake": "Memakai bentuk adjective ('rapid', 'accurate') langsung setelah verb aksi seperti 'operated rapid' alih-alih 'operated rapidly'.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 15,
+      "sortIndex": 23,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P13",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-23-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "After the optical mirror was polished, the distant nebula images appeared ___ sharp.",
+          "options": [
+            "remarkably",
+            "remarkable",
+            "remark",
+            "remarkableness"
+          ],
+          "answer": "remarkably",
+          "explanation": "Untuk menerangkan adjective 'sharp', dibutuhkan adverb 'remarkably'."
+        },
+        {
+          "id": "DRILL-ITP-23-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Despite heavy monsoon gusts, the timber suspension bridge remained ___ above the gorge.",
+          "options": [
+            "stable",
+            "stably",
+            "stability",
+            "stabilize"
+          ],
+          "answer": "stable",
+          "explanation": "Linking verb 'remained' diikuti adjective 'stable', bukan adverb."
+        },
+        {
+          "id": "DRILL-ITP-23-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Deep-ocean pressure gauges [B] must be sealed [C] tight against corrosive [D] saltwater intrusion.'",
+          "options": [
+            "[A] Deep-ocean pressure gauges",
+            "[B] must be sealed",
+            "[C] tight against corrosive",
+            "[D] saltwater intrusion"
+          ],
+          "answer": "[C] tight against corrosive",
+          "explanation": "Verb pasif 'be sealed' memerlukan adverb manner 'tightly'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-24",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 14: Kalimat Perbandingan (Comparative, Superlative & Double Comparative)",
+      "objective": "Menyusun struktur perbandingan setara, lebih, paling, korelatif 'The + comparative..., the + comparative...', serta perbandingan logis ('that of / those of').",
+      "theory": "(1) Comparative (1 suku kata: -er + than; >=2 suku kata: more/less + adj/adv + than). Jangan pernah menggabungkan 'more' dan '-er' sekaligus ('more clearer'). (2) Superlative (the + -est / the most/least + ... + in/of/among). (3) Double comparative: 'The warmer the current, the faster coastal ice melts.' serta wajib pakai 'that of' (tunggal) / 'those of' (jamak) saat membandingkan atribut dua benda.",
+      "workedExample": "'Copper's thermal conductivity is higher than THAT OF cast iron.' | 'The deeper the core sample, the older the trapped pollen grains.'",
+      "commonMistake": "Menulis perbandingan tidak setara seperti 'The climate of Bogor is cooler than Jakarta' tanpa 'that of' atau 'more larger than'.",
+      "difficulty": "B2",
+      "estimatedMinutes": 16,
+      "sortIndex": 24,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P14",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-24-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "The refractive index of flint glass is noticeably higher than ___ ordinary window glass.",
+          "options": [
+            "that of",
+            "those of",
+            "it is",
+            "one of"
+          ],
+          "answer": "that of",
+          "explanation": "Membandingkan nomina tunggal 'The refractive index' membutuhkan pengganti 'that of'."
+        },
+        {
+          "id": "DRILL-ITP-24-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "___ the ocean trench lies below sea level, the higher the ambient hydrostatic pressure climbs.",
+          "options": [
+            "The deeper",
+            "Deeper",
+            "The deepest",
+            "More deep"
+          ],
+          "answer": "The deeper",
+          "explanation": "Korelasi sebab-akibat bertingkat memakai pola 'The + comparative ..., the + comparative ...'."
+        },
+        {
+          "id": "DRILL-ITP-24-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Among all three prototypes, [B] the titanium turbine blade [C] rotated most quieter [D] during endurance tests.'",
+          "options": [
+            "[A] Among all three prototypes,",
+            "[B] the titanium turbine blade",
+            "[C] rotated most quieter",
+            "[D] during endurance tests"
+          ],
+          "answer": "[C] rotated most quieter",
+          "explanation": "Superlative ganda 'most quieter' salah -> perbaiki menjadi 'most quietly'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-25",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 15-16: Kalimat Pasif & Penggunaan Preposisi Khusus",
+      "objective": "Memilih konstruksi pasif ('be + V3') sesuai konteks makna serta memasangkan preposisi idiomatis dengan verb, noun, dan adjective secara akurat.",
+      "theory": "(1) Active vs Passive: periksa apakah subjek menjadi pelaku atau penerima aksi ('The canal was widened in 1998' bukan 'The canal widened' jika ada objek agen/tujuan eksternal). (2) Preposisi ruang/waktu ('at, on, in, between vs among, during vs for, since vs until') dan pasangan wajib adjective/verb + preposisi ('capable of, depend on, consist of, different from, accustomed to + V-ing'). (3) Sesudah semua preposisi, bentuk kata kerja wajib berbentuk gerund (-ing).",
+      "workedExample": "'Marine sponges consist primarily of porous silica frames.' | 'Researchers succeeded in isolating the thermophilic enzyme.'",
+      "commonMistake": "Menggunakan 'between' untuk lebih dari dua benda terpisah atau memakai 'consist' dalam bentuk pasif ('is consisted of').",
+      "difficulty": "B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 25,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P1516",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-25-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Freshwater wetlands play an essential role ___ filtering agricultural runoff before it reaches estuaries.",
+          "options": [
+            "in",
+            "to",
+            "for",
+            "of"
+          ],
+          "answer": "in",
+          "explanation": "Kolokasi baku: 'play a role in + V-ing'."
+        },
+        {
+          "id": "DRILL-ITP-25-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Before standardized clocks, coastal ports ___ local solar noon readings.",
+          "options": [
+            "relied on",
+            "were relied",
+            "relied to",
+            "relying of"
+          ],
+          "answer": "relied on",
+          "explanation": "Pasangan preposisi kata kerja intransitif yang benar adalah 'rely on'."
+        },
+        {
+          "id": "DRILL-ITP-25-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Several archival bronze bells [B] were carefully cataloged [C] between [D] all six regional museums.'",
+          "options": [
+            "[A] Several archival bronze bells",
+            "[B] were carefully cataloged",
+            "[C] between",
+            "[D] all six regional museums"
+          ],
+          "answer": "[C] between",
+          "explanation": "Preposisi distribusi untuk lebih dari dua kelompok ('all six regional museums') memakai 'among', bukan 'between'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-26",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 17: Pilihan Kata Khusus (Make vs Do, Like vs Alike, Another vs Other)",
+      "objective": "Membedakan pasangan kata yang mirip tetapi berbeda posisi dan fungsi gramatikal pada Written Expression: make/do, like/alike, another/other/others, say/tell.",
+      "theory": "(1) Like (preposisi + noun sebelum/di awal kalimat) vs Alike (predicative adjective di akhir setelah 'are/look/sound', tanpa noun di belakangnya). (2) 'Another + singular noun', 'Other + plural/uncount noun', 'Others' (pronoun jamak tanpa noun di belakang), 'The other' (sisa spesifik). (3) 'Make' berfokus pada penciptaan/keputusan ('make a discovery, make progress'), sedangkan 'Do' berfokus pada aktivitas/tugas ('do research, do an experiment'); 'Tell + listener + info' vs 'Say + words'.",
+      "workedExample": "'Alike' vs 'Like': 'Like cedar, cypress resists decay.' vs 'Cedar and cypress are remarkably alike.' | 'Scientists conducted other experiments.' vs 'No others matched.'",
+      "commonMistake": "Menulis 'Alike tropical storms...' di depan noun atau 'Another regions...' sebelum plural noun.",
+      "difficulty": "B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 26,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P17",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-26-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "___ obsidian, volcanic pumice cools rapidly during explosive eruptions, though pumice traps numerous gas bubbles.",
+          "options": [
+            "Like",
+            "Alike",
+            "Liking",
+            "Likely"
+          ],
+          "answer": "Like",
+          "explanation": "Di depan nomina 'obsidian', kata pembanding yang berfungsi preposisi adalah 'Like'; 'Alike' tidak bisa mendahului nomina."
+        },
+        {
+          "id": "DRILL-ITP-26-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "When one coastal tidal gauge malfunctions, marine stations consult two ___ nearby gauges to cross-check readings.",
+          "options": [
+            "other",
+            "another",
+            "others",
+            "the others"
+          ],
+          "answer": "other",
+          "explanation": "'Two other + plural noun (gauges)' adalah struktur yang tepat; 'another' khusus tunggal dan 'others' berdiri tanpa nomina."
+        },
+        {
+          "id": "DRILL-ITP-26-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Botanists often make [B] extensive field research [C] before classifying [D] newly discovered orchids.'",
+          "options": [
+            "[A] Botanists often make",
+            "[B] extensive field research",
+            "[C] before classifying",
+            "[D] newly discovered orchids"
+          ],
+          "answer": "[A] Botanists often make",
+          "explanation": "Kolokasi baku di TOEFL ITP adalah 'do/conduct research', bukan 'make research'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-27",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Structure Pola 18-19: Pengulangan Tidak Perlu (Redundancy) & Urutan Kata (Word Order)",
+      "objective": "Menghapus sinonim ganda atau pengulangan makna pada Written Expression serta menyusun urutan frasa nomina/adverb/tanya tak langsung.",
+      "theory": "(1) Redundancy yang sering diuji: 'return back -> return', 'repeat again -> repeat', 'advance forward -> advance', 'same identical -> identical', 'two twins -> twins', 'reason ... is because -> reason ... is that'. (2) Word Order: 'enough + noun' tetapi 'adjective/adverb + enough' ('strong enough', bukan 'enough strong'); Noun Clause mempertahankan urutan Subject + Verb ('where the ship sank', bukan 'where did the ship sink'). (3) Urutan modifier nomina: Determiner -> Opinion -> Size -> Age -> Color -> Origin -> Material -> Noun.",
+      "workedExample": "Salah: 'The instruments did not remain enough stable.' -> Benar: 'stable enough' | Salah: 'Proceed forward to return back.' -> Benar: 'Proceed to return.'",
+      "commonMistake": "Menerima frasa 'advance forward' atau 'reason is because' karena terdengar wajar dalam percakapan sehari-hari.",
+      "difficulty": "B2-C1",
+      "estimatedMinutes": 18,
+      "sortIndex": 27,
+      "license": "Original",
+      "provenance": "ITP-TOP-S-P1819",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-27-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "The insulated acoustic wall panels proved ___ to block low-frequency traffic rumble.",
+          "options": [
+            "dense enough",
+            "enough dense",
+            "so dense enough",
+            "densely enough"
+          ],
+          "answer": "dense enough",
+          "explanation": "Posisi baku 'enough' terhadap adjective adalah setelah adjective ('dense enough')."
+        },
+        {
+          "id": "DRILL-ITP-27-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Engineers asked ___ installed inside the flooded tunnel.",
+          "options": [
+            "how quickly the backup pumps were",
+            "how quickly were the backup pumps",
+            "that how quickly were pumps",
+            "quickly how the pumps were"
+          ],
+          "answer": "how quickly the backup pumps were",
+          "explanation": "Pertanyaan tidak langsung di dalam objek verb 'asked' menggunakan urutan normal Subject + Verb."
+        },
+        {
+          "id": "DRILL-ITP-27-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Once calibration finishes, [B] the technician must [C] repeat the baseline scan again [D] before logging values.'",
+          "options": [
+            "[A] Once calibration finishes,",
+            "[B] the technician must",
+            "[C] repeat the baseline scan again",
+            "[D] before logging values"
+          ],
+          "answer": "[C] repeat the baseline scan again",
+          "explanation": "Kata 'repeat' sudah bermakna mengulang kembali; kata 'again' bersifat redundan."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-28",
+      "examId": "ITP_L1",
+      "section": "READING",
+      "title": "Reading Pola 1-6: Stated/Unstated Details, Inference & Where Questions",
+      "objective": "Membedakan pertanyaan detail tersurat, pengecualian NOT/EXCEPT, penyimpulan tersirat, serta menemukan lokasi baris/paragraf informasi.",
+      "theory": "(1) Main Idea / Title: sintetiskan kalimat topik semua paragraf tanpa memilih detail sempit atau klaim melampaui teks. (2) Stated vs Unstated Detail (NOT / EXCEPT): cari tiga opsi yang cocok dengan teks; opsi yang bertentangan atau tidak tercantum adalah jawabannya. (3) Where Questions & Reference: lacak kata kunci khusus dalam pertanyaan untuk menentukan paragraf tepat dan rujukan kata ganti di kalimat sebelumnya.",
+      "workedExample": "Tips Unstated Detail: Pindai kata kunci unik soal di bacaan, cocokkan opsi A-D satu per satu secara eliminatif agar tidak terkecoh asumsi luar bacaan.",
+      "commonMistake": "Menjawab soal Reading dari ingatan pengetahuan umum sendiri alih-alih bukti yang tertulis di teks.",
+      "difficulty": "B2",
+      "estimatedMinutes": 20,
+      "sortIndex": 28,
+      "license": "Original",
+      "provenance": "ITP-TOP-R-P16",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-28-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "When an ITP Reading question asks 'All of the following are mentioned EXCEPT...', what must the correct option be?",
+          "options": [
+            "An option either unmentioned in or contradicted by the passage",
+            "The longest option matching Paragraph 1 verbatim",
+            "A synonym of the passage title",
+            "The first noun phrase in the conclusion"
+          ],
+          "answer": "An option either unmentioned in or contradicted by the passage",
+          "explanation": "Pada soal EXCEPT/NOT TRUE, tiga pengalih benar menurut bacaan, dan jawaban benar adalah yang tidak disebut/bertentangan."
+        },
+        {
+          "id": "DRILL-ITP-28-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "When solving 'Where in the passage does the author describe...', which strategy is fastest?",
+          "options": [
+            "Scan paragraphs for key nouns or technical terms mentioned in the question stem",
+            "Read every paragraph backward word by word",
+            "Guess Paragraph 1 for every Where question",
+            "Focus solely on transitional adverbs like 'however'"
+          ],
+          "answer": "Scan paragraphs for key nouns or technical terms mentioned in the question stem",
+          "explanation": "Memindai nomina/istilah khusus membantu menunjuk paragraf yang relevan dalam hitungan detik."
+        },
+        {
+          "id": "DRILL-ITP-28-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "If a passage states 'Unlike copper, which corrodes slowly in salt air, titanium resists marine pitting indefinitely,' what can be inferred?",
+          "options": [
+            "Titanium is better suited than copper for long-term submerged marine sensors.",
+            "Copper breaks instantly upon touching freshwater.",
+            "Titanium weighs twice as much as cast copper.",
+            "Marine sensors cannot use metallic housings."
+          ],
+          "answer": "Titanium is better suited than copper for long-term submerged marine sensors.",
+          "explanation": "Inferensi logis langsung menyimpulkan keunggulan daya tahan titanium atas tembaga di lingkungan laut."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-29",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Extras A-B: Regular/Irregular Verbs & Pembentukan Kata (Affixes / Word Forms)",
+      "objective": "Menghindari kesalahan bentuk V2/V3 pada kata kerja tak beraturan serta menentukan kelas kata (Noun, Verb, Adjective, Adverb) lewat akhiran (suffix).",
+      "theory": "(1) Kuasai bentuk tak beraturan berisiko tinggi: lie-lay-lain (berbaring) vs lay-laid-laid (meletakkan); rise-rose-risen (naik) vs raise-raised-raised (mengangkat); hang-hung-hung vs sink-sank-sunk. (2) Akhiran Pembentuk Kata: Noun (-tion, -ment, -ness, -ity, -ance/-ence); Verb (-ize, -ify, -ate, -en); Adjective (-al, -ous, -ive, -ic, -able); Adverb (-ly). (3) Pada Written Expression, periksa kecocokan posisi sintaksis dengan kelas kata (mis. noun sesudah article/determiner, adjective sebelum noun).",
+      "workedExample": "Salah: 'The city lies a new cable' -> Benar: 'lays' (membutuhkan objek) | Kelas kata: 'create (V) -> creation (N) -> creative (Adj) -> creatively (Adv)'.",
+      "commonMistake": "Tertukar pasangan 'lie/lay' dan 'rise/raise' atau memakai noun ('significance') di posisi adjective sebelum nomina.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 29,
+      "license": "Original",
+      "provenance": "ITP-TOP-EX-AB",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-29-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "After the heavy snowstorm melted, water levels along the lower riverbank ___ nearly two meters.",
+          "options": [
+            "rose",
+            "raised",
+            "risen",
+            "raising"
+          ],
+          "answer": "rose",
+          "explanation": "Intransitif tanpa objek membutuhkan bentuk Simple Past dari 'rise' yaitu 'rose'; 'raise' menuntut objek langsung."
+        },
+        {
+          "id": "DRILL-ITP-29-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Archivists praised the ___ restoration of the nineteenth-century maritime atlas.",
+          "options": [
+            "meticulous",
+            "meticulously",
+            "meticulousness",
+            "meticulosity"
+          ],
+          "answer": "meticulous",
+          "explanation": "Sebelum nomina 'restoration' dibutuhkan adjective 'meticulous'."
+        },
+        {
+          "id": "DRILL-ITP-29-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Archaeologists have [B] carefully laid [C] the fragile clay bowl on velvet [D] and lie beside it to sketch.'",
+          "options": [
+            "[A] Archaeologists have",
+            "[B] carefully laid",
+            "[C] the fragile clay bowl on velvet",
+            "[D] and lie beside it to sketch"
+          ],
+          "answer": "[D] and lie beside it to sketch",
+          "explanation": "Kesesuaian paralel dengan 'have carefully laid' atau bentuk present lain? Konteks lampau/present: sesudah 'have laid', aksi paralel 'have lain' -> lebih tepat memakai past participle atau finite paralel; tetapi '[D] lie' salah bentuk jika V3 -> 'lain' tidak punya objek. Bentuk 'to sketch' berpasangan dengan aksi present jika kalimat lampau; dengan 'have laid', '[D] lie' salah bentuk (seharusnya 'lain')."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-30",
+      "examId": "ITP_L1",
+      "section": "READING",
+      "title": "Extras C-D: Sinonim Akademik, Antonim, Homofon & Homograf",
+      "objective": "Memperkaya ketepatan makna kosakata TOEFL ITP lewat relasi sinonim/antonim akademik serta membedakan kata berbunyi sama atau berejaan sama.",
+      "theory": "(1) Sinonim & Antonim TOEFL: 'abundant <-> scarce', 'mitigate <-> intensify', 'lucid <-> obscure', 'plausible <-> implausible', 'ephemeral <-> enduring'. Gunakan konteks petunjuk kontras/sejajar pada bacaan. (2) Homofon (bunyi sama, arti dan ejaan beda — krusial untuk Listening): 'bare/bear, stationary/stationery, brake/break, principle/principal, complement/compliment'. (3) Homograf (ejaan sama, pelafalan/arti berbeda): 'lead (memimpin / timbal)', 'minute (menit / sangat kecil)', 'wind (angin / memutar)'.",
+      "workedExample": "Listening homofon: 'stationary sensors' (sensor diam) berbeda makna dengan 'stationery supplies' (alat tulis) meski terdengar mirip.",
+      "commonMistake": "Tertukar homofon 'principal' (kepala sekolah / utama) dengan 'principle' (prinsip dasar) atau memilih sinonim literal di luar konteks kalimat.",
+      "difficulty": "B2",
+      "estimatedMinutes": 16,
+      "sortIndex": 30,
+      "license": "Original",
+      "provenance": "ITP-TOP-EX-CD",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-30-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "In 'The committee proposed measures to mitigate coastal erosion', the word 'mitigate' is opposite in meaning to:",
+          "options": [
+            "intensify",
+            "lessen",
+            "measure",
+            "prevent"
+          ],
+          "answer": "intensify",
+          "explanation": "'Mitigate' bermakna meredakan/mengurangi dampak; antonim langsungnya adalah 'intensify' (memperparah)."
+        },
+        {
+          "id": "DRILL-ITP-30-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which sentence uses the homophone 'principle' vs 'principal' correctly?",
+          "options": [
+            "Thermodynamic conservation is a foundational principle of turbine engineering.",
+            "The school principle opened the annual robotics showcase.",
+            "Always test the core principal before running water trials.",
+            "Solar heat provides principle moisture to coastal clouds."
+          ],
+          "answer": "Thermodynamic conservation is a foundational principle of turbine engineering.",
+          "explanation": "'Principle' (kata benda) berarti asas/kaidah ilmiah; 'principal' merujuk orang/utama."
+        },
+        {
+          "id": "DRILL-ITP-30-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which pair illustrates homographs (identical spelling with different pronunciation and meaning)?",
+          "options": [
+            "minute (60 seconds) / minute (extremely small)",
+            "pair / pear",
+            "brake / break",
+            "write / right"
+          ],
+          "answer": "minute (60 seconds) / minute (extremely small)",
+          "explanation": "'minute' (/mɪnɪt/ waktu vs /maɪˈnjuːt/ sangat kecil) berejaan sama namun beda lafal dan makna."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-31",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Nouns Dasar (Ch. 1-2): Common, Proper, Countable & Uncountable Nouns",
+      "objective": "Mengklasifikasikan nomina umum/khusus serta menentukan penggunaan determiner tepat untuk benda terhitung dan tak terhitung.",
+      "theory": "(1) Common nouns merujuk entitas umum tanpa huruf kapital ('ocean, theory'), sedangkan Proper nouns merujuk entitas unik berkapital ('Pacific Ocean, Jakarta, Albert Einstein'). (2) Countable nouns memiliki bentuk jamak dan dapat diawali 'a/an, several, many, few'; Uncountable nouns hanya berbentuk tunggal dan memakai 'some, much, little, a piece of'. (3) Benda akademis yang kerap dikira countable padahal uncountable: research, information, evidence, equipment, weather, luggage.",
+      "workedExample": "Salah: 'many equipments' / 'an advice' -> Benar: 'much equipment' / 'a piece of advice' / 'two studies' (study dapat dihitung sebagai penelitian).",
+      "commonMistake": "Menambahkan akhiran -s pada 'evidence', 'research', atau 'weather' atau memakai artikel 'a/an' sebelum nomina tak terhitung.",
+      "difficulty": "B1",
+      "estimatedMinutes": 15,
+      "sortIndex": 31,
+      "license": "Original",
+      "provenance": "ITP-177-CH0102",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-31-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Before launching field trials, graduate researchers compiled ___ from thirty archival stations.",
+          "options": [
+            "valuable evidence",
+            "many evidences",
+            "an evidence",
+            "a few evidence"
+          ],
+          "answer": "valuable evidence",
+          "explanation": "'Evidence' bersifat uncountable sehingga tidak diberi akhiran -s, 'a', atau 'many'."
+        },
+        {
+          "id": "DRILL-ITP-31-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which noun pair contains two uncountable nouns frequently tested on TOEFL ITP?",
+          "options": [
+            "luggage and machinery",
+            "planet and crater",
+            "thesis and hypothesis",
+            "bridge and canal"
+          ],
+          "answer": "luggage and machinery",
+          "explanation": "'Luggage' dan 'machinery' selalu uncountable (tanpa jamak -s/-ies)."
+        },
+        {
+          "id": "DRILL-ITP-31-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Dr. Hasan collected [B] several new informations [C] regarding coastal erosion [D] along Java.'",
+          "options": [
+            "[A] Dr. Hasan collected",
+            "[B] several new informations",
+            "[C] regarding coastal erosion",
+            "[D] along Java"
+          ],
+          "answer": "[B] several new informations",
+          "explanation": "'Information' tidak berbentuk jamak dan tidak dipasangkan dengan 'several' -> 'some new information'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-32",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Nouns Lanjutan (Ch. 3-5): Singular/Plural, Collective, Abstract & Possessive Nouns",
+      "objective": "Menguasai bentuk jamak tak beraturan, perlakuan kata kerja bagi nomina kolektif/abstrak, serta penulisan apostrof kepemilikan.",
+      "theory": "(1) Irregular plurals penting dalam teks akademis: datum->data, phenomenon->phenomena, criterion->criteria, thesis->theses, analysis->analyses, radius->radii, bacterium->bacteria. (2) Collective nouns ('committee, staff, audience, flock') dianggap tunggal bila bertindak sebagai satu unit. Abstract nouns ('accuracy, durability, democracy') hampir selalu tunggal. (3) Possessive apostrophe: tunggal memakai 's ('the researcher's notebook'), jamak berakhiran -s cukup memakai apostrof ('the students' essays'), dan jamak tak beraturan memakai 's ('children's books').",
+      "workedExample": "'Those three natural phenomena require long-term satellite study.' | 'The faculty's joint report earned national funding.'",
+      "commonMistake": "Menganggap 'phenomena' atau 'criteria' sebagai tunggal ('a criteria') atau memindahkan apostrof di tempat yang keliru.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 16,
+      "sortIndex": 32,
+      "license": "Original",
+      "provenance": "ITP-177-CH0305",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-32-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Two strict evaluation ___ determine whether the archival film qualifies for cold storage.",
+          "options": [
+            "criteria",
+            "criterion",
+            "criterions",
+            "criterias"
+          ],
+          "answer": "criteria",
+          "explanation": "Sesudah 'Two', dibutuhkan bentuk jamak tak beraturan dari 'criterion' yaitu 'criteria'."
+        },
+        {
+          "id": "DRILL-ITP-32-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "All four visiting ___ laboratory logs were archived inside the central vault.",
+          "options": [
+            "chemists'",
+            "chemist's",
+            "chemists's",
+            "chemists"
+          ],
+          "answer": "chemists'",
+          "explanation": "Possessive untuk noun jamak beraturan berakhiran -s ('chemists') memakai apostrof sesudah huruf s."
+        },
+        {
+          "id": "DRILL-ITP-32-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] That atmospheric phenomenon [B] have repeatedly puzzled [C] meteorologists across [D] polar observatories.'",
+          "options": [
+            "[A] That atmospheric phenomenon",
+            "[B] have repeatedly puzzled",
+            "[C] meteorologists across",
+            "[D] polar observatories"
+          ],
+          "answer": "[B] have repeatedly puzzled",
+          "explanation": "Subjek 'That atmospheric phenomenon' berbentuk tunggal, sehingga verb wajib 'has repeatedly puzzled'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-33",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Pronouns Lengkap (Ch. 6-10): Personal, Demonstrative, Reflexive & Interrogative",
+      "objective": "Menggunakan seluruh jenis pronoun secara tepat: penunjuk jarak (this/that vs these/those), refleksif penekanan, serta tanya/konektor interogatif.",
+      "theory": "(1) Demonstrative: 'this/that' menunjuk tunggal; 'these/those' menunjuk jamak; pada perbandingan formal, 'those of' menggantikan nomina jamak sebelumnya. (2) Reflexive/Emphatic ('myself, itself, themselves'): hanya digunakan ketika objek identik dengan subjek atau untuk penekanan langsung ('The dean herself inspected the wing'), BUKAN pengganti subjek/objek biasa ('Contact Maya or myself' -> SALAH). (3) Interrogative pronouns ('who, whom, whose, what, which') menjadi kata hubung klausa nomina bila masuk ke kalimat pernyataan.",
+      "workedExample": "'The rainfall patterns of Sumatra differ from THOSE OF Kalimantan.' | 'The automated buoy calibrates itself every noon.'",
+      "commonMistake": "Memakai 'these/those' bersama kata benda tunggal atau menaruh 'myself' sebagai pengganti 'me' di akhir frasa.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 16,
+      "sortIndex": 33,
+      "license": "Original",
+      "provenance": "ITP-177-CH0610",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-33-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "The mineral densities of basalt boulders exceed ___ most sedimentary sandstone slabs.",
+          "options": [
+            "those of",
+            "that of",
+            "this of",
+            "them"
+          ],
+          "answer": "those of",
+          "explanation": "'The mineral densities' berbentuk jamak sehingga diwakili oleh demonstrative jamak 'those of'."
+        },
+        {
+          "id": "DRILL-ITP-33-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "___ invented the marine chronometer earned lasting recognition from eighteenth-century navigators.",
+          "options": [
+            "Whoever",
+            "Whomever",
+            "Which",
+            "Whom"
+          ],
+          "answer": "Whoever",
+          "explanation": "Berfungsi sebagai subjek klausa ('...invented...') sekaligus subjek kalimat utama, maka gunakan 'Whoever'."
+        },
+        {
+          "id": "DRILL-ITP-33-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Please send both [B] draft chapters to Dr. Sari [C] and myself [D] before Tuesday noon.'",
+          "options": [
+            "[A] Please send both",
+            "[B] draft chapters to Dr. Sari",
+            "[C] and myself",
+            "[D] before Tuesday noon"
+          ],
+          "answer": "[C] and myself",
+          "explanation": "Objek preposisi 'to' tanpa kesamaan subjek harus memakai 'me', bukan reflexive 'myself'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-34",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Sistem Kala Waktu (Ch. 11-13): Present, Past & Future Tenses Lengkap",
+      "objective": "Menyusun urutan waktu yang akurat pada aspek Simple, Continuous, Perfect, dan Perfect Continuous dalam kalimat masa kini, lampau, dan mendatang.",
+      "theory": "(1) Present Family: fakta ilmiah permanen selalu Simple Present ('Water boils at 100 C'); tindakan berlanjut hingga kini menggunakan Present Perfect (Continuous). (2) Past Family: peristiwa rampung di titik lampau memakai Simple Past; aksi lebih awal sebelum aksi lampau lain memakai Past Perfect ('had + V3'); aksi berproses ketika terpotong aksi lain memakai Past Continuous. (3) Future Family: rencana umum memakai 'will + V1'; aksi selesai sebelum waktu tertentu di masa depan memakai Future Perfect ('By 2030, engineers will have finished the line').",
+      "workedExample": "'By the time winter storms arrived, teams had sealed every hatch.' | 'By next October, the observatory will have logged five years of gamma readings.'",
+      "commonMistake": "Memakai Simple Past sesudah 'since 2015' atau mencampur will/future langsung ke dalam klausa waktu ('when the tide will rise').",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 34,
+      "license": "Original",
+      "provenance": "ITP-177-CH1113",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-34-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "By the time the relief supply ship reached the island, local volunteers ___ rainwater filtration tents.",
+          "options": [
+            "had already assembled",
+            "have already assembled",
+            "will assemble",
+            "were assemble"
+          ],
+          "answer": "had already assembled",
+          "explanation": "Kejadian yang tuntas sebelum titik lampau ('reached') wajib menggunakan Past Perfect ('had already assembled')."
+        },
+        {
+          "id": "DRILL-ITP-34-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Once the coastal sensor array ___ its diagnostic cycle tomorrow, field teams will download the archive.",
+          "options": [
+            "completes",
+            "will complete",
+            "had completed",
+            "completed"
+          ],
+          "answer": "completes",
+          "explanation": "Klausa waktu bersyarat 'Once...' bermakna masa depan memakai Simple Present ('completes'), bukan 'will complete'."
+        },
+        {
+          "id": "DRILL-ITP-34-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Marine biologists [B] have observed this reef corridor [C] since they establish [D] the sanctuary in 2014.'",
+          "options": [
+            "[A] Marine biologists",
+            "[B] have observed this reef corridor",
+            "[C] since they establish",
+            "[D] the sanctuary in 2014"
+          ],
+          "answer": "[C] since they establish",
+          "explanation": "Kejadian awal penanda 'in 2014' setelah 'since' wajib berbentuk Simple Past ('established')."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-35",
+      "examId": "ITP_L1",
+      "section": "STRUCTURE",
+      "title": "Modals & Phrasal Verbs Akademik (Ch. 14-15)",
+      "objective": "Menguasai nuansa fungsi modal (ability, obligation, deduction) serta makna phrasal verbs yang kerap muncul dalam Reading dan Listening ITP.",
+      "theory": "(1) Modals & Semimodals: 'must/have to' (keharusan), 'must not' (larangan) berbeda jauh dengan 'do not have to' (tidak perlu); 'used to + V1' (kebiasaan lampau) vs 'be used to + V-ing' (terbiasa). (2) Phrasal Verbs inti: 'bring about' (menyebabkan), 'carry out' (melaksanakan), 'come across' (menemukan tanpa sengaja), 'figure out' (memecahkan), 'put off' (menunda), 'turn down' (menolak), 'run out of' (kehabisan). (3) Pronoun objek pada separable phrasal verb wajib diletakkan di tengah ('turn it down', bukan 'turn down it').",
+      "workedExample": "'Scientists carried out three trials to bring about cleaner smelting.' | 'Night-shift observers are used to working under red lamp light.'",
+      "commonMistake": "Menaruh objek pronoun di belakang partikel ('put off it') atau salah mengartikan 'mustn't' sebagai tidak wajib.",
+      "difficulty": "B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 35,
+      "license": "Original",
+      "provenance": "ITP-177-CH1415",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-35-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Field technicians ___ working inside humid mangrove stations because they complete annual rotations there.",
+          "options": [
+            "are used to",
+            "used to",
+            "are used for",
+            "using to"
+          ],
+          "answer": "are used to",
+          "explanation": "'Be used to + V-ing (working)' berarti sudah terbiasa terhadap suatu kondisi."
+        },
+        {
+          "id": "DRILL-ITP-35-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "When the committee requested an extra revision week, the journal editor politely decided to ___ until Monday.",
+          "options": [
+            "put it off",
+            "put off it",
+            "put off them",
+            "putting it off"
+          ],
+          "answer": "put it off",
+          "explanation": "Objek pronoun 'it' pada separable phrasal verb 'put off' wajib diletakkan di antara verb dan partikel."
+        },
+        {
+          "id": "DRILL-ITP-35-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Research assistants [B] did not must calibrate [C] the spectrometer twice [D] during idle weekends.'",
+          "options": [
+            "[A] Research assistants",
+            "[B] did not must calibrate",
+            "[C] the spectrometer twice",
+            "[D] during idle weekends"
+          ],
+          "answer": "[B] did not must calibrate",
+          "explanation": "Modal 'must' tidak pernah digabungkan dengan auxiliary 'did not' -> gunakan 'did not have to calibrate'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP-MOD-36",
+      "examId": "ITP_L1",
+      "section": "LISTENING",
+      "title": "Dialog Sehari-hari, Ungkapan Idiom & Slang Kampus (Listening Practice Mastery)",
+      "objective": "Mengenali ungkapan idiomatis dan percakapan keseharian kampus Amerika Utara agar respons Listening Part A cepat dan akurat.",
+      "theory": "(1) Pembicara mahasiswa sering memakai idiom informal daripada pernyataan literal: 'call it a day' (mengakhiri pekerjaan hari ini), 'hit the books' (belajar giat), 'under the weather' (kurang enak badan), 'out of the blue' (tiba-tiba), 'pull an all-nighter' (begadang belajar/mengerjakan tugas). (2) 'I couldn't agree more' berarti setuju penuh; 'You can say that again' berarti membenarkan pernyataan lawan bicara; 'Count me in' berarti ikut serta; 'Up in the air' berarti belum pasti. (3) Jangan pernah menerjemahkan idiom kata demi kata secara harfiah.",
+      "workedExample": "M: 'Are we keeping the outdoor botany lecture despite the wind?' | W: 'Our plans are still up in the air.' | Makna: Keputusan akhir belum ditentukan.",
+      "commonMistake": "Mengira 'up in the air' berkaitan dengan penerbangan pesawat atau 'burn the midnight oil' mengenai kompor minyak.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 15,
+      "sortIndex": 36,
+      "license": "Original",
+      "provenance": "ITP-177-IDIOM",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP-36-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Woman: 'My optics notes are still disorganized and the quiz is tomorrow.' Man: 'Looks like you'll be burning the midnight oil tonight.' — What does the man mean?",
+          "options": [
+            "The woman will probably study late into the night.",
+            "The woman should light oil lamps in her dorm.",
+            "The optics laboratory has a fuel leak.",
+            "Tomorrow's quiz was canceled."
+          ],
+          "answer": "The woman will probably study late into the night.",
+          "explanation": "'Burn the midnight oil' berarti bekerja atau belajar hingga larut malam."
+        },
+        {
+          "id": "DRILL-ITP-36-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Man: 'This acoustic booth is impossibly cramped.' Woman: 'You can say that again!' — How does the woman react?",
+          "options": [
+            "She strongly agrees with the man's complaint.",
+            "She could not hear what the man said.",
+            "She wants the man to repeat the measurement.",
+            "She prefers studying inside the cramped booth."
+          ],
+          "answer": "She strongly agrees with the man's complaint.",
+          "explanation": "'You can say that again!' mengekspresikan persetujuan kuat, bukan permintaan mengulang ucapan."
+        },
+        {
+          "id": "DRILL-ITP-36-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which idiom means 'postpone a decision because nothing is settled yet'?",
+          "options": [
+            "up in the air",
+            "on cloud nine",
+            "a piece of cake",
+            "cost an arm and a leg"
+          ],
+          "answer": "up in the air",
+          "explanation": "'Up in the air' merujuk situasi atau jadwal yang masih belum diputuskan."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP2-MOD-01",
+      "examId": "ITP_L2",
+      "section": "LISTENING",
+      "title": "ITP Level 2 Listening: Everyday Campus Dialogues & Routine Instructions",
+      "objective": "Memahami percakapan keseharian kampus berkecepatan sedang serta instruksi praktis pada 30 soal Listening Level 2.",
+      "theory": "(1) TOEFL ITP Level 2 berfokus pada situasi sekolah menengah/sarjana awal (skala 200-500, total 95 soal / 70 menit). (2) Part A Level 2 memakai kosakata sehari-hari yang jelas: jadwal kelas, buku teks, transportasi kampus, dan permintaan izin. (3) Perhatikan kata kerja penentu aksi pembicara berikutnya ('I will check the notice board right after lunch').",
+      "workedExample": "M: 'Does the library stay open past six on Fridays?' W: 'Actually, they lock the reading wing at five all weekend.' | Makna: Perpustakaan tutup lebih awal pada hari Jumat.",
+      "commonMistake": "Memilih jawaban yang menyebut angka jam enam tanpa menangkap koreksi 'Actually... at five'.",
+      "difficulty": "A2-B1",
+      "estimatedMinutes": 12,
+      "sortIndex": 1,
+      "license": "Original",
+      "provenance": "ITP2-L-01",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP2-01-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "How many Listening questions and minutes belong to standard TOEFL ITP Level 2?",
+          "options": [
+            "30 questions in 22 minutes",
+            "50 questions in 35 minutes",
+            "40 questions in 60 minutes",
+            "25 questions in 17 minutes"
+          ],
+          "answer": "30 questions in 22 minutes",
+          "explanation": "TOEFL ITP Level 2 menyediakan 30 soal Listening dalam 22 menit (total tes 95 soal / 70 menit)."
+        },
+        {
+          "id": "DRILL-ITP2-01-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Woman: 'Did you register for the afternoon writing workshop?' Man: 'It filled up ten minutes before I arrived.' — What happened?",
+          "options": [
+            "The man missed getting a seat in the workshop.",
+            "The workshop started ten minutes late.",
+            "The man taught the afternoon workshop.",
+            "The woman registered on the man's behalf."
+          ],
+          "answer": "The man missed getting a seat in the workshop.",
+          "explanation": "'Filled up before I arrived' berarti kuota sudah penuh sebelum ia datang."
+        },
+        {
+          "id": "DRILL-ITP2-01-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which listening detail deserves primary focus during short Level 2 dialogues?",
+          "options": [
+            "Action words and implied limitations in the second speaker's reply",
+            "First speaker's clothing description",
+            "Exact background room noise",
+            "Memorizing every proper name spelling"
+          ],
+          "answer": "Action words and implied limitations in the second speaker's reply",
+          "explanation": "Baris kedua memuat inti maksud atau tindakan lanjutan."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP2-MOD-02",
+      "examId": "ITP_L2",
+      "section": "LISTENING",
+      "title": "ITP Level 2 Listening Talks: Announcements & Introductory Class Briefings",
+      "objective": "Menangkap gagasan utama dan detail faktual dari pengumuman sekolah dan kuliah pengantar tingkat menengah.",
+      "theory": "(1) Part B/C Level 2 menguji kemampuan merangkum tujuan pengumuman (pendaftaran wisata studi, aturan laboratorium, prosedur perpustakaan). (2) Catat perubahan jadwal atau persyaratan spesifik ('bring a student ID before noon'). (3) Jawaban benar memparafrase informasi pembicara dalam kalimat sederhana.",
+      "workedExample": "Announcement: 'Starting Monday, science lockers on Floor 2 will require magnetic ID cards rather than brass keys.' | Pertanyaan: Bagaimana cara membuka loker mulai Senin?",
+      "commonMistake": "Terpaku pada detail contoh lama ('brass keys') sebagai aturan baru.",
+      "difficulty": "B1",
+      "estimatedMinutes": 12,
+      "sortIndex": 2,
+      "license": "Original",
+      "provenance": "ITP2-L-02",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP2-02-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "In an extended school announcement, where is the core purpose normally stated?",
+          "options": [
+            "In the opening one or two sentences",
+            "After all closing greetings",
+            "Only inside question four",
+            "Never spoken aloud"
+          ],
+          "answer": "In the opening one or two sentences",
+          "explanation": "Kalimat pembuka hampir selalu memperkenalkan topik atau alasan pengumuman."
+        },
+        {
+          "id": "DRILL-ITP2-02-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "If a teacher says 'Bring a raincoat instead of an umbrella for the botanical walk', what should students pack?",
+          "options": [
+            "A raincoat",
+            "An umbrella",
+            "Two umbrellas",
+            "No rain gear"
+          ],
+          "answer": "A raincoat",
+          "explanation": "'Instead of' memilih opsi pertama ('a raincoat') dan menolak opsi kedua."
+        },
+        {
+          "id": "DRILL-ITP2-02-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "What is the target CEFR and score range of TOEFL ITP Level 2?",
+          "options": [
+            "High-beginning to intermediate (CEFR A2-B1, scale 200-500)",
+            "Advanced mastery only (C2, 600-677)",
+            "Speaking-only diagnostic (0-9)",
+            "Writing portfolio only"
+          ],
+          "answer": "High-beginning to intermediate (CEFR A2-B1, scale 200-500)",
+          "explanation": "Level 2 menyasar rentang skor 200-500 untuk kemampuan dasar hingga menengah."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP2-MOD-03",
+      "examId": "ITP_L2",
+      "section": "STRUCTURE",
+      "title": "ITP Level 2 Grammar Core: Sentence Patterns, Verb Tense & Agreement",
+      "objective": "Mengamankan keakuratan tata bahasa inti (Subject-Verb-Object, Simple Past/Present/Future, serta kesesuaian subjek-verb) pada 25 soal Structure Level 2.",
+      "theory": "(1) Seksi 2 TOEFL ITP Level 2 berjumlah 25 butir (17 menit) dengan kompleksitas klausa menengah. (2) Pastikan setiap kalimat memiliki tepat satu subjek jelas dan verb bertense serasi dengan penanda waktu ('last week -> Past', 'every morning -> Present', 'next semester -> Future'). (3) Gunakan bentuk tunggal untuk subjek each/every/everyone dan bentuk jamak untuk both/several/many.",
+      "workedExample": "'Every bicycle parked beside the east gate ___ a numbered permit sticker.' -> 'needs' | 'Yesterday, the biology club visited the coastal aquarium.'",
+      "commonMistake": "Menghilangkan akhiran -s pada Present tunggal orang ketiga atau mencampur lampau dengan kata bantu present.",
+      "difficulty": "A2-B1",
+      "estimatedMinutes": 15,
+      "sortIndex": 3,
+      "license": "Original",
+      "provenance": "ITP2-S-03",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP2-03-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Last semester, forty exchange students ___ an introductory marine conservation course.",
+          "options": [
+            "completed",
+            "complete",
+            "completing",
+            "have complete"
+          ],
+          "answer": "completed",
+          "explanation": "Penanda lampau spesifik 'Last semester' menuntut bentuk Simple Past ('completed')."
+        },
+        {
+          "id": "DRILL-ITP2-03-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Every chemistry workbench along the south wall ___ equipped with two safety eyewash bottles.",
+          "options": [
+            "is",
+            "are",
+            "were being",
+            "have"
+          ],
+          "answer": "is",
+          "explanation": "'Every + singular noun' selalu menggunakan kata kerja tunggal ('is')."
+        },
+        {
+          "id": "DRILL-ITP2-03-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Our coach remind [B] every runner [C] to drink water [D] after morning drills.'",
+          "options": [
+            "[A] Our coach remind",
+            "[B] every runner",
+            "[C] to drink water",
+            "[D] after morning drills"
+          ],
+          "answer": "[A] Our coach remind",
+          "explanation": "Subjek tunggal 'Our coach' dalam fakta kebiasaan memerlukan '-s' -> 'reminds'."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP2-MOD-04",
+      "examId": "ITP_L2",
+      "section": "STRUCTURE",
+      "title": "ITP Level 2 Grammar Builder: Modals, Prepositions, Pronouns & Comparisons",
+      "objective": "Menguasai modal dasar, preposisi waktu/tempat (in/on/at), possessive vs subject pronoun, dan perbandingan reguler.",
+      "theory": "(1) Gunakan 'at' untuk jam spesifik ('at 8:30'), 'on' untuk hari/tanggal ('on Monday morning'), dan 'in' untuk bulan/tahun/kota ('in July, in 2025'). (2) Comparative reguler pendek memakai '-er + than'; superlative memakai 'the + -est'; jangan menggandakan 'more + -er'. (3) Pronoun kepemilikan di depan nomina selalu tanpa apostrof: 'its, your, their'.",
+      "workedExample": "'The morning train arrives at 7:15 on Tuesdays in April.' | 'This library wing is quieter than the main lobby.'",
+      "commonMistake": "Tertukar preposisi 'in Monday' vs 'on Monday' atau menulis 'more quieter'.",
+      "difficulty": "A2-B1",
+      "estimatedMinutes": 15,
+      "sortIndex": 4,
+      "license": "Original",
+      "provenance": "ITP2-S-04",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP2-04-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "The robotics workshop opens ___ Wednesday afternoon ___ 2:00 p.m.",
+          "options": [
+            "on / at",
+            "in / on",
+            "at / in",
+            "for / by"
+          ],
+          "answer": "on / at",
+          "explanation": "Hari memakai preposisi 'on', sedangkan jam pasti memakai 'at'."
+        },
+        {
+          "id": "DRILL-ITP2-04-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "The second draft of the science essay reads much ___ than yesterday's outline.",
+          "options": [
+            "clearer",
+            "more clearer",
+            "clearest",
+            "most clear"
+          ],
+          "answer": "clearer",
+          "explanation": "Comparative kata sifat satu suku kata 'clear' dibentuk menjadi 'clearer' tanpa 'more'."
+        },
+        {
+          "id": "DRILL-ITP2-04-Q3",
+          "taskType": "ERROR_IDENTIFICATION",
+          "prompt": "Identify the error: '[A] Neither Maya nor her lab partner [B] brought their [C] extra calculator [D] to the quiz.'",
+          "options": [
+            "[A] Neither Maya nor her lab partner",
+            "[B] brought their",
+            "[C] extra calculator",
+            "[D] to the quiz"
+          ],
+          "answer": "[B] brought their",
+          "explanation": "Subjek terdekat 'her lab partner' tunggal, jadi memakai possessive tunggal ('her' / 'his or her')."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP2-MOD-05",
+      "examId": "ITP_L2",
+      "section": "READING",
+      "title": "ITP Level 2 Reading & Vocabulary: Contextual Synonyms & Stated Facts",
+      "objective": "Mengerjakan 40 soal Reading & Vocabulary Level 2 dalam 31 menit secara cepat lewat petunjuk konteks serta fakta tersurat.",
+      "theory": "(1) Seksi 3 Level 2 terdiri dari 40 butir (31 menit) yang mencakup Reading Comprehension sekaligus pertanyaan kosakata dalam konteks. (2) Baca kalimat sekitar kata target untuk menangkap definisi appositive ('arid, or extremely dry, climates') maupun petunjuk kontras ('although...'). (3) Untuk pertanyaan detail, cocokkan kata kunci tepat tanpa membaca ulang seluruh teks berulang kali.",
+      "workedExample": "Kalimat: 'Unlike fragile silk lanterns, woven bamboo frames endure tropical storms.' | 'Endure' bermakna tahan/bertahan (survive) karena dikontraskan dengan 'fragile'.",
+      "commonMistake": "Memilih arti kamus primer yang tidak cocok dengan kalimat atau menghabiskan >45 detik pada satu kosakata.",
+      "difficulty": "B1",
+      "estimatedMinutes": 14,
+      "sortIndex": 5,
+      "license": "Original",
+      "provenance": "ITP2-R-05",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP2-05-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "In 'Compact coastal towns preserve walkable alleys to curb commuter traffic', 'curb' most nearly means:",
+          "options": [
+            "reduce",
+            "expand",
+            "advertise",
+            "build"
+          ],
+          "answer": "reduce",
+          "explanation": "Jalur jalan kaki bertujuan mengurangi/menahan ('reduce') kemacetan kendaraan."
+        },
+        {
+          "id": "DRILL-ITP2-05-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "How many Reading & Vocabulary questions appear in TOEFL ITP Level 2?",
+          "options": [
+            "40 questions in 31 minutes",
+            "50 questions in 55 minutes",
+            "30 questions in 22 minutes",
+            "25 questions in 17 minutes"
+          ],
+          "answer": "40 questions in 31 minutes",
+          "explanation": "Level 2 menguji 40 soal Reading & Vocabulary selama 31 menit."
+        },
+        {
+          "id": "DRILL-ITP2-05-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "What clue helps determine an unfamiliar word's meaning fastest in context?",
+          "options": [
+            "Contrast conjunctions ('however', 'unlike') or restatements next to the word",
+            "Checking page footer numbers",
+            "Counting capital letters in the title",
+            "Ignoring surrounding sentences"
+          ],
+          "answer": "Contrast conjunctions ('however', 'unlike') or restatements next to the word",
+          "explanation": "Konektor kontras dan appositive di kalimat yang sama sering mengungkap sinonim langsung kata target."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "ITP2-MOD-06",
+      "examId": "ITP_L2",
+      "section": "READING",
+      "title": "ITP Level 2 Pacing, Peta 200-500 & Transisi Menuju Level 1",
+      "objective": "Merencanakan ritme pengerjaan 95 soal dalam 70 menit serta menjembatani kosakata dan klausa menuju TOEFL ITP Level 1.",
+      "theory": "(1) Alokasi ritme Level 2: Listening ~44 detik/soal, Structure ~40 detik/soal, Reading ~46 detik/soal; pastikan seluruh 95 nomor terisi karena tanpa penalti salah. (2) Siswa yang konsisten mencapai >=450 di Level 2 siap naik ke target Level 1 (500+ untuk beasiswa dalam negeri). (3) Gunakan mode latihan + kamus Flashcards SM-2 secara harian untuk mempercepat pengenalan kata kerja dan idiom.",
+      "workedExample": "Target transisi: Akurasi >=80% pada ITP2-L2-01 menandakan kesiapan kuat menghadapi ITP Paket 1-6 Level 1.",
+      "commonMistake": "Menganggap persiapan Level 2 terpisah total dari Level 1 sehingga tidak melatih struktur paralel dan klausa bertingkat.",
+      "difficulty": "B1",
+      "estimatedMinutes": 12,
+      "sortIndex": 6,
+      "license": "Original",
+      "provenance": "ITP2-R-06",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-ITP2-06-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "What is the official ETS scale range for TOEFL ITP Level 2?",
+          "options": [
+            "200 to 500",
+            "310 to 677",
+            "1 to 6",
+            "0 to 9.0"
+          ],
+          "answer": "200 to 500",
+          "explanation": "TOEFL ITP Level 2 memakai rentang skor 200-500, sedangkan Level 1 memakai 310-677."
+        },
+        {
+          "id": "DRILL-ITP2-06-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which total question count and test duration define a complete TOEFL ITP Level 2 administration?",
+          "options": [
+            "95 questions in 70 minutes",
+            "140 questions in 115 minutes",
+            "120 tasks in 90 minutes",
+            "85 items in 165 minutes"
+          ],
+          "answer": "95 questions in 70 minutes",
+          "explanation": "30 Listening (22m) + 25 Structure (17m) + 40 Reading (31m) = 95 soal / 70 menit."
+        },
+        {
+          "id": "DRILL-ITP2-06-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which skill bridge most helps a Level 2 learner transition smoothly into Level 1?",
+          "options": [
+            "Mastering complex clauses, reduced participles, and longer academic passages",
+            "Memorizing random three-digit numbers",
+            "Dropping listening practice completely",
+            "Practicing only 5-word dialogues"
+          ],
+          "answer": "Mastering complex clauses, reduced participles, and longer academic passages",
+          "explanation": "Klausa kompleks, participle reduksi, dan bacaan multi-paragraf merupakan pembeda utama Level 1."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "IELTS-GT-MOD-01",
+      "examId": "IELTS_GENERAL",
+      "section": "LISTENING",
+      "title": "IELTS General Training Listening: Forms, Schedules & Distractor Control",
+      "objective": "Mengamankan akurasi pada Parts 1-4 IELTS Listening (sama dengan format Academic) dengan fokus penulisan nama, tanggal, angka, dan batas kata.",
+      "theory": "(1) Listening pada IELTS General Training identik dengan Academic: 4 bagian, 40 soal, sekitar 30 menit + waktu pengecekan. (2) Pembicara kerap meralat informasi ('Let's book Tuesday the 14th — oh wait, the hall closes Tuesday, make it Thursday the 16th'). (3) Patuhi batas kata ketat ('NO MORE THAN TWO WORDS AND/OR A NUMBER'); kelebihan satu kata otomatis salah.",
+      "workedExample": "Pendaftaran klub olahraga: batas 'TWO WORDS AND/OR A NUMBER' -> '16 May' (sah) vs 'Thursday the 16th of May' (gagal karena melebihi batas).",
+      "commonMistake": "Menulis jawaban yang benar secara fakta tetapi melanggar batas jumlah kata atau salah ejaan.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 16,
+      "sortIndex": 1,
+      "license": "Original",
+      "provenance": "IELTS-GT-L01",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-IELTSGT-01-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "How does IELTS General Training Listening compare with IELTS Academic Listening?",
+          "options": [
+            "They share the exact same 40-question, 4-part Listening test format.",
+            "General Training has 80 listening questions.",
+            "General Training skips Parts 3 and 4.",
+            "Academic uses multiple-choice only while GT uses essays."
+          ],
+          "answer": "They share the exact same 40-question, 4-part Listening test format.",
+          "explanation": "IELTS Listening dan Speaking identik antara Academic dan General Training."
+        },
+        {
+          "id": "DRILL-IELTSGT-01-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "If a speaker first says '$45' and immediately corrects it to '$38 with a commuter pass', which value belongs in the form?",
+          "options": [
+            "$38",
+            "$45",
+            "$83",
+            "Either amount"
+          ],
+          "answer": "$38",
+          "explanation": "Pengoreksian diri ('self-correction') membatalkan angka pertama; catat angka revisi terakhir."
+        },
+        {
+          "id": "DRILL-IELTSGT-01-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "With prompt rule 'ONE WORD ONLY', which entry is scored incorrect even if accurate?",
+          "options": [
+            "public transport",
+            "tram",
+            "bicycle",
+            "ferry"
+          ],
+          "answer": "public transport",
+          "explanation": "'public transport' terdiri atas dua kata sehingga melanggar instruksi ONE WORD ONLY."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "IELTS-GT-MOD-02",
+      "examId": "IELTS_GENERAL",
+      "section": "READING",
+      "title": "GT Reading Section 1: Notices, Advertisements, Timetables & Social Survival",
+      "objective": "Mencari informasi cepat pada teks keseharian pendek (pengumuman lingkungan, tarif bus, katalog layanan) serta menguasai True/False/Not Given.",
+      "theory": "(1) Bagian 1 General Training Reading berisi 2-3 teks pendek bertema kelangsungan hidup sosial sehari-hari (iklan apartemen, jadwal perpustakaan, aturan taman kota). (2) Gunakan teknik scanning angka, waktu, syarat usia, atau pengecualian ('except bank holidays'). (3) Bedakan FALSE (bertentangan langsung dengan teks) dari NOT GIVEN (informasi memang tidak tercantum).",
+      "workedExample": "Notice: 'Residents may reserve allotment plots online starting 1 March; weekend drop-in keys remain unavailable.' | Pernyataan 'Keys are handed out on Sundays' -> FALSE.",
+      "commonMistake": "Menjawab TRUE karena menurut pengalaman umum loket perumahan buka akhir pekan, padahal teks menyatakan unavailable.",
+      "difficulty": "B1",
+      "estimatedMinutes": 15,
+      "sortIndex": 2,
+      "license": "Original",
+      "provenance": "IELTS-GT-R02",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-IELTSGT-02-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "What kind of texts characterize IELTS General Training Reading Section 1?",
+          "options": [
+            "Everyday practical notices, schedules, brochures, and community advertisements",
+            "Abstract astrophysics journal monographs",
+            "Two 1,200-word historical theses",
+            "Formal court sentencing transcripts"
+          ],
+          "answer": "Everyday practical notices, schedules, brochures, and community advertisements",
+          "explanation": "Bagian 1 GT menguji kelangsungan hidup sosial melalui iklan, jadwal, dan brosur sehari-hari."
+        },
+        {
+          "id": "DRILL-IELTSGT-02-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "When does an IELTS statement receive NOT GIVEN instead of FALSE?",
+          "options": [
+            "When the text neither confirms nor contradicts the specific claim",
+            "When the text states the opposite explicitly",
+            "Whenever the sentence contains a date",
+            "When one synonym replaces a verb"
+          ],
+          "answer": "When the text neither confirms nor contradicts the specific claim",
+          "explanation": "NOT GIVEN berlaku jika teks tidak memuat bukti konfirmasi maupun bantahan atas klaim tersebut."
+        },
+        {
+          "id": "DRILL-IELTSGT-02-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "What reading sub-skill saves the most time on Section 1 timetable matching?",
+          "options": [
+            "Scanning immediately for numbers, proper nouns, and restrictive modifiers ('only', 'except')",
+            "Translating every adjective word by word",
+            "Reading Question 40 before Question 1",
+            "Memorizing all headings in advance"
+          ],
+          "answer": "Scanning immediately for numbers, proper nouns, and restrictive modifiers ('only', 'except')",
+          "explanation": "Scanning kata kunci spesifik mencegah pemborosan waktu pada Section 1 agar Section 3 mendapat porsi waktu cukup."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "IELTS-GT-MOD-03",
+      "examId": "IELTS_GENERAL",
+      "section": "READING",
+      "title": "GT Reading Section 2 & 3: Workplace Handbooks & Extended General Interest Passages",
+      "objective": "Menganalisis dokumen tempat kerja (kebijakan cuti, SOP keselamatan, pelatihan staf) serta teks bacaan umum berdurasi panjang di Section 3.",
+      "theory": "(1) Section 2 memfokuskan Bahasa Inggris tempat kerja (job descriptions, training manuals, staff benefits, safety checklists). (2) Section 3 menyajikan satu artikel bacaan umum panjang (mirip tingkat kesulitan wacana panjang) lengkap dengan Matching Headings, Summary Completion, atau Yes/No/Not Given. (3) Alokasikan waktu ~15 menit untuk Sec 1, ~20 menit untuk Sec 2, dan ~25 menit untuk Sec 3 (total 60 menit / 40 soal tanpa waktu transfer tambahan).",
+      "workedExample": "Workplace Handbook: 'Employees completing 12 continuous months qualify for flexible parental scheduling, whereas seasonal contractors follow hourly shifts.'",
+      "commonMistake": "Menghabiskan 35 menit untuk Section 1-2 sehingga Section 3 yang paling berbobot dikerjakan tergesa-gesa.",
+      "difficulty": "B2",
+      "estimatedMinutes": 20,
+      "sortIndex": 3,
+      "license": "Original",
+      "provenance": "IELTS-GT-R03",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-IELTSGT-03-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "What theme distinguishes IELTS General Training Reading Section 2?",
+          "options": [
+            "Workplace policies, employee manuals, training instructions, and career terms",
+            "Children's fictional rhymes",
+            "Street signs only",
+            "Theoretical nuclear equations"
+          ],
+          "answer": "Workplace policies, employee manuals, training instructions, and career terms",
+          "explanation": "Section 2 berfokus pada survival di lingkungan kerja (workplace survival)."
+        },
+        {
+          "id": "DRILL-IELTSGT-03-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "How much extra time does IELTS Reading give after the 60-minute test to transfer answers?",
+          "options": [
+            "None — all answers must be entered within the 60 minutes",
+            "10 extra minutes like Listening",
+            "5 extra minutes automatically",
+            "15 minutes after Writing"
+          ],
+          "answer": "None — all answers must be entered within the 60 minutes",
+          "explanation": "Berbeda dengan IELTS Listening berbasis kertas, Reading tidak memberi waktu transfer tambahan di luar 60 menit."
+        },
+        {
+          "id": "DRILL-IELTSGT-03-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which time pacing split works best across the 3 General Training Reading sections?",
+          "options": [
+            "Around 15 min (Sec 1), 20 min (Sec 2), and 25 min (Sec 3)",
+            "35 min on Sec 1 alone",
+            "20 min only total",
+            "Equal 5 min per section"
+          ],
+          "answer": "Around 15 min (Sec 1), 20 min (Sec 2), and 25 min (Sec 3)",
+          "explanation": "Section 3 memuat teks terpanjang dan tersulit sehingga membutuhkan porsi waktu terbesar (~25 menit)."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "IELTS-GT-MOD-04",
+      "examId": "IELTS_GENERAL",
+      "section": "WRITING",
+      "title": "GT Writing Task 1: Formal & Semi-Formal Letters (Complaints, Requests, Applications)",
+      "objective": "Menulis surat resmi dan semi-resmi >=150 kata dalam 20 menit dengan register bahasa tepat, salam pembuka/penutup serasi, serta pemenuhan tiga poin perintah.",
+      "theory": "(1) GT Task 1 meminta surat minimal 150 kata (disarankan 170-190 kata dalam 20 menit) yang menuntaskan SELURUH tiga poin instruksi (bullet points). (2) Register Formal (penerima tidak dikenal, misal manajer layanan atau panitia): buka dengan 'Dear Sir or Madam,' dan tutup 'Yours faithfully,' tanpa kontraksi (gunakan 'I am writing', bukan 'I'm'). (3) Register Semi-Formal (rekan kerja, tetangga, pemilik kos yang dikenal nama): buka dengan 'Dear Mr. Tan,' / 'Dear Elena,' dan tutup 'Yours sincerely,'.",
+      "workedExample": "Pembuka Formal: 'Dear Sir or Madam, I am writing to report a billing discrepancy on my annual rail pass...' -> Akhiri: 'I look forward to hearing from you. Yours faithfully, ...'",
+      "commonMistake": "Mencampur 'Dear Sir or Madam' dengan penutup 'Best wishes,' atau melewatkan satu dari tiga bullet points sehingga skor Task Achievement tertahan di Band 5.",
+      "difficulty": "B2",
+      "estimatedMinutes": 20,
+      "sortIndex": 4,
+      "license": "Original",
+      "provenance": "IELTS-GT-W01F",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-IELTSGT-04-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "When addressing a letter to an unnamed manager ('Dear Sir or Madam'), which closing matches IELTS formal conventions?",
+          "options": [
+            "Yours faithfully,",
+            "Yours sincerely,",
+            "Cheers,",
+            "Talk soon,"
+          ],
+          "answer": "Yours faithfully,",
+          "explanation": "'Dear Sir or Madam' selalu berpasangan dengan 'Yours faithfully,'; 'Dear [Name]' berpasangan dengan 'Yours sincerely,'."
+        },
+        {
+          "id": "DRILL-IELTSGT-04-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Why must all three bullet points in IELTS GT Writing Task 1 receive developed paragraphs or clear sentences?",
+          "options": [
+            "Omitting or barely mentioning one bullet caps Task Achievement heavily.",
+            "Bullet points are optional decoration.",
+            "Examiners count only bullet 1.",
+            "Addressing bullet 3 deducts 20 words."
+          ],
+          "answer": "Omitting or barely mentioning one bullet caps Task Achievement heavily.",
+          "explanation": "Rubrik Task Achievement menilai penuntasan penuh dan merata atas ketiga poin soal surat."
+        },
+        {
+          "id": "DRILL-IELTSGT-04-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which sentence shows an appropriate formal register for a complaint letter to a utility company?",
+          "options": [
+            "I would be grateful if your technical team could inspect the meter before Friday.",
+            "Hey folks, your meter guy messed up my bill big time!",
+            "Please fix this ASAP, thx!",
+            "I'm kinda annoyed 'cause the bill's super crazy."
+          ],
+          "answer": "I would be grateful if your technical team could inspect the meter before Friday.",
+          "explanation": "Register formal memakai struktur sopan tidak langsung dan menghindari slang serta kontraksi."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "IELTS-GT-MOD-05",
+      "examId": "IELTS_GENERAL",
+      "section": "WRITING",
+      "title": "GT Writing Task 1: Informal Letters (Friends, Invitations, Apologies & Advice)",
+      "objective": "Menguasai nada hangat alami, kontraksi wajar, frasa pembuka/penutup bersahabat, serta organisasi jelas untuk surat pribadi kepada teman atau kerabat.",
+      "theory": "(1) Informal Letter (kepada teman dekat/keluarga): buka dengan 'Dear [First Name],', sapa dengan hangat sebelum masuk ke tujuan ('Hope you are settling well into your new flat!'). (2) Kontraksi ('I'd love to', 'we're planning') dan phrasal verbs wajar ('drop by, catch up, sort out') dianjurkan untuk memperlihatkan penguasaan register informal. (3) Tetap jaga kejelasan paragraf per poin tugas dan tutup dengan 'Best wishes,' atau 'Warm regards,' + nama depan saja.",
+      "workedExample": "Pembuka: 'Dear Nina, Thanks so much for your note—I'm thrilled you'll visit Bandung next month! Here are two quiet neighborhood guesthouses near campus...'",
+      "commonMistake": "Menulis surat ke teman dekat dengan bahasa kaku birokratis ('I hereby submit my formal invitation pursuant to...') sehingga melanggar kesesuaian tone.",
+      "difficulty": "B1-B2",
+      "estimatedMinutes": 18,
+      "sortIndex": 5,
+      "license": "Original",
+      "provenance": "IELTS-GT-W01I",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-IELTSGT-05-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which tone adjustment differentiates an informal friend letter from a formal complaint letter in GT Task 1?",
+          "options": [
+            "Using natural contractions, friendly opening remarks, and everyday phrasal verbs",
+            "Writing in bullet lists with legal citations",
+            "Removing paragraph breaks completely",
+            "Using passive formal phrasing like 'Herewith enclosed'"
+          ],
+          "answer": "Using natural contractions, friendly opening remarks, and everyday phrasal verbs",
+          "explanation": "Register informal justru menuntut kehangatan pribadi, kontraksi alami, dan diksi akrab yang tetap rapi."
+        },
+        {
+          "id": "DRILL-IELTSGT-05-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which closing suits an informal IELTS letter to a close friend?",
+          "options": [
+            "Best wishes, [First Name]",
+            "Yours faithfully, Dr. [Last Name]",
+            "Respectfully submitted,",
+            "To Whom It May Concern,"
+          ],
+          "answer": "Best wishes, [First Name]",
+          "explanation": "'Best wishes' atau 'All the best' + nama depan sesuai untuk surat informal."
+        },
+        {
+          "id": "DRILL-IELTSGT-05-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "What minimum word count applies to IELTS General Training Writing Task 1?",
+          "options": [
+            "At least 150 words (recommended 20 minutes)",
+            "At least 250 words",
+            "Exactly 50 words",
+            "At least 500 words"
+          ],
+          "answer": "At least 150 words (recommended 20 minutes)",
+          "explanation": "Task 1 menuntut minimal 150 kata dalam alokasi sekitar 20 menit."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "IELTS-GT-MOD-06",
+      "examId": "IELTS_GENERAL",
+      "section": "WRITING",
+      "title": "GT Writing Task 2: Opinion, Discussion & Problem-Solution Essays",
+      "objective": "Merancang esai argumentatif >=250 kata (40 menit, bobot 2/3 skor Writing) dengan posisi konsisten, topik paragraf fokus, dan kohesi jernih.",
+      "theory": "(1) Task 2 berbobot dua kali lipat Task 1 dan menuntut minimal 250 kata (target aman 270-310 kata dalam 40 menit). (2) Gunakan struktur 4 paragraf rapi: Intro (parafrase isu + tesis posisi jelas), Body 1 (argumen pertama + penjelasan sebab-akibat + contoh nyata), Body 2 (argumen kedua atau sisi berlawanan), Conclusion (ringkas tesis tanpa gagasan baru). (3) Topik GT Task 2 berfokus pada isu kehidupan bermasyarakat, kerja jarak jauh, keluarga, transportasi, atau pendidikan praktis.",
+      "workedExample": "Tesis jelas: 'While subsidized urban transit improves commuter punctuality, raising service frequency achieves broader emissions reductions than free fares alone.'",
+      "commonMistake": "Menulis posisi setengah hati ('both sides have points') tanpa kesimpulan sikap jelas saat diminta 'To what extent do you agree or disagree?'.",
+      "difficulty": "B2-C1",
+      "estimatedMinutes": 22,
+      "sortIndex": 6,
+      "license": "Original",
+      "provenance": "IELTS-GT-W02",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-IELTSGT-06-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which writing task carries two-thirds of the overall IELTS Writing band score?",
+          "options": [
+            "Writing Task 2 (minimum 250 words)",
+            "Writing Task 1 (letter/report)",
+            "Both count equally at 50%",
+            "Speaking Part 1"
+          ],
+          "answer": "Writing Task 2 (minimum 250 words)",
+          "explanation": "Task 2 berbobot ~67% dari skor akhir IELTS Writing, sehingga wajib mendapat porsi ~40 menit."
+        },
+        {
+          "id": "DRILL-IELTSGT-06-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "In an Opinion essay ('To what extent do you agree?'), where should your thesis stance appear?",
+          "options": [
+            "Clearly in the introduction and reinforced consistently in the conclusion",
+            "Hidden only in the final line of Body 2",
+            "Omitted completely to stay neutral",
+            "Written inside the title header"
+          ],
+          "answer": "Clearly in the introduction and reinforced consistently in the conclusion",
+          "explanation": "Posisi penulis yang jelas sejak pendahuluan menjaga skor Task Response di Band 7+."
+        },
+        {
+          "id": "DRILL-IELTSGT-06-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "How should an example support a Body paragraph in Task 2?",
+          "options": [
+            "Connect a concrete policy or everyday mechanism directly to the paragraph's topic sentence",
+            "Invent exaggerated global percentages like '99.7% of doctors in 2019'",
+            "Repeat the prompt wording three times",
+            "Start a new unrelated topic"
+          ],
+          "answer": "Connect a concrete policy or everyday mechanism directly to the paragraph's topic sentence",
+          "explanation": "Contoh konkret yang menjelaskan mekanisme nyata jauh lebih meyakinkan daripada angka statistik karangan."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "IELTS-GT-MOD-07",
+      "examId": "IELTS_GENERAL",
+      "section": "SPEAKING",
+      "title": "IELTS General Training Speaking Parts 1-3: Natural Fluency & Cohesive Extension",
+      "objective": "Mengembangkan jawaban spontan pada topik keseharian, monolog 2 menit Cue Card, serta diskusi analitis Part 3 tanpa hafalan kaku.",
+      "theory": "(1) IELTS Speaking berdurasi 11-14 menit dan identik formatnya dengan Academic: Part 1 (4-5 menit topik akrab), Part 2 (1 menit persiapan + 1-2 menit monolog), Part 3 (4-5 menit analisis sosial abstrak). (2) Kembangkan setiap jawaban Part 1 minimal 2-3 kalimat menggunakan pola Alasan + Contoh kecil, bukan 'Yes/No' pendek. (3) Gunakan penanda wacana alami ('Actually...', 'Looking back...', 'Comparing older and younger commuters...') serta rekaman lokal di aplikasi untuk memantau WPM dan filler.",
+      "workedExample": "Part 1 'Do you enjoy cooking?' -> 'Yes, especially simple weekend noodle soups, because chopping fresh herbs helps me switch off after long hours at a desk.'",
+      "commonMistake": "Menghafalkan skrip panjang dari template internet sehingga intonasi terdengar kaku dan menyimpang dari pertanyaan penguji.",
+      "difficulty": "B1-C1",
+      "estimatedMinutes": 18,
+      "sortIndex": 7,
+      "license": "Original",
+      "provenance": "IELTS-GT-S01",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-IELTSGT-07-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "What speaking pattern immediately improves Part 1 Fluency & Coherence without sounding rehearsed?",
+          "options": [
+            "Answer directly, add one clear reason, and give a brief everyday detail (2-3 sentences)",
+            "Reply with single-word 'Yes' or 'No' only",
+            "Recite a memorized 300-word speech on climate change",
+            "Speak nonstop without pausing for air"
+          ],
+          "answer": "Answer directly, add one clear reason, and give a brief everyday detail (2-3 sentences)",
+          "explanation": "Jawaban 2-3 kalimat yang diperluas dengan alasan dan detail konkret menunjukkan kefasihan alami."
+        },
+        {
+          "id": "DRILL-IELTSGT-07-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "During the 1-minute preparation before IELTS Speaking Part 2, how should you use the note card?",
+          "options": [
+            "Jot quick bullet keywords across setting, core event, and personal reflection",
+            "Write complete verbatim paragraphs",
+            "Skip making notes completely",
+            "Memorize dictionary definitions"
+          ],
+          "answer": "Jot quick bullet keywords across setting, core event, and personal reflection",
+          "explanation": "Kata kunci singkat menjaga alur cerita terstruktur selama 1.5-2 menit tanpa membaca kata per kata."
+        },
+        {
+          "id": "DRILL-IELTSGT-07-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which score criteria make up the official IELTS Speaking rubric?",
+          "options": [
+            "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation",
+            "Speed, Accent Imitation, Handwriting, and Word Count",
+            "Grammar Multiple Choice and Essay Length",
+            "Listening Accuracy and Reading Speed"
+          ],
+          "answer": "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation",
+          "explanation": "Keempat kriteria resmi penilaian lisan IELTS berfokus pada kefasihan, kosakata, variasi tata bahasa, dan pelafalan."
+        }
+      ],
+      "audioAssetPath": null
+    },
+    {
+      "id": "IELTS-GT-MOD-08",
+      "examId": "IELTS_GENERAL",
+      "section": "READING",
+      "title": "IELTS General Training Mock Strategy & Perbedaan Academic vs General",
+      "objective": "Memetakan perbedaan konversi skor Band Reading General Training vs Academic serta ritme simulasi lengkap 165 menit.",
+      "theory": "(1) Listening (30m) & Speaking (11-14m) identik di kedua jalur, tetapi Reading General Training memiliki batas jumlah benar lebih tinggi untuk Band yang sama karena teks Section 1-2 lebih mudah (contoh latihan: ~34/40 di GT vs ~30/40 di Academic untuk kisaran Band 7). (2) Writing Task 1 GT menulis surat (Formal/Semi-Formal/Informal), bukan deskripsi grafik/peta Academic. (3) Gunakan modul Buku Kesalahan setelah simulasi penuh untuk menutup pola distractor TFNG dan keselarasan register surat.",
+      "workedExample": "Cek perbedaan sebelum ujian: Surat >=150 kata (GT Task 1) vs Laporan Grafik/Proses >=150 kata (Academic Task 1).",
+      "commonMistake": "Berlatih grafik garis untuk GT Task 1 atau mengira konversi Band Reading GT sama persis dengan tabel Reading Academic.",
+      "difficulty": "B2",
+      "estimatedMinutes": 14,
+      "sortIndex": 8,
+      "license": "Original",
+      "provenance": "IELTS-GT-ALL",
+      "audioScript": null,
+      "drills": [
+        {
+          "id": "DRILL-IELTSGT-08-Q1",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Which two skills differ structurally between IELTS Academic and IELTS General Training?",
+          "options": [
+            "Reading (passages/domains) and Writing Task 1 (chart report vs letter)",
+            "Listening and Speaking",
+            "Only Pronunciation grading",
+            "Listening Parts 1 and 2"
+          ],
+          "answer": "Reading (passages/domains) and Writing Task 1 (chart report vs letter)",
+          "explanation": "Hanya Reading dan Writing Task 1 yang berbeda antara IELTS Academic dan General Training."
+        },
+        {
+          "id": "DRILL-IELTSGT-08-Q2",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "Why does achieving Band 7 in General Training Reading typically require more raw correct answers than Academic Reading?",
+          "options": [
+            "Sections 1 and 2 test lighter everyday/workplace texts compared with three dense academic articles.",
+            "General Training has 60 Reading questions instead of 40.",
+            "General Training bans True/False/Not Given questions.",
+            "Academic students get double credit per item."
+          ],
+          "answer": "Sections 1 and 2 test lighter everyday/workplace texts compared with three dense academic articles.",
+          "explanation": "Karena tingkat kesulitan awal teks GT lebih bersahabat, ambang benar mentah untuk Band setara biasanya sedikit lebih tinggi."
+        },
+        {
+          "id": "DRILL-IELTSGT-08-Q3",
+          "taskType": "CHOICE_SINGLE",
+          "prompt": "In GT Writing, how should the 60-minute clock be split between Task 1 and Task 2?",
+          "options": [
+            "20 minutes on Task 1 letter (~150+ words) and 40 minutes on Task 2 essay (~250+ words)",
+            "50 minutes on Task 1 and 10 minutes on Task 2",
+            "Equal 30/30 minutes ignoring word counts",
+            "Write Task 2 only"
+          ],
+          "answer": "20 minutes on Task 1 letter (~150+ words) and 40 minutes on Task 2 essay (~250+ words)",
+          "explanation": "Pembagian 20 menit / 40 menit selaras dengan persyaratan panjang kata dan bobot ganda Task 2."
+        }
+      ],
+      "audioAssetPath": null
     }
   ]
 }

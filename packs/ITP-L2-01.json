@@ -1,0 +1,2637 @@
+{
+  "schemaVersion": 1,
+  "exam": "ITP_L2",
+  "edition": "2026.2",
+  "packId": "ITP-L2-01",
+  "title": "ITP Level 2 Paket 1 — Core Academic Foundations",
+  "theme": "Full 95-item / 70-min TOEFL ITP Level 2 simulation (30 Listening, 25 Structure/WE, 40 Reading & Vocabulary).",
+  "status": "READY",
+  "blueprintCount": 95,
+  "availableCount": 95,
+  "durationMinutes": 70,
+  "blueprintDurationMinutes": 70,
+  "license": "Original",
+  "provenance": "EnglishPrepAI-Original-2026",
+  "passages": [
+    {
+      "id": "ITP2-01-P1",
+      "title": "Urban Pocket Gardens and Pollinators",
+      "body": "Across crowded downtown neighborhoods, even tiny plots beside bus shelters or sunny rooftop corners can transform into flourishing pocket gardens. When residents plant native nectar flowers such as coneflowers, milkweed, and lavender instead of manicured sterile turfgrass, wandering bees and butterflies swiftly find reliable food corridors between larger city parks. Unlike ornamental exotic blooms bred purely for bright petals, regional native blossoms require minimal watering once roots establish during mild spring rains. Furthermore, small wooden bee hotels drilled cleanly into sunny fence posts shelter solitary native mason bees, which pollinate orchard fruit blossoms efficiently without forming defensive hives.",
+      "readingOrder": 1
+    },
+    {
+      "id": "ITP2-01-P2",
+      "title": "How Library Bookmobiles Serve Rural Towns",
+      "body": "For more than a century, traveling libraries—first drawn on horse-pulled wagons and later built inside sturdy diesel or electric vans—have carried printed books toward isolated farms and mountain hamlets. Known warmly as bookmobiles, these mobile shelves visit rural schools, village squares, and senior centers on predictable biweekly loops so families without long transit routes borrow storybooks and reference guides easily. Drivers often haul small boxes of large-print novels, audiobooks, and seed-lending packets alongside children's picture titles, tailoring inventory directly to resident requests logged during prior stops. Even where high-speed internet reaches rural valleys today, busy neighbors gather gladly beside parked vans to swap recommendations and collect printed handbooks.",
+      "readingOrder": 2
+    },
+    {
+      "id": "ITP2-01-P3",
+      "title": "The Science of Maple Leaf Color in Autumn",
+      "body": "Throughout bright summer months, broad deciduous tree leaves stay vividly green because abundant chlorophyll molecules absorb red and blue sunlight cleanly to synthesize plant sugars. Chlorophyll breaks down steadily under bright rays, yet warm summer days allow maples and oaks to replace lost green pigment just as quickly. When cooler autumn nights lengthen and dry soil slows sap transport, leaf veins seal shut at the stem base, halting chlorophyll renewal completely. As lingering green fades away, golden-yellow and orange pigments—carotenoids that stayed quietly hidden inside leaves all summer—shine through clearly, while trapped sugars react on sunny crisp afternoons to paint crimson reds.",
+      "readingOrder": 3
+    },
+    {
+      "id": "ITP2-01-P4",
+      "title": "Why Bicycle Gears Make Hill Climbs Easier",
+      "body": "Riding a single-speed bicycle up a steep cobblestone street feels exhausting because each full turn of the pedals drives the heavy rear wheel swiftly across many meters simultaneously. Multi-gear drivetrains solve that mechanical hurdle through simple gear ratios linking front crank chainrings with rear cassette sprockets. Shifting onto a smaller front ring and a larger rear cog lets riders spin their legs comfortably in easier circles while transferring greater rotational torque to the rear tire at a gentler climbing speed. Conversely, tall gears matching big front chainrings against tiny rear sprockets let cyclists cruise swiftly along flat river trails without spinning knees rapidly.",
+      "readingOrder": 4
+    },
+    {
+      "id": "ITP2-01-P5",
+      "title": "Simple Sun Dials and Seasonal Shadow Lengths",
+      "body": "Long before mechanical pendulums clicked inside brass tower clocks, village squares measured passing daylight using simple vertical pointers called gnomons mounted across flat stone dials. As sunrise climbs smoothly eastward toward afternoon, the pointer's crisp shadow sweeps clockwise across carved stone hour lines, marking steady solar fractions throughout cloudless days. Careful observers soon noticed that even at true noon, winter shadows stretch far longer across paving tiles than crisp midday summer shadows because our tilted Earth holds the winter sun low above southern skies. To prevent slanted pointers from drifting seasonally out of step, skilled dial makers angled the metal rod parallel to Earth's rotational axis, ensuring reliable hourly markings year-round.",
+      "readingOrder": 5
+    }
+  ],
+  "assets": [
+    {
+      "id": "ITP2-01-A01",
+      "relativePath": "audio/ITP2-01-A01.wav",
+      "kind": "AUDIO",
+      "caption": "M: No need yet—we're only touring the hallway closets first. W: Wait, don't we weigh glass beakers tomorrow? N: What will students do during Tuesday's briefing?",
+      "license": "Original",
+      "sha256": "b2ed580d15655201c511842786e8a7d67239a9828255c751e8fc868d82c2052f",
+      "byteSize": 97596,
+      "durationMs": 12010
+    },
+    {
+      "id": "ITP2-01-A02",
+      "relativePath": "audio/ITP2-01-A02.wav",
+      "kind": "AUDIO",
+      "caption": "W: They mounted the air pump yesterday, though wrenches won't arrive until Friday. M: Good—at least I can fill my flat front tire today. N: What can the man do at the repair stand today?",
+      "license": "Original",
+      "sha256": "ec10ce2f01866d9c0f69752e0308ccb972778d8dbf6b62f929b6108023fdabf2",
+      "byteSize": 105276,
+      "durationMs": 12960
+    },
+    {
+      "id": "ITP2-01-A03",
+      "relativePath": "audio/ITP2-01-A03.wav",
+      "kind": "AUDIO",
+      "caption": "M: Didn't you see Hannah's text? She moved Chapter Four to Thursday so we can finish math homework. W: What a relief! My algebra sheet still needs three pages. N: What does the woman mean?",
+      "license": "Original",
+      "sha256": "75f9151575d7a7ae95e0512410b7ce3cbdf46a326df5afb1167779019753f96e",
+      "byteSize": 117564,
+      "durationMs": 14470
+    },
+    {
+      "id": "ITP2-01-A04",
+      "relativePath": "audio/ITP2-01-A04.wav",
+      "kind": "AUDIO",
+      "caption": "W: Wait until the clerk refills the paper tray under drawer two. M: Got it—I thought the toner cartridge died. N: Why did the printer stop working?",
+      "license": "Original",
+      "sha256": "80ba73a39036d87f647ea45be04ac76e31a4793dec7240948928e066ec1a1129",
+      "byteSize": 87100,
+      "durationMs": 10710
+    },
+    {
+      "id": "ITP2-01-A05",
+      "relativePath": "audio/ITP2-01-A05.wav",
+      "kind": "AUDIO",
+      "caption": "M: Pairs help me check spoken pronunciation faster, though quiet morning cards work too. W: Let's test twenty irregular verbs together after lunch then. N: What will the speakers probably do after lunch?",
+      "license": "Original",
+      "sha256": "eec992a3433421fe01f2d0582a52fc8c2530c91b363c4f0b03e8223766068854",
+      "byteSize": 114748,
+      "durationMs": 14115
+    },
+    {
+      "id": "ITP2-01-A06",
+      "relativePath": "audio/ITP2-01-A06.wav",
+      "kind": "AUDIO",
+      "caption": "W: Hurry—you can still catch it while passengers load backpacks! M: Great, let me grab my compass clipboard! N: What does the woman imply?",
+      "license": "Original",
+      "sha256": "d57a5d6b883b2791e5151d963f4f0a90c373cb3ba753ebca1f637c1d1f1758dd",
+      "byteSize": 89404,
+      "durationMs": 10985
+    },
+    {
+      "id": "ITP2-01-A07",
+      "relativePath": "audio/ITP2-01-A07.wav",
+      "kind": "AUDIO",
+      "caption": "M: My green one ran dry, so take my blue marker instead. W: Blue shows up clearly anyway—thanks! N: What does the man offer the woman?",
+      "license": "Original",
+      "sha256": "455e9368be8a1e3ae13f1d06ba5a2482ed56b303eaa9185bd49a7832fbc6d284",
+      "byteSize": 91196,
+      "durationMs": 11220
+    },
+    {
+      "id": "ITP2-01-A08",
+      "relativePath": "audio/ITP2-01-A08.wav",
+      "kind": "AUDIO",
+      "caption": "W: Because Mr. Chen locked the cabinet right after the bell rang. M: Right, let's catch him before he leaves for lunch. N: Why can't the students open the cabinet yet?",
+      "license": "Original",
+      "sha256": "241dbd2dd299acb0adfde019de4e4badc2c1220109080c0ddf3c0b9a39c6c5d0",
+      "byteSize": 96060,
+      "durationMs": 11810
+    },
+    {
+      "id": "ITP2-01-A09",
+      "relativePath": "audio/ITP2-01-A09.wav",
+      "kind": "AUDIO",
+      "caption": "M: Actually, piano tuners are using Hall 2, so choir shifted next door to Room 4. W: Thanks for catching me before I climbed the wrong stairs! N: Where should the woman go for choir rehearsal?",
+      "license": "Original",
+      "sha256": "777f0e239df6726850a88a20196342ba6d800f2c727c976f0ddad070cae3bd49",
+      "byteSize": 115004,
+      "durationMs": 14155
+    },
+    {
+      "id": "ITP2-01-A10",
+      "relativePath": "audio/ITP2-01-A10.wav",
+      "kind": "AUDIO",
+      "caption": "W: A piece of cake once I ignored prepositional clutter between subject and verb. M: Smart habit—I nearly tripped on Question Six myself. N: What does the woman mean?",
+      "license": "Original",
+      "sha256": "0d210eb9f44a2c6383f61ab6b22c34d2df8998791f8799738bcd4ae9fff7b94f",
+      "byteSize": 100412,
+      "durationMs": 12370
+    },
+    {
+      "id": "ITP2-01-A11",
+      "relativePath": "audio/ITP2-01-A11.wav",
+      "kind": "AUDIO",
+      "caption": "M: Why spend money when the third-floor reference shelf holds ten fresh copies? W: True—let's borrow a reference desk copy right now. N: What will the speakers probably do?",
+      "license": "Original",
+      "sha256": "1d43899ed9eba71ce34f8cdc6df761b78797c293bedaacc2bbb34798df756f5f",
+      "byteSize": 97852,
+      "durationMs": 12050
+    },
+    {
+      "id": "ITP2-01-A12",
+      "relativePath": "audio/ITP2-01-A12.wav",
+      "kind": "AUDIO",
+      "caption": "W: He pulled a muscle jogging yesterday, so the coach told him to rest indoors. M: I'll bring him our physics handouts after practice. N: Why is Leo absent from practice?",
+      "license": "Original",
+      "sha256": "63bced12be73a7416a22e66f70c26aeb72aca71828362ac8fb590e9c46c7f5f6",
+      "byteSize": 99644,
+      "durationMs": 12275
+    },
+    {
+      "id": "ITP2-01-A13",
+      "relativePath": "audio/ITP2-01-A13.wav",
+      "kind": "AUDIO",
+      "caption": "M: Better close it—evening forecasts call for sudden spring frost. W: Good catch! Cold wind would nip the tomato seedlings. N: Why should the skylight be closed tonight?",
+      "license": "Original",
+      "sha256": "b3aba5f2bd496f35c2916b4b71325c84eb6b3a4f931b05f71763592fc5fe06aa",
+      "byteSize": 105020,
+      "durationMs": 12915
+    },
+    {
+      "id": "ITP2-01-A14",
+      "relativePath": "audio/ITP2-01-A14.wav",
+      "kind": "AUDIO",
+      "caption": "W: Lines shut at two sharp on weekdays, though sandwiches stay out till four. M: Plenty of time to grab lunch after lab cleanup then. N: What does the woman explain about cafeteria hours?",
+      "license": "Original",
+      "sha256": "8ce59ec8656d69ba6bc950ff6fe6d75111a621ffdb8d5d044788aa8fa723db0c",
+      "byteSize": 110140,
+      "durationMs": 13565
+    },
+    {
+      "id": "ITP2-01-A15",
+      "relativePath": "audio/ITP2-01-A15.wav",
+      "kind": "AUDIO",
+      "caption": "M: Five minutes flat—Mr. Adams sets a sand timer right on the podium. W: Let's rehearse twice so we don't cut our conclusion short. N: What rule applies to the presentation?",
+      "license": "Original",
+      "sha256": "1247ce6a51350bda06800a93c719b82b20a251a82882eb158ca8d80f4e84f665",
+      "byteSize": 102716,
+      "durationMs": 12640
+    },
+    {
+      "id": "ITP2-01-A16",
+      "relativePath": "audio/ITP2-01-A16.wav",
+      "kind": "AUDIO",
+      "caption": "W: Not yet—she left right after class for her dentist checkup. M: Let's tell Mr. Brooks to hold it safely until Monday. N: Why is Maya's map still at Desk B?",
+      "license": "Original",
+      "sha256": "675e7cd74ee33e4511cf6e646f23f865233ae817eae176ed52fef3148a854308",
+      "byteSize": 97852,
+      "durationMs": 12035
+    },
+    {
+      "id": "ITP2-01-A17",
+      "relativePath": "audio/ITP2-01-A17.wav",
+      "kind": "AUDIO",
+      "caption": "M: Sorry! Does this breeze scatter your flashcard stack? W: Only the loose notes near the window edge. N: What is bothering the woman?",
+      "license": "Original",
+      "sha256": "7a1a58c8ab074b97e72ef6bd1735af08104b5dd4b86f4ac509f171d49809cc34",
+      "byteSize": 84284,
+      "durationMs": 10370
+    },
+    {
+      "id": "ITP2-01-A18",
+      "relativePath": "audio/ITP2-01-A18.wav",
+      "kind": "AUDIO",
+      "caption": "W: Forms are due Friday at noon, along with one teacher signature. M: Great, I'll ask Ms. Rivera to sign mine right after homeroom. N: What does the man need before Friday noon?",
+      "license": "Original",
+      "sha256": "9de0f404abe71cd77e6eb7394cc55b139538ab16151c30ad2c69427d474656c4",
+      "byteSize": 105276,
+      "durationMs": 12955
+    },
+    {
+      "id": "ITP2-01-T1",
+      "relativePath": "audio/ITP2-01-T1.wav",
+      "kind": "AUDIO",
+      "caption": "N: Attention morning library visitors. Starting next Monday, ground-floor computer desks beside the front lobby will receive silent mechanical keyboards. N: During installation between eight and ten in the morning, please use backup terminals inside Study Room C upstairs. N: Regular quiet study booths and book checkout counters will stay open normally throughout the morning.",
+      "license": "Original",
+      "sha256": "2706cc194cd275f84b413e76158a51205058eefdb0bf6b234790b83ae2b997c6",
+      "byteSize": 198972,
+      "durationMs": 24495
+    },
+    {
+      "id": "ITP2-01-T2",
+      "relativePath": "audio/ITP2-01-T2.wav",
+      "kind": "AUDIO",
+      "caption": "N: Hello outdoor biology club members. Saturday's wetland bird walk will depart from East Gate promptly at six-thirty to spot herons before midday heat. N: Bring waterproof boots or sturdy sneakers, since yesterday's rain left grassy footpaths muddy near the wooden boardwalk. N: Binoculars and laminated identification cards will be distributed cleanly aboard the school minibus.",
+      "license": "Original",
+      "sha256": "64d2b764efa35b86e34010e77ddcfeb9f1cf95d638a35bcc2e2588468bc3fad4",
+      "byteSize": 201020,
+      "durationMs": 24770
+    },
+    {
+      "id": "ITP2-01-T3",
+      "relativePath": "audio/ITP2-01-T3.wav",
+      "kind": "AUDIO",
+      "caption": "N: Today's short study skill tip focuses on checking reading vocabulary in context. Before grabbing a dictionary whenever a tough adjective appears, read the sentence right after it carefully. N: Textbook authors frequently restate hard terms inside parentheses or offer contrast clues using words such as 'however' and 'unlike'. N: Practicing this fifteen-second pause builds reading confidence smoothly during timed sections.",
+      "license": "Original",
+      "sha256": "6dd872b79b285969a6b1a8bebda4575903eae90d26a7cb02b1e4f404cf99bd23",
+      "byteSize": 220476,
+      "durationMs": 27175
+    }
+  ],
+  "items": [
+    {
+      "id": "ITP-L2-01-Q001",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q1: Should I bring my lab coat for Tuesday's safety briefing?",
+      "options": [
+        "Run chemical heating trials all afternoon",
+        "Wash dirty laboratory coats outdoors",
+        "Take a two-hour written physics test",
+        "Tour the safety equipment storage hallway"
+      ],
+      "answer": "Tour the safety equipment storage hallway",
+      "acceptedAnswers": [
+        "Tour the safety equipment storage hallway"
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A01",
+      "sortIndex": 1
+    },
+    {
+      "id": "ITP-L2-01-Q002",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q2: Has the campus bike repair stand opened behind the gym?",
+      "options": [
+        "Buy a brand-new helmet inside the gym",
+        "Wait until Friday just to inflate a tire",
+        "Pump air into his flat bicycle tire",
+        "Replace worn steel brake cables"
+      ],
+      "answer": "Pump air into his flat bicycle tire",
+      "acceptedAnswers": [
+        "Pump air into his flat bicycle tire"
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A02",
+      "sortIndex": 2
+    },
+    {
+      "id": "ITP-L2-01-Q003",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q3: Are we still reading Chapter Four before Monday's study club?",
+      "options": [
+        "Both students prefer finishing algebra on Sunday night.",
+        "She is glad the reading chapter was delayed until Thursday.",
+        "She already read Chapters Four through Seven.",
+        "Hannah canceled the math study club permanently."
+      ],
+      "answer": "She is glad the reading chapter was delayed until Thursday.",
+      "acceptedAnswers": [
+        "She is glad the reading chapter was delayed until Thursday."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A03",
+      "sortIndex": 3
+    },
+    {
+      "id": "ITP-L2-01-Q004",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q4: Why is the library photocopy printer flashing an amber light?",
+      "options": [
+        "Its lower tray ran out of paper.",
+        "The ink toner cartridge ran dry.",
+        "Students unplugged its power cord.",
+        "Drawers one and two jammed completely."
+      ],
+      "answer": "Its lower tray ran out of paper.",
+      "acceptedAnswers": [
+        "Its lower tray ran out of paper."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A04",
+      "sortIndex": 4
+    },
+    {
+      "id": "ITP-L2-01-Q005",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q5: Do you prefer studying vocabulary flashcards alone or in pairs?",
+      "options": [
+        "Skip lunch to sleep inside the dorm",
+        "Trade broken audio headsets at the desk",
+        "Buy new Spanish grammar workbooks",
+        "Quiz each other aloud on irregular verbs"
+      ],
+      "answer": "Quiz each other aloud on irregular verbs",
+      "acceptedAnswers": [
+        "Quiz each other aloud on irregular verbs"
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A05",
+      "sortIndex": 5
+    },
+    {
+      "id": "ITP-L2-01-Q006",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q6: Did the geography bus already pull away from North Gate?",
+      "options": [
+        "Passengers must carry backpacks across campus.",
+        "North Gate buses closed for repairs.",
+        "The bus has not left North Gate yet.",
+        "The geography trip left fifteen minutes ago."
+      ],
+      "answer": "The bus has not left North Gate yet.",
+      "acceptedAnswers": [
+        "The bus has not left North Gate yet."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A06",
+      "sortIndex": 6
+    },
+    {
+      "id": "ITP-L2-01-Q007",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q7: Could you lend me an extra dry-erase marker for our group board?",
+      "options": [
+        "White chalk from another classroom",
+        "A working blue whiteboard marker",
+        "A brand-new green marker pack",
+        "An electronic presentation pointer"
+      ],
+      "answer": "A working blue whiteboard marker",
+      "acceptedAnswers": [
+        "A working blue whiteboard marker"
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A07",
+      "sortIndex": 7
+    },
+    {
+      "id": "ITP-L2-01-Q008",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q8: Why did our botany field notebook stay locked inside Room 105?",
+      "options": [
+        "Mr. Chen already locked the room after class ended.",
+        "Notebooks were shipped to a printing facility.",
+        "Room 105 keys broke inside the door lock.",
+        "No students turned in notebooks today."
+      ],
+      "answer": "Mr. Chen already locked the room after class ended.",
+      "acceptedAnswers": [
+        "Mr. Chen already locked the room after class ended."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A08",
+      "sortIndex": 8
+    },
+    {
+      "id": "ITP-L2-01-Q009",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q9: Is the afternoon choir rehearsal inside Music Hall 2?",
+      "options": [
+        "Music Hall 2 upstairs",
+        "The main gymnasium balcony",
+        "Outdoor courtyard steps",
+        "Room 4 next door"
+      ],
+      "answer": "Room 4 next door",
+      "acceptedAnswers": [
+        "Room 4 next door"
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A09",
+      "sortIndex": 9
+    },
+    {
+      "id": "ITP-L2-01-Q010",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q10: How did your short grammar quiz go this morning?",
+      "options": [
+        "Question Six forced everyone to retake the quiz.",
+        "Prepositions ruined her quiz performance.",
+        "Finding subjects cleanly made the quiz feel easy.",
+        "She brought baked cake for her classmates."
+      ],
+      "answer": "Finding subjects cleanly made the quiz feel easy.",
+      "acceptedAnswers": [
+        "Finding subjects cleanly made the quiz feel easy."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A10",
+      "sortIndex": 10
+    },
+    {
+      "id": "ITP-L2-01-Q011",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q11: Should we buy the paperback dictionary or check one out upstairs?",
+      "options": [
+        "Ask classmates for loose change",
+        "Use a free library copy upstairs",
+        "Order hardcover editions online",
+        "Sell old dictionaries at the bookstore"
+      ],
+      "answer": "Use a free library copy upstairs",
+      "acceptedAnswers": [
+        "Use a free library copy upstairs"
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A11",
+      "sortIndex": 11
+    },
+    {
+      "id": "ITP-L2-01-Q012",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q12: Why didn't Leo join today's track warm-up?",
+      "options": [
+        "He is resting due to a mild leg injury.",
+        "He transferred to another athletic team.",
+        "The coach moved practice indoors permanently.",
+        "He missed his physics handout earlier."
+      ],
+      "answer": "He is resting due to a mild leg injury.",
+      "acceptedAnswers": [
+        "He is resting due to a mild leg injury."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A12",
+      "sortIndex": 12
+    },
+    {
+      "id": "ITP-L2-01-Q013",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q13: Can we keep the greenhouse skylight propped open overnight?",
+      "options": [
+        "Heavy snow is already blocking skylights.",
+        "Spring breezes help dry greenhouse shelves.",
+        "Tomato plants need complete midnight darkness.",
+        "Cold overnight frost could harm young plants."
+      ],
+      "answer": "Cold overnight frost could harm young plants.",
+      "acceptedAnswers": [
+        "Cold overnight frost could harm young plants."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A13",
+      "sortIndex": 13
+    },
+    {
+      "id": "ITP-L2-01-Q014",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q14: Do you know if cafeteria soup lines close at one-thirty?",
+      "options": [
+        "Sandwiches sell out before noon daily.",
+        "Students may not eat after laboratory class.",
+        "Hot soup stays available until two o'clock.",
+        "Cafeteria doors lock completely at one-thirty."
+      ],
+      "answer": "Hot soup stays available until two o'clock.",
+      "acceptedAnswers": [
+        "Hot soup stays available until two o'clock."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A14",
+      "sortIndex": 14
+    },
+    {
+      "id": "ITP-L2-01-Q015",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q15: How long does our geology slide presentation need to last?",
+      "options": [
+        "Each speaker must skip the conclusion.",
+        "Groups must keep within a five-minute time limit.",
+        "Presentations should last fifteen minutes minimum.",
+        "Mr. Adams forbids podium slides."
+      ],
+      "answer": "Groups must keep within a five-minute time limit.",
+      "acceptedAnswers": [
+        "Groups must keep within a five-minute time limit."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A15",
+      "sortIndex": 15
+    },
+    {
+      "id": "ITP-L2-01-Q016",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q16: Did Maya pick up her graded history map from Desk B?",
+      "options": [
+        "She went directly to a medical appointment.",
+        "Mr. Brooks misplaced her graded assignment.",
+        "She dropped her history class yesterday.",
+        "Desk B locks immediately before noon."
+      ],
+      "answer": "She went directly to a medical appointment.",
+      "acceptedAnswers": [
+        "She went directly to a medical appointment."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A16",
+      "sortIndex": 16
+    },
+    {
+      "id": "ITP-L2-01-Q017",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q17: Could we turn the study lounge fan down a notch?",
+      "options": [
+        "The study lounge feels overly warm.",
+        "The ceiling fan makes deafening noises.",
+        "She lost her flashcards outside the window.",
+        "Strong airflow is blowing her paper notes."
+      ],
+      "answer": "Strong airflow is blowing her paper notes.",
+      "acceptedAnswers": [
+        "Strong airflow is blowing her paper notes."
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A17",
+      "sortIndex": 17
+    },
+    {
+      "id": "ITP-L2-01-Q018",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Part A Q18: When does summer museum volunteer registration close?",
+      "options": [
+        "Fifty dollars for uniform fees",
+        "Weekend bus tickets downtown",
+        "A teacher's signature on his volunteer form",
+        "Three letters from museum directors"
+      ],
+      "answer": "A teacher's signature on his volunteer form",
+      "acceptedAnswers": [
+        "A teacher's signature on his volunteer form"
+      ],
+      "explanation": "Simak maksud nyata dan rincian praktis pembicara kedua.",
+      "rationaleSource": "ITP2-MOD-01",
+      "difficulty": "A2-B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-A18",
+      "sortIndex": 18
+    },
+    {
+      "id": "ITP-L2-01-Q019",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T1 Q19): Where are new quiet keyboards being installed next Monday?",
+      "options": [
+        "Music practice studios",
+        "Ground-floor computer desks near the front lobby",
+        "Study Room C upstairs",
+        "Outdoor picnic benches"
+      ],
+      "answer": "Ground-floor computer desks near the front lobby",
+      "acceptedAnswers": [
+        "Ground-floor computer desks near the front lobby"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-02",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T1",
+      "sortIndex": 19
+    },
+    {
+      "id": "ITP-L2-01-Q020",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T1 Q20): Between what morning hours will lobby computers be temporarily closed?",
+      "options": [
+        "From eight until ten o'clock",
+        "From noon until five",
+        "Only on Sunday nights",
+        "All week long"
+      ],
+      "answer": "From eight until ten o'clock",
+      "acceptedAnswers": [
+        "From eight until ten o'clock"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-02",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T1",
+      "sortIndex": 20
+    },
+    {
+      "id": "ITP-L2-01-Q021",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T1 Q21): Which library services remain open during keyboard installation?",
+      "options": [
+        "Audio recording studios only",
+        "Basement snack counters",
+        "Cafeteria soup lines",
+        "Quiet study booths and book checkout counters"
+      ],
+      "answer": "Quiet study booths and book checkout counters",
+      "acceptedAnswers": [
+        "Quiet study booths and book checkout counters"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-02",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T1",
+      "sortIndex": 21
+    },
+    {
+      "id": "ITP-L2-01-Q022",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T1 Q22): Where can visitors use computers while installation happens?",
+      "options": [
+        "At the downtown post office",
+        "In Room 105 science lab",
+        "In Study Room C upstairs",
+        "Inside the front bike shed"
+      ],
+      "answer": "In Study Room C upstairs",
+      "acceptedAnswers": [
+        "In Study Room C upstairs"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-02",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T1",
+      "sortIndex": 22
+    },
+    {
+      "id": "ITP-L2-01-Q023",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T2 Q23): What time does Saturday's bird-watching bus leave East Gate?",
+      "options": [
+        "At 8:15 a.m.",
+        "At 6:30 a.m.",
+        "At noon",
+        "At 4:00 p.m."
+      ],
+      "answer": "At 6:30 a.m.",
+      "acceptedAnswers": [
+        "At 6:30 a.m."
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-02",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T2",
+      "sortIndex": 23
+    },
+    {
+      "id": "ITP-L2-01-Q024",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T2 Q24): Why should students wear waterproof boots or sturdy shoes?",
+      "options": [
+        "Recent rain left wetland grass paths muddy.",
+        "Sand dunes get extremely hot before six.",
+        "The boardwalk requires steel-toed hiking plates.",
+        "River water floods the parking lot completely."
+      ],
+      "answer": "Recent rain left wetland grass paths muddy.",
+      "acceptedAnswers": [
+        "Recent rain left wetland grass paths muddy."
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-02",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T2",
+      "sortIndex": 24
+    },
+    {
+      "id": "ITP-L2-01-Q025",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T2 Q25): Where will binoculars and bird guide cards be handed out?",
+      "options": [
+        "Inside the East Gate office Tuesday",
+        "At the campus library desk",
+        "Near the gym lockers",
+        "Onboard the school minibus"
+      ],
+      "answer": "Onboard the school minibus",
+      "acceptedAnswers": [
+        "Onboard the school minibus"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-02",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T2",
+      "sortIndex": 25
+    },
+    {
+      "id": "ITP-L2-01-Q026",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T2 Q26): Why do club members depart early in the morning?",
+      "options": [
+        "Because boardwalk gates lock at eight",
+        "Because rain resumes at nine sharp",
+        "To observe wading herons before midday heat rises",
+        "To avoid heavy evening highway concerts"
+      ],
+      "answer": "To observe wading herons before midday heat rises",
+      "acceptedAnswers": [
+        "To observe wading herons before midday heat rises"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-02",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T2",
+      "sortIndex": 26
+    },
+    {
+      "id": "ITP-L2-01-Q027",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T3 Q27): What study technique does the speaker recommend before opening a dictionary?",
+      "options": [
+        "Guess based purely on word length",
+        "Read the immediate surrounding sentences for definition or contrast cues",
+        "Skip the entire reading passage calmly",
+        "Look up every preposition first"
+      ],
+      "answer": "Read the immediate surrounding sentences for definition or contrast cues",
+      "acceptedAnswers": [
+        "Read the immediate surrounding sentences for definition or contrast cues"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T3",
+      "sortIndex": 27
+    },
+    {
+      "id": "ITP-L2-01-Q028",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T3 Q28): Which words signal useful contrast clues according to the talk?",
+      "options": [
+        "Words such as 'however' and 'unlike'",
+        "Page header numbers",
+        "Only capital city names",
+        "Pronouns like 'everyone'"
+      ],
+      "answer": "Words such as 'however' and 'unlike'",
+      "acceptedAnswers": [
+        "Words such as 'however' and 'unlike'"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T3",
+      "sortIndex": 28
+    },
+    {
+      "id": "ITP-L2-01-Q029",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T3 Q29): How long should readers pause to test surrounding context first?",
+      "options": [
+        "At least ten minutes",
+        "Only one-tenth of a second",
+        "Half an hour",
+        "About fifteen seconds"
+      ],
+      "answer": "About fifteen seconds",
+      "acceptedAnswers": [
+        "About fifteen seconds"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T3",
+      "sortIndex": 29
+    },
+    {
+      "id": "ITP-L2-01-Q030",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Listening Talk (T3 Q30): What benefit comes from practicing contextual word guessing?",
+      "options": [
+        "Replacing grammar study completely",
+        "Shorter audio playback speeds",
+        "Steadier reading pacing and confidence during timed sections",
+        "Higher printing fees in libraries"
+      ],
+      "answer": "Steadier reading pacing and confidence during timed sections",
+      "acceptedAnswers": [
+        "Steadier reading pacing and confidence during timed sections"
+      ],
+      "explanation": "Fokus pada rincian tempat, waktu, alasan, dan saran utama.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "ITP2-01-T3",
+      "sortIndex": 30
+    },
+    {
+      "id": "ITP-L2-01-Q031",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q31: Last Wednesday, our astronomy club ___ five crisp photographs of lunar craters.",
+      "options": [
+        "were capture",
+        "captured",
+        "capture",
+        "capturing"
+      ],
+      "answer": "captured",
+      "acceptedAnswers": [
+        "captured"
+      ],
+      "explanation": "Penanda waktu 'Last Wednesday' memakai Simple Past ('captured').",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 31
+    },
+    {
+      "id": "ITP-L2-01-Q032",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q32: Every wooden desk inside Reading Room B ___ equipped with an individual reading lamp.",
+      "options": [
+        "is",
+        "are",
+        "have",
+        "were"
+      ],
+      "answer": "is",
+      "acceptedAnswers": [
+        "is"
+      ],
+      "explanation": "Subjek 'Every + singular noun' memakai kata kerja tunggal ('is').",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 32
+    },
+    {
+      "id": "ITP-L2-01-Q033",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q33: Community volunteers meet ___ Saturday mornings ___ eight o'clock to clean park trails.",
+      "options": [
+        "in / on",
+        "at / in",
+        "during / of",
+        "on / at"
+      ],
+      "answer": "on / at",
+      "acceptedAnswers": [
+        "on / at"
+      ],
+      "explanation": "Hari menggunakan 'on'; jam spesifik menggunakan 'at'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 33
+    },
+    {
+      "id": "ITP-L2-01-Q034",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q34: This recycled paper feels noticeably ___ than standard bleached printer sheets.",
+      "options": [
+        "thickest",
+        "most thick",
+        "thicker",
+        "more thicker"
+      ],
+      "answer": "thicker",
+      "acceptedAnswers": [
+        "thicker"
+      ],
+      "explanation": "Comparative 'thick' dibentuk dengan '-er' ('thicker'), tanpa 'more'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 34
+    },
+    {
+      "id": "ITP-L2-01-Q035",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q35: You can ___ healthy orchard soil slowly by adding composted oak leaves.",
+      "options": [
+        "to build",
+        "build",
+        "builds",
+        "building"
+      ],
+      "answer": "build",
+      "acceptedAnswers": [
+        "build"
+      ],
+      "explanation": "Sesudah modal 'can', gunakan verb dasar V1 ('build').",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 35
+    },
+    {
+      "id": "ITP-L2-01-Q036",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q36: Because the library elevator stopped working, visitors ___ climb two flights of stairs.",
+      "options": [
+        "had to",
+        "musted",
+        "having",
+        "ought"
+      ],
+      "answer": "had to",
+      "acceptedAnswers": [
+        "had to"
+      ],
+      "explanation": "Bentuk lampau keharusan untuk 'must' adalah 'had to'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 36
+    },
+    {
+      "id": "ITP-L2-01-Q037",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q37: Neither Jason nor his younger brothers ___ missing yesterday's afternoon shuttle.",
+      "options": [
+        "was",
+        "is",
+        "has",
+        "were"
+      ],
+      "answer": "were",
+      "acceptedAnswers": [
+        "were"
+      ],
+      "explanation": "Pada 'Neither A nor B', kata benda terdekat jamak ('brothers') memakai 'were'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 37
+    },
+    {
+      "id": "ITP-L2-01-Q038",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q38: Coastal fog cooled the bay breeze, ___ hikers walked comfortably until noon.",
+      "options": [
+        "although",
+        "despite",
+        "so",
+        "because of"
+      ],
+      "answer": "so",
+      "acceptedAnswers": [
+        "so"
+      ],
+      "explanation": "Menghubungkan sebab + akibat dua klausa lengkap membutuhkan 'so'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 38
+    },
+    {
+      "id": "ITP-L2-01-Q039",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q39: The campus bookstore sells ___ inexpensive spiral notebooks for geometry class.",
+      "options": [
+        "an",
+        "several",
+        "much",
+        "a little"
+      ],
+      "answer": "several",
+      "acceptedAnswers": [
+        "several"
+      ],
+      "explanation": "'Notebooks' adalah nomina jamak terhitung sehingga memakai 'several'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 39
+    },
+    {
+      "id": "ITP-L2-01-Q040",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q40: Before leaving the workshop, technicians must wipe down all steel ___ cleanly.",
+      "options": [
+        "tools",
+        "tooling",
+        "a tool",
+        "tool's"
+      ],
+      "answer": "tools",
+      "acceptedAnswers": [
+        "tools"
+      ],
+      "explanation": "Sesudah 'all', nomina terhitung 'tools' berbentuk jamak.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 40
+    },
+    {
+      "id": "ITP-L2-01-Q041",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q41: Ms. Rivera spoke ___ enough for every student in the back row to follow easily.",
+      "options": [
+        "clear",
+        "clearness",
+        "clearing",
+        "clearly"
+      ],
+      "answer": "clearly",
+      "acceptedAnswers": [
+        "clearly"
+      ],
+      "explanation": "Verb aksi 'spoke' diterangkan oleh adverb 'clearly'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 41
+    },
+    {
+      "id": "ITP-L2-01-Q042",
+      "section": "STRUCTURE",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Structure Q42: While ___ across the wooden footbridge, visitors often spot bright orange carp below.",
+      "options": [
+        "to walk",
+        "walk",
+        "walking",
+        "walked it"
+      ],
+      "answer": "walking",
+      "acceptedAnswers": [
+        "walking"
+      ],
+      "explanation": "Participle aktif reduksi sesudah 'While' memakai 'walking'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 42
+    },
+    {
+      "id": "ITP-L2-01-Q043",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Every biology bench [B] along the north window [C] have two brass microscopes [D] stored neatly.",
+      "options": [
+        "[A] Every biology bench",
+        "[B] along the north window",
+        "[C] have two brass microscopes",
+        "[D] stored neatly"
+      ],
+      "answer": "[C] have two brass microscopes",
+      "acceptedAnswers": [
+        "[C] have two brass microscopes"
+      ],
+      "explanation": "'Every biology bench' tunggal -> pakai 'has', bukan 'have'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 43
+    },
+    {
+      "id": "ITP-L2-01-Q044",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Yesterday afternoon, [B] forty incoming freshmen [C] visit the city aquarium [D] with guides.",
+      "options": [
+        "[A] Yesterday afternoon,",
+        "[B] forty incoming freshmen",
+        "[C] visit the city aquarium",
+        "[D] with guides"
+      ],
+      "answer": "[C] visit the city aquarium",
+      "acceptedAnswers": [
+        "[C] visit the city aquarium"
+      ],
+      "explanation": "Penanda lampau 'Yesterday afternoon' mewajibkan Simple Past 'visited'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 44
+    },
+    {
+      "id": "ITP-L2-01-Q045",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] The east library wing [B] looks much more quieter [C] after acoustic ceiling panels [D] were hung.",
+      "options": [
+        "[A] The east library wing",
+        "[B] looks much more quieter",
+        "[C] after acoustic ceiling panels",
+        "[D] were hung"
+      ],
+      "answer": "[B] looks much more quieter",
+      "acceptedAnswers": [
+        "[B] looks much more quieter"
+      ],
+      "explanation": "Comparative ganda 'more quieter' keliru -> ganti 'quieter'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 45
+    },
+    {
+      "id": "ITP-L2-01-Q046",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Our school robotics showcase [B] starts in Friday afternoon [C] inside [D] the main gymnasium.",
+      "options": [
+        "[A] Our school robotics showcase",
+        "[B] starts in Friday afternoon",
+        "[C] inside",
+        "[D] the main gymnasium"
+      ],
+      "answer": "[B] starts in Friday afternoon",
+      "acceptedAnswers": [
+        "[B] starts in Friday afternoon"
+      ],
+      "explanation": "Hari 'Friday' memakai preposisi 'on', bukan 'in'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 46
+    },
+    {
+      "id": "ITP-L2-01-Q047",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Each marathon volunteer [B] brought their own reusable bottle [C] to [D] the morning tent.",
+      "options": [
+        "[A] Each marathon volunteer",
+        "[B] brought their own reusable bottle",
+        "[C] to",
+        "[D] the morning tent"
+      ],
+      "answer": "[B] brought their own reusable bottle",
+      "acceptedAnswers": [
+        "[B] brought their own reusable bottle"
+      ],
+      "explanation": "Rujukan subjek tunggal 'Each...' adalah 'his or her', bukan 'their'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 47
+    },
+    {
+      "id": "ITP-L2-01-Q048",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Before locking the shed, [B] gardeners must carefully [C] to hang every rake [D] along the wall.",
+      "options": [
+        "[A] Before locking the shed,",
+        "[B] gardeners must carefully",
+        "[C] to hang every rake",
+        "[D] along the wall"
+      ],
+      "answer": "[C] to hang every rake",
+      "acceptedAnswers": [
+        "[C] to hang every rake"
+      ],
+      "explanation": "Modal 'must' tidak diikuti 'to' -> 'hang'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 48
+    },
+    {
+      "id": "ITP-L2-01-Q049",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Maya asked her brother [B] to hand the wrench [C] directly to she [D] on the ladder.",
+      "options": [
+        "[A] Maya asked her brother",
+        "[B] to hand the wrench",
+        "[C] directly to she",
+        "[D] on the ladder"
+      ],
+      "answer": "[C] directly to she",
+      "acceptedAnswers": [
+        "[C] directly to she"
+      ],
+      "explanation": "Objek preposisi 'to' memakai object pronoun 'her', bukan 'she'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 49
+    },
+    {
+      "id": "ITP-L2-01-Q050",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Although dense coastal rain fell overnight, [B] but afternoon sunlight [C] dried every courtyard bench [D] swiftly.",
+      "options": [
+        "[A] Although dense coastal rain fell overnight,",
+        "[B] but afternoon sunlight",
+        "[C] dried every courtyard bench",
+        "[D] swiftly"
+      ],
+      "answer": "[B] but afternoon sunlight",
+      "acceptedAnswers": [
+        "[B] but afternoon sunlight"
+      ],
+      "explanation": "Jangan menyandingkan 'Although' dan 'but' pada kalimat yang sama.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 50
+    },
+    {
+      "id": "ITP-L2-01-Q051",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] The solar water heater [B] worked reliable [C] throughout three cloudy winter weeks [D] without leaks.",
+      "options": [
+        "[A] The solar water heater",
+        "[B] worked reliable",
+        "[C] throughout three cloudy winter weeks",
+        "[D] without leaks"
+      ],
+      "answer": "[B] worked reliable",
+      "acceptedAnswers": [
+        "[B] worked reliable"
+      ],
+      "explanation": "Memodifikasi kata kerja aksi 'worked' butuh adverb 'reliably'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 51
+    },
+    {
+      "id": "ITP-L2-01-Q052",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Neither the math teacher [B] nor her afternoon class [C] were ready for [D] the sudden fire drill.",
+      "options": [
+        "[A] Neither the math teacher",
+        "[B] nor her afternoon class",
+        "[C] were ready for",
+        "[D] the sudden fire drill"
+      ],
+      "answer": "[C] were ready for",
+      "acceptedAnswers": [
+        "[C] were ready for"
+      ],
+      "explanation": "Nomina terdekat 'her afternoon class' tunggal -> gunakan 'was'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 52
+    },
+    {
+      "id": "ITP-L2-01-Q053",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] During summer camp, [B] campers should not left wet jackets [C] piled inside sleeping bags [D] overnight.",
+      "options": [
+        "[A] During summer camp,",
+        "[B] campers should not left wet jackets",
+        "[C] piled inside sleeping bags",
+        "[D] overnight"
+      ],
+      "answer": "[B] campers should not left wet jackets",
+      "acceptedAnswers": [
+        "[B] campers should not left wet jackets"
+      ],
+      "explanation": "Setelah 'should not', gunakan V1 'leave', bukan V2 'left'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 53
+    },
+    {
+      "id": "ITP-L2-01-Q054",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] Many fresh equipments [B] arrived at the art studio [C] ahead of [D] Monday's pottery unit.",
+      "options": [
+        "[A] Many fresh equipments",
+        "[B] arrived at the art studio",
+        "[C] ahead of",
+        "[D] Monday's pottery unit"
+      ],
+      "answer": "[A] Many fresh equipments",
+      "acceptedAnswers": [
+        "[A] Many fresh equipments"
+      ],
+      "explanation": "'Equipment' adalah uncountable noun -> ganti 'Much fresh equipment'.",
+      "rationaleSource": "ITP2-MOD-03",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 54
+    },
+    {
+      "id": "ITP-L2-01-Q055",
+      "section": "STRUCTURE",
+      "taskType": "ERROR_IDENTIFICATION",
+      "prompt": "[A] This blue wooden bench [B] is identical with [C] the seats placed beside [D] the stone fountain.",
+      "options": [
+        "[A] This blue wooden bench",
+        "[B] is identical with",
+        "[C] the seats placed beside",
+        "[D] the stone fountain"
+      ],
+      "answer": "[B] is identical with",
+      "acceptedAnswers": [
+        "[B] is identical with"
+      ],
+      "explanation": "Pasangan baku preposisi: 'identical to', bukan 'identical with'.",
+      "rationaleSource": "ITP2-MOD-04",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "sortIndex": 55
+    },
+    {
+      "id": "ITP-L2-01-Q056",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 1 ('Urban Pocket Gardens and Pollinators') — Q1/8: What is the main topic of this passage?",
+      "options": [
+        "How small urban native-flower gardens support beneficial city pollinators.",
+        "Why downtown residents replace stone sidewalks with deep lakes.",
+        "Ways honeybees destroy concrete rooftops inside large towns.",
+        "Comparing European lavender prices with tropical orchids."
+      ],
+      "answer": "How small urban native-flower gardens support beneficial city pollinators.",
+      "acceptedAnswers": [
+        "How small urban native-flower gardens support beneficial city pollinators."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P1",
+      "audioAssetId": null,
+      "sortIndex": 56
+    },
+    {
+      "id": "ITP-L2-01-Q057",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 1 ('Urban Pocket Gardens and Pollinators') — Q2/8: In the passage, the word 'flourishing' is closest in meaning to:",
+      "options": [
+        "freezing quietly",
+        "withering early",
+        "vanishing quickly",
+        "thriving strongly"
+      ],
+      "answer": "thriving strongly",
+      "acceptedAnswers": [
+        "thriving strongly"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P1",
+      "audioAssetId": null,
+      "sortIndex": 57
+    },
+    {
+      "id": "ITP-L2-01-Q058",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 1 ('Urban Pocket Gardens and Pollinators') — Q3/8: Why do native wildflowers demand less watering than exotic blooms?",
+      "options": [
+        "Exotic plants dislike sunlight altogether.",
+        "Wildflowers grow completely without soil moisture.",
+        "They are already suited to local climate and soil cycles once established.",
+        "City buses spray rainwater automatically over sidewalks."
+      ],
+      "answer": "They are already suited to local climate and soil cycles once established.",
+      "acceptedAnswers": [
+        "They are already suited to local climate and soil cycles once established."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P1",
+      "audioAssetId": null,
+      "sortIndex": 58
+    },
+    {
+      "id": "ITP-L2-01-Q059",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 1 ('Urban Pocket Gardens and Pollinators') — Q4/8: What purpose do small drilled wooden blocks serve inside pocket gardens?",
+      "options": [
+        "Decorate dark winter bus benches",
+        "Provide safe nesting holes for peaceful solitary mason bees",
+        "Measure daily rainfall depth cleanly",
+        "Collect dry lawn turf clippings"
+      ],
+      "answer": "Provide safe nesting holes for peaceful solitary mason bees",
+      "acceptedAnswers": [
+        "Provide safe nesting holes for peaceful solitary mason bees"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P1",
+      "audioAssetId": null,
+      "sortIndex": 59
+    },
+    {
+      "id": "ITP-L2-01-Q060",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 1 ('Urban Pocket Gardens and Pollinators') — Q5/8: In Sentence 2, the word 'which' in 'which pollinate...' refers to:",
+      "options": [
+        "solitary native mason bees",
+        "bright fence posts",
+        "defensive hives",
+        "turfgrass lawns"
+      ],
+      "answer": "solitary native mason bees",
+      "acceptedAnswers": [
+        "solitary native mason bees"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P1",
+      "audioAssetId": null,
+      "sortIndex": 60
+    },
+    {
+      "id": "ITP-L2-01-Q061",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 1 ('Urban Pocket Gardens and Pollinators') — Q6/8: Why are solitary mason bees welcomed near family neighborhoods?",
+      "options": [
+        "They produce twenty pounds of honey weekly.",
+        "They chew away noisy traffic tires.",
+        "They live strictly indoors during autumn.",
+        "They pollinate effectively without guarding aggressive hives."
+      ],
+      "answer": "They pollinate effectively without guarding aggressive hives.",
+      "acceptedAnswers": [
+        "They pollinate effectively without guarding aggressive hives."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P1",
+      "audioAssetId": null,
+      "sortIndex": 61
+    },
+    {
+      "id": "ITP-L2-01-Q062",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 1 ('Urban Pocket Gardens and Pollinators') — Q7/8: The word 'sterile' in Sentence 2 most nearly means:",
+      "options": [
+        "deeply forested",
+        "colorfully painted",
+        "providing little biological value",
+        "soaked in boiling salt"
+      ],
+      "answer": "providing little biological value",
+      "acceptedAnswers": [
+        "providing little biological value"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P1",
+      "audioAssetId": null,
+      "sortIndex": 62
+    },
+    {
+      "id": "ITP-L2-01-Q063",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 1 ('Urban Pocket Gardens and Pollinators') — Q8/8: All of the following appear in the passage EXCEPT:",
+      "options": [
+        "Spring rain helps initial root setup.",
+        "Pocket gardens require five acres of fenced pastureland.",
+        "Native blooms feed migrating butterflies.",
+        "Bus shelter margins can hold small plantings."
+      ],
+      "answer": "Pocket gardens require five acres of fenced pastureland.",
+      "acceptedAnswers": [
+        "Pocket gardens require five acres of fenced pastureland."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-06",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P1",
+      "audioAssetId": null,
+      "sortIndex": 63
+    },
+    {
+      "id": "ITP-L2-01-Q064",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 2 ('How Library Bookmobiles Serve Rural Towns') — Q1/8: What is the central focus of this passage?",
+      "options": [
+        "How traveling libraries expand practical book access across rural communities.",
+        "Mechanical blueprints for electric cargo van batteries.",
+        "Comparing printing press speeds between 1850 and 1910.",
+        "Why rural schools close library doors during rainy winters."
+      ],
+      "answer": "How traveling libraries expand practical book access across rural communities.",
+      "acceptedAnswers": [
+        "How traveling libraries expand practical book access across rural communities."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P2",
+      "audioAssetId": null,
+      "sortIndex": 64
+    },
+    {
+      "id": "ITP-L2-01-Q065",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 2 ('How Library Bookmobiles Serve Rural Towns') — Q2/8: How did the earliest bookmobiles travel from farm to farm?",
+      "options": [
+        "Sailing aboard coastal steam ferries",
+        "Carried exclusively inside airmail balloons",
+        "Delivered by electric subways",
+        "Pulled along roads aboard horse-drawn wagons"
+      ],
+      "answer": "Pulled along roads aboard horse-drawn wagons",
+      "acceptedAnswers": [
+        "Pulled along roads aboard horse-drawn wagons"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P2",
+      "audioAssetId": null,
+      "sortIndex": 65
+    },
+    {
+      "id": "ITP-L2-01-Q066",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 2 ('How Library Bookmobiles Serve Rural Towns') — Q3/8: In Sentence 2, the word 'predictable' is closest in meaning to:",
+      "options": [
+        "noisy and crowded",
+        "expensive and private",
+        "regular and expected",
+        "sudden and rare"
+      ],
+      "answer": "regular and expected",
+      "acceptedAnswers": [
+        "regular and expected"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P2",
+      "audioAssetId": null,
+      "sortIndex": 66
+    },
+    {
+      "id": "ITP-L2-01-Q067",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 2 ('How Library Bookmobiles Serve Rural Towns') — Q4/8: How do bookmobile drivers decide which items to carry on return trips?",
+      "options": [
+        "By shipping newspapers older than ten years",
+        "By matching items against requests noted from residents on earlier stops",
+        "By picking titles randomly off basement tables",
+        "By carrying solely thick physics textbooks"
+      ],
+      "answer": "By matching items against requests noted from residents on earlier stops",
+      "acceptedAnswers": [
+        "By matching items against requests noted from residents on earlier stops"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P2",
+      "audioAssetId": null,
+      "sortIndex": 67
+    },
+    {
+      "id": "ITP-L2-01-Q068",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 2 ('How Library Bookmobiles Serve Rural Towns') — Q5/8: Which items besides novels does the passage mention bookmobiles carrying?",
+      "options": [
+        "Large-print editions, audiobooks, and seed packets",
+        "Agricultural tractors and steel plows",
+        "Fresh bakery bread and milk jugs",
+        "Musical pianos and folding drums"
+      ],
+      "answer": "Large-print editions, audiobooks, and seed packets",
+      "acceptedAnswers": [
+        "Large-print editions, audiobooks, and seed packets"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P2",
+      "audioAssetId": null,
+      "sortIndex": 68
+    },
+    {
+      "id": "ITP-L2-01-Q069",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 2 ('How Library Bookmobiles Serve Rural Towns') — Q6/8: The word 'swap' in the final sentence is closest in meaning to:",
+      "options": [
+        "conceal",
+        "discard",
+        "weigh",
+        "exchange"
+      ],
+      "answer": "exchange",
+      "acceptedAnswers": [
+        "exchange"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P2",
+      "audioAssetId": null,
+      "sortIndex": 69
+    },
+    {
+      "id": "ITP-L2-01-Q070",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 2 ('How Library Bookmobiles Serve Rural Towns') — Q7/8: Why do bookmobiles stay popular even after rural internet expands?",
+      "options": [
+        "Rural schools ban reading electronic files altogether.",
+        "Vans distribute free winter boots monthly.",
+        "Neighbors enjoy meeting in person to discuss and borrow physical books.",
+        "Internet cables erase digital novels after midnight."
+      ],
+      "answer": "Neighbors enjoy meeting in person to discuss and borrow physical books.",
+      "acceptedAnswers": [
+        "Neighbors enjoy meeting in person to discuss and borrow physical books."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P2",
+      "audioAssetId": null,
+      "sortIndex": 70
+    },
+    {
+      "id": "ITP-L2-01-Q071",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 2 ('How Library Bookmobiles Serve Rural Towns') — Q8/8: Where does the author note special accessible materials for older readers?",
+      "options": [
+        "Not mentioned",
+        "Sentence 3 ('large-print novels, audiobooks')",
+        "Sentence 1",
+        "Sentence 4"
+      ],
+      "answer": "Sentence 3 ('large-print novels, audiobooks')",
+      "acceptedAnswers": [
+        "Sentence 3 ('large-print novels, audiobooks')"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-06",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P2",
+      "audioAssetId": null,
+      "sortIndex": 71
+    },
+    {
+      "id": "ITP-L2-01-Q072",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 3 ('The Science of Maple Leaf Color in Autumn') — Q1/8: What phenomenon does this passage explain?",
+      "options": [
+        "Why maple and oak leaves shift from green to yellow, orange, and red in autumn.",
+        "How gardeners paint dried leaves to sell autumn crafts.",
+        "Why pine needles drop to the ground every June.",
+        "Mineral mining methods underneath green forest soils."
+      ],
+      "answer": "Why maple and oak leaves shift from green to yellow, orange, and red in autumn.",
+      "acceptedAnswers": [
+        "Why maple and oak leaves shift from green to yellow, orange, and red in autumn."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P3",
+      "audioAssetId": null,
+      "sortIndex": 72
+    },
+    {
+      "id": "ITP-L2-01-Q073",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 3 ('The Science of Maple Leaf Color in Autumn') — Q2/8: Why do leaves appear green during summer?",
+      "options": [
+        "Cool night breezes paint tree stems green.",
+        "Yellow carotenoids vanish completely during May.",
+        "Sap veins remain sealed shut until August.",
+        "Plentiful chlorophyll absorbs red and blue light while reflecting green."
+      ],
+      "answer": "Plentiful chlorophyll absorbs red and blue light while reflecting green.",
+      "acceptedAnswers": [
+        "Plentiful chlorophyll absorbs red and blue light while reflecting green."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P3",
+      "audioAssetId": null,
+      "sortIndex": 73
+    },
+    {
+      "id": "ITP-L2-01-Q074",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 3 ('The Science of Maple Leaf Color in Autumn') — Q3/8: In Sentence 3, the word 'halting' is closest in meaning to:",
+      "options": [
+        "measuring",
+        "hiding",
+        "stopping",
+        "accelerating"
+      ],
+      "answer": "stopping",
+      "acceptedAnswers": [
+        "stopping"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P3",
+      "audioAssetId": null,
+      "sortIndex": 74
+    },
+    {
+      "id": "ITP-L2-01-Q075",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 3 ('The Science of Maple Leaf Color in Autumn') — Q4/8: Where were golden carotenoid pigments during summer months?",
+      "options": [
+        "Stored exclusively below underground roots",
+        "Present inside the leaves but masked by abundant green chlorophyll",
+        "Frozen inside mountain snowpacks until September",
+        "Created abruptly during the first winter frost"
+      ],
+      "answer": "Present inside the leaves but masked by abundant green chlorophyll",
+      "acceptedAnswers": [
+        "Present inside the leaves but masked by abundant green chlorophyll"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P3",
+      "audioAssetId": null,
+      "sortIndex": 75
+    },
+    {
+      "id": "ITP-L2-01-Q076",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 3 ('The Science of Maple Leaf Color in Autumn') — Q5/8: What triggers crimson red shades specifically on sunny cool autumn days?",
+      "options": [
+        "Sugars trapped inside sealed leaves reacting to bright sunlight",
+        "Cold rainwater washing off yellow paint",
+        "Insects chewing holes across leaf stems",
+        "Wind lifting soil iron toward treetops"
+      ],
+      "answer": "Sugars trapped inside sealed leaves reacting to bright sunlight",
+      "acceptedAnswers": [
+        "Sugars trapped inside sealed leaves reacting to bright sunlight"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P3",
+      "audioAssetId": null,
+      "sortIndex": 76
+    },
+    {
+      "id": "ITP-L2-01-Q077",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 3 ('The Science of Maple Leaf Color in Autumn') — Q6/8: The word 'vividly' in Sentence 1 most nearly means:",
+      "options": [
+        "faintly",
+        "slowly",
+        "rarely",
+        "brightly"
+      ],
+      "answer": "brightly",
+      "acceptedAnswers": [
+        "brightly"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P3",
+      "audioAssetId": null,
+      "sortIndex": 77
+    },
+    {
+      "id": "ITP-L2-01-Q078",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 3 ('The Science of Maple Leaf Color in Autumn') — Q7/8: What prevents trees from making fresh chlorophyll once autumn settles in?",
+      "options": [
+        "Birds removing green seeds from branches",
+        "Root systems shrinking completely over October",
+        "Sealing leaf veins near the stem base combined with cool short days",
+        "Excessive midday rainfall drowning dry wood"
+      ],
+      "answer": "Sealing leaf veins near the stem base combined with cool short days",
+      "acceptedAnswers": [
+        "Sealing leaf veins near the stem base combined with cool short days"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P3",
+      "audioAssetId": null,
+      "sortIndex": 78
+    },
+    {
+      "id": "ITP-L2-01-Q079",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 3 ('The Science of Maple Leaf Color in Autumn') — Q8/8: Which detail is NOT mentioned in the passage?",
+      "options": [
+        "Golden pigments were hidden beneath chlorophyll.",
+        "Evergreen needles change to bright crimson every October.",
+        "Chlorophyll breaks down naturally in summer sunlight.",
+        "Soil sap slows in drier cool autumn weeks."
+      ],
+      "answer": "Evergreen needles change to bright crimson every October.",
+      "acceptedAnswers": [
+        "Evergreen needles change to bright crimson every October."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-06",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P3",
+      "audioAssetId": null,
+      "sortIndex": 79
+    },
+    {
+      "id": "ITP-L2-01-Q080",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 4 ('Why Bicycle Gears Make Hill Climbs Easier') — Q1/8: What mechanical topic does the passage describe?",
+      "options": [
+        "How bicycle gear ratios trade speed for easier pedaling force on slopes.",
+        "Best methods for patching torn rubber bicycle inner tubes.",
+        "Urban zoning laws governing downtown bike-lane paint.",
+        "History of solid iron wheels before spoked rims existed."
+      ],
+      "answer": "How bicycle gear ratios trade speed for easier pedaling force on slopes.",
+      "acceptedAnswers": [
+        "How bicycle gear ratios trade speed for easier pedaling force on slopes."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P4",
+      "audioAssetId": null,
+      "sortIndex": 80
+    },
+    {
+      "id": "ITP-L2-01-Q081",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 4 ('Why Bicycle Gears Make Hill Climbs Easier') — Q2/8: Why are steep uphill climbs harder on single-speed bikes?",
+      "options": [
+        "Single-speed pedals spin backwards automatically uphill.",
+        "Tires lose friction exclusively when hills face north.",
+        "Multi-gear bikes weigh less than plastic frames.",
+        "Each pedal stroke forces the rear wheel too far per turn."
+      ],
+      "answer": "Each pedal stroke forces the rear wheel too far per turn.",
+      "acceptedAnswers": [
+        "Each pedal stroke forces the rear wheel too far per turn."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P4",
+      "audioAssetId": null,
+      "sortIndex": 81
+    },
+    {
+      "id": "ITP-L2-01-Q082",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 4 ('Why Bicycle Gears Make Hill Climbs Easier') — Q3/8: To climb a steep grade comfortably, which gear combination helps most?",
+      "options": [
+        "Removing the metal chain completely",
+        "Inflating front tires twice as hard",
+        "Smaller front chainring paired with a larger rear sprocket",
+        "Largest front ring paired with the smallest rear cog"
+      ],
+      "answer": "Smaller front chainring paired with a larger rear sprocket",
+      "acceptedAnswers": [
+        "Smaller front chainring paired with a larger rear sprocket"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P4",
+      "audioAssetId": null,
+      "sortIndex": 82
+    },
+    {
+      "id": "ITP-L2-01-Q083",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 4 ('Why Bicycle Gears Make Hill Climbs Easier') — Q4/8: The word 'hurdle' in Sentence 2 is closest in meaning to:",
+      "options": [
+        "destination",
+        "obstacle",
+        "decoration",
+        "handle"
+      ],
+      "answer": "obstacle",
+      "acceptedAnswers": [
+        "obstacle"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P4",
+      "audioAssetId": null,
+      "sortIndex": 83
+    },
+    {
+      "id": "ITP-L2-01-Q084",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 4 ('Why Bicycle Gears Make Hill Climbs Easier') — Q5/8: When are tall gears (large front ring + tiny rear cog) most beneficial?",
+      "options": [
+        "Cruising fast along level flat roads with smooth leg rhythm",
+        "Climbing wet steep gravel switchbacks",
+        "Standing still at red neighborhood signals",
+        "Carrying heavy crates up wooden stairs"
+      ],
+      "answer": "Cruising fast along level flat roads with smooth leg rhythm",
+      "acceptedAnswers": [
+        "Cruising fast along level flat roads with smooth leg rhythm"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P4",
+      "audioAssetId": null,
+      "sortIndex": 84
+    },
+    {
+      "id": "ITP-L2-01-Q085",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 4 ('Why Bicycle Gears Make Hill Climbs Easier') — Q6/8: The word 'conversely' in Sentence 4 signals:",
+      "options": [
+        "a chronological sequence",
+        "an identical example",
+        "a sudden ending",
+        "an opposite situation"
+      ],
+      "answer": "an opposite situation",
+      "acceptedAnswers": [
+        "an opposite situation"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P4",
+      "audioAssetId": null,
+      "sortIndex": 85
+    },
+    {
+      "id": "ITP-L2-01-Q086",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 4 ('Why Bicycle Gears Make Hill Climbs Easier') — Q7/8: What physical benefit does a gentler climbing gear give the rear tire?",
+      "options": [
+        "Automatic brake cooling on declines",
+        "Twice the tire tread thickness",
+        "Higher rotational turning torque at slower speed",
+        "Zero air drag across narrow spokes"
+      ],
+      "answer": "Higher rotational turning torque at slower speed",
+      "acceptedAnswers": [
+        "Higher rotational turning torque at slower speed"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P4",
+      "audioAssetId": null,
+      "sortIndex": 86
+    },
+    {
+      "id": "ITP-L2-01-Q087",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 4 ('Why Bicycle Gears Make Hill Climbs Easier') — Q8/8: Which statement agrees with the passage?",
+      "options": [
+        "Cobblestone paths eliminate mechanical friction.",
+        "Proper shifting spares rider knees across both steep hills and flats.",
+        "Flat trails require ultra-small front rings for slow speed.",
+        "Gear ratios ignore front chainring tooth counts."
+      ],
+      "answer": "Proper shifting spares rider knees across both steep hills and flats.",
+      "acceptedAnswers": [
+        "Proper shifting spares rider knees across both steep hills and flats."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-06",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P4",
+      "audioAssetId": null,
+      "sortIndex": 87
+    },
+    {
+      "id": "ITP-L2-01-Q088",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 5 ('Simple Sun Dials and Seasonal Shadow Lengths') — Q1/8: What is the main subject of the passage?",
+      "options": [
+        "How sundials track solar time and adjust for tilted Earth seasons.",
+        "Why brass tower pendulums rust swiftly near sea spray.",
+        "Carving granite street tiles during Roman winters.",
+        "Using moonlight exclusively to calculate noon."
+      ],
+      "answer": "How sundials track solar time and adjust for tilted Earth seasons.",
+      "acceptedAnswers": [
+        "How sundials track solar time and adjust for tilted Earth seasons."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P5",
+      "audioAssetId": null,
+      "sortIndex": 88
+    },
+    {
+      "id": "ITP-L2-01-Q089",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 5 ('Simple Sun Dials and Seasonal Shadow Lengths') — Q2/8: What role does a gnomon serve on a traditional stone sundial?",
+      "options": [
+        "It chimes softly every sixty minutes indoors.",
+        "It reflects midnight stars downward onto water.",
+        "It protects stone faces from autumn leaves.",
+        "It casts the directional sunlight shadow across carved hour markers."
+      ],
+      "answer": "It casts the directional sunlight shadow across carved hour markers.",
+      "acceptedAnswers": [
+        "It casts the directional sunlight shadow across carved hour markers."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P5",
+      "audioAssetId": null,
+      "sortIndex": 89
+    },
+    {
+      "id": "ITP-L2-01-Q090",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 5 ('Simple Sun Dials and Seasonal Shadow Lengths') — Q3/8: Why do noon shadows measure longer in winter than in summer?",
+      "options": [
+        "Brass rods expand sideways during cold mornings.",
+        "Summer stones slide slightly southward yearly.",
+        "Earth's axial tilt positions the winter sun lower above the horizon.",
+        "Winter daylight runs five hours faster than July."
+      ],
+      "answer": "Earth's axial tilt positions the winter sun lower above the horizon.",
+      "acceptedAnswers": [
+        "Earth's axial tilt positions the winter sun lower above the horizon."
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P5",
+      "audioAssetId": null,
+      "sortIndex": 90
+    },
+    {
+      "id": "ITP-L2-01-Q091",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 5 ('Simple Sun Dials and Seasonal Shadow Lengths') — Q4/8: The word 'steadiest' does not appear; 'steady' in Sentence 2 most nearly means:",
+      "options": [
+        "whispered",
+        "regular and consistent",
+        "unpredictable",
+        "dim"
+      ],
+      "answer": "regular and consistent",
+      "acceptedAnswers": [
+        "regular and consistent"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P5",
+      "audioAssetId": null,
+      "sortIndex": 91
+    },
+    {
+      "id": "ITP-L2-01-Q092",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 5 ('Simple Sun Dials and Seasonal Shadow Lengths') — Q5/8: How did skilled craftsmen fix seasonal hour drift on fixed dials?",
+      "options": [
+        "By tilting the shadow pointer parallel to Earth's spin axis",
+        "By painting two conflicting sets of winter numerals",
+        "By moving stone blocks twenty feet daily",
+        "By heating bronze rods over open fires"
+      ],
+      "answer": "By tilting the shadow pointer parallel to Earth's spin axis",
+      "acceptedAnswers": [
+        "By tilting the shadow pointer parallel to Earth's spin axis"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P5",
+      "audioAssetId": null,
+      "sortIndex": 92
+    },
+    {
+      "id": "ITP-L2-01-Q093",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 5 ('Simple Sun Dials and Seasonal Shadow Lengths') — Q6/8: When does a traditional stone sundial operate effectively?",
+      "options": [
+        "During foggy midnight storms reliably",
+        "Inside windowless basement hallways",
+        "Throughout twenty-four continuous dark hours",
+        "On sunny daylight hours without heavy overcast cloud"
+      ],
+      "answer": "On sunny daylight hours without heavy overcast cloud",
+      "acceptedAnswers": [
+        "On sunny daylight hours without heavy overcast cloud"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P5",
+      "audioAssetId": null,
+      "sortIndex": 93
+    },
+    {
+      "id": "ITP-L2-01-Q094",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 5 ('Simple Sun Dials and Seasonal Shadow Lengths') — Q7/8: The word 'crisp' in Sentence 2 is closest in meaning to:",
+      "options": [
+        "broken",
+        "invisible",
+        "sharp and clearly defined",
+        "soggy"
+      ],
+      "answer": "sharp and clearly defined",
+      "acceptedAnswers": [
+        "sharp and clearly defined"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-05",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P5",
+      "audioAssetId": null,
+      "sortIndex": 94
+    },
+    {
+      "id": "ITP-L2-01-Q095",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "ITP L2 Passage 5 ('Simple Sun Dials and Seasonal Shadow Lengths') — Q8/8: What broader quality did axial-aligned sundials achieve according to Sentence 4?",
+      "options": [
+        "Replacing winter coats across northern towns",
+        "Consistent year-round hourly accuracy despite changing seasons",
+        "Eliminating Earth's seasonal tilt completely",
+        "Measuring underwater harbor tide depths"
+      ],
+      "answer": "Consistent year-round hourly accuracy despite changing seasons",
+      "acceptedAnswers": [
+        "Consistent year-round hourly accuracy despite changing seasons"
+      ],
+      "explanation": "Cocokkan kata kunci pertanyaan langsung pada kalimat terkait di bacaan.",
+      "rationaleSource": "ITP2-MOD-06",
+      "difficulty": "B1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "ITP2-01-P5",
+      "audioAssetId": null,
+      "sortIndex": 95
+    }
+  ],
+  "checksum": "b7da80ee638622ba267b274956b767df854c56efe2718b80dd760dac60e6b151"
+}

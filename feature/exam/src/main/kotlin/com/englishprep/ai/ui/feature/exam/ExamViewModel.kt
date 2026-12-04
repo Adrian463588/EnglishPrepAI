@@ -604,7 +604,12 @@ class ExamViewModel @Inject constructor(
                                 },
                             )
                         }
-                        if (st.examId == ExamId.ITP_L1 && secObjTotal > 0) {
+                        val itpLevel = when (st.examId) {
+                            ExamId.ITP_L1 -> com.englishprep.ai.scoring.ItpLevel.LEVEL_1
+                            ExamId.ITP_L2 -> com.englishprep.ai.scoring.ItpLevel.LEVEL_2
+                            else -> null
+                        }
+                        if (itpLevel != null && secObjTotal > 0) {
                             val secType = when (section) {
                                 ExamSection.LISTENING -> ItpSectionType.LISTENING
                                 ExamSection.STRUCTURE -> ItpSectionType.STRUCTURE
@@ -634,12 +639,18 @@ class ExamViewModel @Inject constructor(
                     }
 
                     val targetScore = preferences.settingsFlow.first().itpTargetScore
-                    val itpReport = if (st.examId == ExamId.ITP_L1) {
+                    val submitItpLevel = when (st.examId) {
+                        ExamId.ITP_L1 -> com.englishprep.ai.scoring.ItpLevel.LEVEL_1
+                        ExamId.ITP_L2 -> com.englishprep.ai.scoring.ItpLevel.LEVEL_2
+                        else -> null
+                    }
+                    val itpReport = if (submitItpLevel != null) {
                         itpScoringEngine.scoreSessionIfComplete(
                             listening = itpRawBySection[ExamSection.LISTENING],
                             structure = itpRawBySection[ExamSection.STRUCTURE],
                             reading = itpRawBySection[ExamSection.READING],
                             targetScore = targetScore,
+                            level = submitItpLevel,
                         )
                     } else null
 

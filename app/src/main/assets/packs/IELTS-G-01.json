@@ -1,0 +1,2103 @@
+{
+  "schemaVersion": 1,
+  "exam": "IELTS_GENERAL",
+  "edition": "2026.2",
+  "packId": "IELTS-G-01",
+  "title": "IELTS General Training Paket 1 — Civic Life & Workplace Communication",
+  "theme": "Full 85-item / 165-min IELTS General Training simulation (Community Hall, Trail Orientation, Workplace Ergonomics, Seed Libraries, Safety Letter & Workweek Essay).",
+  "status": "READY",
+  "blueprintCount": 85,
+  "availableCount": 85,
+  "durationMinutes": 165,
+  "blueprintDurationMinutes": 165,
+  "license": "Original",
+  "provenance": "EnglishPrepAI-Original-2026",
+  "passages": [
+    {
+      "id": "IELTSG01-P1",
+      "title": "Sec 1: Riverbend Cycling & Pedestrian Pass Rules",
+      "body": "PASS A — Day Rider Folding-Bike Ferry Pass ($6): Valid Monday–Friday 06:00–19:00; riders must fold bicycles before stepping aboard wooden pier ramps. No extra charge for small panniers under 8 kg.\nPASS B — Weekend Family Canal Pass ($14): Covers up to two adults and three children under age sixteen on Saturdays and Sundays between 08:00 and 18:00; trailers allowed on wide afternoon ferries only.\nPASS C — Senior & Mobility Off-Peak Card ($3): Available to residents aged 62+ daily after 09:30; includes free reserved step-free cabin seating on all crossings.",
+      "readingOrder": 1
+    },
+    {
+      "id": "IELTSG01-P2",
+      "title": "Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook",
+      "body": "1. Protective Footwear & Acoustic Shields: All shop-floor carpenters, forklift drivers, and visiting inspectors must wear steel-toe boots inside active cutting bays plus ear defenders whenever circular saws exceed 85 decibels.\n2. Tool Lockout-Tagout Rule: Before clearing jammed wood shavings from planer blades, disconnect the wall breaker switch and clip your personal red padlock onto the box; supervisors keep no duplicate master key for personal locks.\n3. Paid Safety Training & Parental Leave: Permanent technicians accrue 14 paid training hours each quarter and become eligible for six weeks paid family transition leave after completing 12 uninterrupted employment months.",
+      "readingOrder": 2
+    },
+    {
+      "id": "IELTSG01-P3",
+      "title": "Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads",
+      "body": "Paragraph A — Seed libraries look deceptively modest: a repurposed oak card catalog tucked beside public library mystery shelves, stocked with tiny manila envelopes of heirloom tomatoes, drought-hardy beans, and wildflowers.\nParagraph B — Unlike commercial seed packets engineered to yield uniform supermarket rows for one single summer without saving viable offspring, open-pollinated heirloom varieties adapt quietly across consecutive backyards. Growers borrow five packets free in spring, plant them cleanly, and return saved dried seeds in autumn labeled with planting notes and rainfall remarks.\nParagraph C — Skeptics once doubted amateurs could avoid cross-pollination mix-ups or moldy harvests. Yet simple spacing guides and volunteer winnowing workshops dramatically raised germination rates over three growing seasons.\nParagraph D — Today, small seed banks preserve local culinary heritage while turning solo weekend gardeners into an informal climate-observation network.",
+      "readingOrder": 3
+    }
+  ],
+  "assets": [
+    {
+      "id": "IELTSG01-S1",
+      "relativePath": "audio/IELTSG01-S1.wav",
+      "kind": "AUDIO",
+      "caption": "W: Good morning, Maple Community Hall bookings. How can I help today? M: Hello! I'd like to reserve Room North B on Saturday the nineteenth of October for our neighborhood chess meetup. W: Let's check... Saturday the nineteenth is open from two until five p.m. The standard three-hour hall fee is sixty-four dollars, or forty-eight dollars for registered residents. M: Great, I live at 28 Cedar Lane, postal code M4R 1K2, and my mobile is 07700-900412. Let's bring folding tea flasks too—is kitchen kettle access included? W: Yes, hot water urns sit beside the corridor sink. Just wipe the wooden tables afterward and drop the spare brass key inside slot four before five-fifteen.",
+      "license": "Original",
+      "sha256": "d7069692d10044ed8be3878504380b002b03b789c6d61242f9c148fb35018785",
+      "byteSize": 433212,
+      "durationMs": 53395
+    },
+    {
+      "id": "IELTSG01-S2",
+      "relativePath": "audio/IELTSG01-S2.wav",
+      "kind": "AUDIO",
+      "caption": "M: Welcome everyone to Riverside Volunteer Trail Cleanup Orientation! Today we cover safety, tool stations, and waste sorting along three kilometer segments. M: Segment Alpha near the stone footbridge needs bramble pruning only, whereas Segment Bravo behind the rowing boathouse has washed plastic bottles along reeds. M: Every volunteer must collect heavy gardening gloves from the yellow tent, skip lifting rusted iron barrels without a supervisor, and return all loppers by three-thirty for warm cider and sandwiches beside the pier.",
+      "license": "Original",
+      "sha256": "77dee2374f7b77c041c135db9a05c5664b2baa6c806c56513c2c3eba9f48f38d",
+      "byteSize": 277564,
+      "durationMs": 34200
+    },
+    {
+      "id": "IELTSG01-S3",
+      "relativePath": "audio/IELTSG01-S3.wav",
+      "kind": "AUDIO",
+      "caption": "W: Hi Tariq, how is our workplace ergonomic survey coming along for Tuesday's management tutorial? M: Quite smoothly—out of eighty warehouse packers and desk staff, sixty-four completed forms cleanly. W: Surprise finding? Nearly seventy percent of desk analysts requested adjustable monitor risers rather than softer chairs! M: And warehouse pickers praised padded rubber floor mats above new clipboards. Let's group charts by job zone first, highlight low-cost risers as top quick wins, and trim appendix raw tables down to two summary pages.",
+      "license": "Original",
+      "sha256": "e21022ee026df7bd96c096163905a7dacd28b2ee1cdf54b472ed1bc1819c770a",
+      "byteSize": 310076,
+      "durationMs": 38215
+    },
+    {
+      "id": "IELTSG01-S4",
+      "relativePath": "audio/IELTSG01-S4.wav",
+      "kind": "AUDIO",
+      "caption": "N: Good afternoon. Today we explore how municipal tool libraries reduce household waste and strengthen neighborhood resilience. N: Unlike commercial hardware rentals charging steep daily rates for rarely used tile saws or pressure washers, neighborhood tool banks lend drills, ladders, and soil aerators against modest annual memberships. N: Careful volunteers sharpen saw blades after every return, inspect frayed electrical cords cleanly, and attach waterproof safety cards inside each toolbox lid. N: Beyond lowering garage clutter and landfill scrap from cheap disposable tools, shared workshops host Saturday mending cafes where beginners repair wobbly chairs alongside retired craftspeople.",
+      "license": "Original",
+      "sha256": "696d0fbd079b149c0fca69ca355053efc0046c10405f89f1dca33cc625929b37",
+      "byteSize": 373308,
+      "durationMs": 45990
+    },
+    {
+      "id": "IELTSG01-SP1",
+      "relativePath": "audio/IELTSG01-SP1.wav",
+      "kind": "AUDIO",
+      "caption": "M: Hello! Let's talk about local errands and weekend markets. Do you prefer morning outdoor stalls or quiet late supermarkets, and have local shops changed around your street?",
+      "license": "Original",
+      "sha256": "bedaf2e2dd8019c04932f63901f9ab0e71cd15327cdc57559ba0f75a0f68d8d0",
+      "byteSize": 99388,
+      "durationMs": 12240
+    },
+    {
+      "id": "IELTSG01-SP3",
+      "relativePath": "audio/IELTSG01-SP3.wav",
+      "kind": "AUDIO",
+      "caption": "M: Now let's discuss repair culture broadly. Why do modern households discard broken appliances rather than repairing them, and what civic programs could encourage mending skills again?",
+      "license": "Original",
+      "sha256": "1fad6d27c6bb5b821e55fc7d8cc9ff8123bd44deb0f5669cf1ca0a8f508ddcd2",
+      "byteSize": 95548,
+      "durationMs": 11750
+    }
+  ],
+  "items": [
+    {
+      "id": "IELTS-G-01-Q001",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q1/40: Complete the booking note (NO MORE THAN TWO WORDS AND/OR A NUMBER): Requested Hall Room: Room ___.",
+      "options": [],
+      "answer": "North B",
+      "acceptedAnswers": [
+        "North B"
+      ],
+      "explanation": "Wanita/pria mengonfirmasi peminjaman Room North B.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 1
+    },
+    {
+      "id": "IELTS-G-01-Q002",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q2/40: Complete the date (ONE NUMBER AND A MONTH): Meetup Date: ___.",
+      "options": [],
+      "answer": "19 October",
+      "acceptedAnswers": [
+        "19 October",
+        "19th October",
+        "October 19"
+      ],
+      "explanation": "Tanggal yang diminta ialah Saturday the nineteenth of October.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 2
+    },
+    {
+      "id": "IELTS-G-01-Q003",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q3/40: Complete the finish time: Session Ends at ___ p.m.",
+      "options": [],
+      "answer": "5",
+      "acceptedAnswers": [
+        "5",
+        "5:00",
+        "five"
+      ],
+      "explanation": "Sesi berlangsung pukul 2 hingga 5 p.m.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 3
+    },
+    {
+      "id": "IELTS-G-01-Q004",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q4/40: Complete the discounted resident fee (NUMBER ONLY): Residents pay $___.",
+      "options": [],
+      "answer": "48",
+      "acceptedAnswers": [
+        "48"
+      ],
+      "explanation": "Tarif warga terdaftar $48, bukan $64.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 4
+    },
+    {
+      "id": "IELTS-G-01-Q005",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q5/40: Complete the street address (NUMBER AND TWO WORDS): Caller lives at ___.",
+      "options": [],
+      "answer": "28 Cedar Lane",
+      "acceptedAnswers": [
+        "28 Cedar Lane"
+      ],
+      "explanation": "Alamat pembicara disebutkan 28 Cedar Lane.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 5
+    },
+    {
+      "id": "IELTS-G-01-Q006",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q6/40: Complete the postal code: Postcode: ___.",
+      "options": [],
+      "answer": "M4R 1K2",
+      "acceptedAnswers": [
+        "M4R 1K2"
+      ],
+      "explanation": "Kode pos tercatat M4R 1K2.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 6
+    },
+    {
+      "id": "IELTS-G-01-Q007",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q7/40: Complete the kitchen detail (NO MORE THAN TWO WORDS): Hall provides hot water ___.",
+      "options": [],
+      "answer": "urns",
+      "acceptedAnswers": [
+        "urns",
+        "water urns"
+      ],
+      "explanation": "Tersedia 'hot water urns' di dekat sink koridor.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 7
+    },
+    {
+      "id": "IELTS-G-01-Q008",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q8/40: Complete the cleanup duty (ONE WORD): Visitors must wipe wooden ___.",
+      "options": [],
+      "answer": "tables",
+      "acceptedAnswers": [
+        "tables"
+      ],
+      "explanation": "Wajib membersihkan meja kayu seusai acara.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 8
+    },
+    {
+      "id": "IELTS-G-01-Q009",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S1 Q9/40: Complete the key drop detail (ONE NUMBER): Drop spare brass key in slot ___.",
+      "options": [],
+      "answer": "4",
+      "acceptedAnswers": [
+        "4",
+        "four"
+      ],
+      "explanation": "Kunci cadangan diletakkan di slot four.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "maxWords": 3,
+      "sortIndex": 9
+    },
+    {
+      "id": "IELTS-G-01-Q010",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S1 Q10/40: What cutoff time applies to returning the spare hall key?",
+      "options": [
+        "At noon Sunday",
+        "Within forty-eight hours",
+        "Before 5:15 p.m.",
+        "Before 2:00 p.m."
+      ],
+      "answer": "Before 5:15 p.m.",
+      "acceptedAnswers": [
+        "Before 5:15 p.m."
+      ],
+      "explanation": "Petugas meminta kunci dikembalikan sebelum 5:15.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S1",
+      "sortIndex": 10
+    },
+    {
+      "id": "IELTS-G-01-Q011",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S2 Q11/40: How long are the combined trail cleanup segments covered in orientation?",
+      "options": [
+        "One single mile",
+        "Three kilometers total",
+        "Ten kilometers total",
+        "Five hundred meters"
+      ],
+      "answer": "Three kilometers total",
+      "acceptedAnswers": [
+        "Three kilometers total"
+      ],
+      "explanation": "Koordinator menyebut 'three kilometer segments'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "sortIndex": 11
+    },
+    {
+      "id": "IELTS-G-01-Q012",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S2 Q12/40: Which task specifically applies to Segment Alpha near the footbridge?",
+      "options": [
+        "Trimming thorny brambles",
+        "Removing washed plastic beside reeds",
+        "Painting wooden rowing oars",
+        "Repairing yellow tent poles"
+      ],
+      "answer": "Trimming thorny brambles",
+      "acceptedAnswers": [
+        "Trimming thorny brambles"
+      ],
+      "explanation": "Segment Alpha memerlukan bramble pruning.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "sortIndex": 12
+    },
+    {
+      "id": "IELTS-G-01-Q013",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S2 Q13/40: Where is plastic litter concentrated according to the speaker?",
+      "options": [
+        "Inside yellow safety tents",
+        "Underneath pier cider tables",
+        "Across stone bridge arches",
+        "Behind the rowing boathouse on Segment Bravo"
+      ],
+      "answer": "Behind the rowing boathouse on Segment Bravo",
+      "acceptedAnswers": [
+        "Behind the rowing boathouse on Segment Bravo"
+      ],
+      "explanation": "Segment Bravo di belakang boathouse dipenuhi botol plastik.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "sortIndex": 13
+    },
+    {
+      "id": "IELTS-G-01-Q014",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S2 Q14/40: Complete the safety gear pickup (ONE WORD): Collect heavy gardening ___ at the yellow tent.",
+      "options": [],
+      "answer": "gloves",
+      "acceptedAnswers": [
+        "gloves"
+      ],
+      "explanation": "Relawan wajib mengambil 'gardening gloves'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "maxWords": 3,
+      "sortIndex": 14
+    },
+    {
+      "id": "IELTS-G-01-Q015",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S2 Q15/40: Complete the tent color (ONE WORD): Check-in gear sits inside the ___ tent.",
+      "options": [],
+      "answer": "yellow",
+      "acceptedAnswers": [
+        "yellow"
+      ],
+      "explanation": "Tenda perlengkapan berwarna kuning.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "maxWords": 3,
+      "sortIndex": 15
+    },
+    {
+      "id": "IELTS-G-01-Q016",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S2 Q16/40: What must volunteers NEVER do alone without a supervisor?",
+      "options": [
+        "Lift heavy rusted iron barrels",
+        "Drink warm afternoon cider",
+        "Walk across the stone footbridge",
+        "Count plastic bottles"
+      ],
+      "answer": "Lift heavy rusted iron barrels",
+      "acceptedAnswers": [
+        "Lift heavy rusted iron barrels"
+      ],
+      "explanation": "Relawan dilarang mengangkat barrel besi berkarat tanpa pengawas.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "sortIndex": 16
+    },
+    {
+      "id": "IELTS-G-01-Q017",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S2 Q17/40: Complete the return time: Return all loppers by ___ p.m.",
+      "options": [],
+      "answer": "3:30",
+      "acceptedAnswers": [
+        "3:30",
+        "3.30",
+        "three-thirty"
+      ],
+      "explanation": "Peralatan pemangkas dikembalikan pukul three-thirty.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "maxWords": 3,
+      "sortIndex": 17
+    },
+    {
+      "id": "IELTS-G-01-Q018",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S2 Q18/40: Complete the refreshment menu (TWO WORDS): Volunteers receive sandwiches and warm ___.",
+      "options": [],
+      "answer": "cider",
+      "acceptedAnswers": [
+        "cider",
+        "warm cider"
+      ],
+      "explanation": "Tersedia 'warm cider and sandwiches'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "maxWords": 3,
+      "sortIndex": 18
+    },
+    {
+      "id": "IELTS-G-01-Q019",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S2 Q19/40: Where will refreshments be served afterward?",
+      "options": [
+        "Under the rowing boathouse",
+        "Beside the pier",
+        "Inside Segment Alpha bushes",
+        "At Cedar Lane bus stop"
+      ],
+      "answer": "Beside the pier",
+      "acceptedAnswers": [
+        "Beside the pier"
+      ],
+      "explanation": "Jamuan ditempatkan 'beside the pier'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "sortIndex": 19
+    },
+    {
+      "id": "IELTS-G-01-Q020",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S2 Q20/40: Which pair matches segment tasks correctly?",
+      "options": [
+        "Alpha = pruning, Bravo = reed plastic pickup",
+        "Alpha = barrels, Bravo = painting",
+        "Alpha = cider, Bravo = gloves",
+        "Both equal cutting grass"
+      ],
+      "answer": "Alpha = pruning, Bravo = reed plastic pickup",
+      "acceptedAnswers": [
+        "Alpha = pruning, Bravo = reed plastic pickup"
+      ],
+      "explanation": "Alpha pemangkasan, Bravo sampah plastik.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S2",
+      "sortIndex": 20
+    },
+    {
+      "id": "IELTS-G-01-Q021",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S3 Q21/40: How many staff completed the workplace ergonomic survey?",
+      "options": [
+        "80 out of 80 staff",
+        "46 out of 100 staff",
+        "70 warehouse drivers",
+        "64 out of 80 staff"
+      ],
+      "answer": "64 out of 80 staff",
+      "acceptedAnswers": [
+        "64 out of 80 staff"
+      ],
+      "explanation": "Tariq menyebut 64 dari 80 pegawai mengisi lengkap.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "sortIndex": 21
+    },
+    {
+      "id": "IELTS-G-01-Q022",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S3 Q22/40: Which workplace improvement did most desk analysts prioritize?",
+      "options": [
+        "Brighter neon ceiling strips",
+        "Metal folding stools",
+        "Adjustable monitor risers",
+        "Softer leather armrests"
+      ],
+      "answer": "Adjustable monitor risers",
+      "acceptedAnswers": [
+        "Adjustable monitor risers"
+      ],
+      "explanation": "Hampir 70% analis meja meminta 'adjustable monitor risers'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "sortIndex": 22
+    },
+    {
+      "id": "IELTS-G-01-Q023",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S3 Q23/40: What item did warehouse pickers appreciate most strongly?",
+      "options": [
+        "Two-page summary sheets",
+        "Cushioned rubber floor mats",
+        "Extra plastic clipboards",
+        "Monitor glare filters"
+      ],
+      "answer": "Cushioned rubber floor mats",
+      "acceptedAnswers": [
+        "Cushioned rubber floor mats"
+      ],
+      "explanation": "Pekerja gudang memuji alas lantai karet empuk.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "sortIndex": 23
+    },
+    {
+      "id": "IELTS-G-01-Q024",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S3 Q24/40: How do the students decide to structure their presentation charts?",
+      "options": [
+        "Grouped by specific workplace job zones first",
+        "Ordered alphabetically by worker surname",
+        "Sorted by chair color preferences",
+        "Submitted without charts or graphs"
+      ],
+      "answer": "Grouped by specific workplace job zones first",
+      "acceptedAnswers": [
+        "Grouped by specific workplace job zones first"
+      ],
+      "explanation": "Grafik dikelompokkan berdasarkan zona kerja lebih dulu.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "sortIndex": 24
+    },
+    {
+      "id": "IELTS-G-01-Q025",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S3 Q25/40: Why do they highlight monitor risers first in recommendations?",
+      "options": [
+        "Warehouses forbid wooden desks altogether",
+        "Softer chairs vanished from stores",
+        "Clipboards broke all rubber floor mats",
+        "High staff demand paired with relatively low budget cost"
+      ],
+      "answer": "High staff demand paired with relatively low budget cost",
+      "acceptedAnswers": [
+        "High staff demand paired with relatively low budget cost"
+      ],
+      "explanation": "Monitor riser dinilai sebagai solusi cepat berbiaya rendah.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "sortIndex": 25
+    },
+    {
+      "id": "IELTS-G-01-Q026",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S3 Q26/40: Complete editing decision (ONE NUMBER): Trim raw appendix tables to ___ summary pages.",
+      "options": [],
+      "answer": "2",
+      "acceptedAnswers": [
+        "2",
+        "two"
+      ],
+      "explanation": "Lampiran dipangkas menjadi 'two summary pages'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "maxWords": 3,
+      "sortIndex": 26
+    },
+    {
+      "id": "IELTS-G-01-Q027",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S3 Q27/40: What surprises the woman about desk analyst survey answers?",
+      "options": [
+        "Staff disliked afternoon lunch breaks.",
+        "Monitor height mattered even more to them than chair cushions.",
+        "Zero analysts typed on computers daily.",
+        "Every desk stood inside warehouse bays."
+      ],
+      "answer": "Monitor height mattered even more to them than chair cushions.",
+      "acceptedAnswers": [
+        "Monitor height mattered even more to them than chair cushions."
+      ],
+      "explanation": "Analis lebih memprioritaskan monitor riser ketimbang kursi lebih empuk.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "sortIndex": 27
+    },
+    {
+      "id": "IELTS-G-01-Q028",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S3 Q28/40: When will they present this report?",
+      "options": [
+        "At Tuesday's tutorial",
+        "Next Friday night",
+        "Two months ago",
+        "During Saturday's meetup"
+      ],
+      "answer": "At Tuesday's tutorial",
+      "acceptedAnswers": [
+        "At Tuesday's tutorial"
+      ],
+      "explanation": "Laporan disiapkan untuk 'Tuesday's management tutorial'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "sortIndex": 28
+    },
+    {
+      "id": "IELTS-G-01-Q029",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S3 Q29/40: Complete staff group (ONE WORD): Padded floor mats helped ___ pickers.",
+      "options": [],
+      "answer": "warehouse",
+      "acceptedAnswers": [
+        "warehouse"
+      ],
+      "explanation": "Matras karet membantu pekerja 'warehouse'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "maxWords": 3,
+      "sortIndex": 29
+    },
+    {
+      "id": "IELTS-G-01-Q030",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S3 Q30/40: Complete total invited sample (NUMBER ONLY): Total staff surveyed = ___.",
+      "options": [],
+      "answer": "80",
+      "acceptedAnswers": [
+        "80"
+      ],
+      "explanation": "Total sampel karyawan ialah 80.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S3",
+      "maxWords": 3,
+      "sortIndex": 30
+    },
+    {
+      "id": "IELTS-G-01-Q031",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S4 Q31/40: What core topic does the Section 4 talk examine?",
+      "options": [
+        "Marketing discounts on home kitchen appliances",
+        "Civic benefits of shared community tool-lending libraries",
+        "Manufacturing cheaper plastic power drills for landfills",
+        "Safety laws governing commercial skyscraper cranes"
+      ],
+      "answer": "Civic benefits of shared community tool-lending libraries",
+      "acceptedAnswers": [
+        "Civic benefits of shared community tool-lending libraries"
+      ],
+      "explanation": "Kuliah membahas perpustakaan alat warga (tool libraries).",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "sortIndex": 31
+    },
+    {
+      "id": "IELTS-G-01-Q032",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S4 Q32/40: How do community tool banks generally handle borrowing fees?",
+      "options": [
+        "Through affordable annual neighborhood memberships instead of high daily rentals",
+        "Charging double commercial store hourly prices",
+        "Accepting only rare antique coins",
+        "Lending tools solely to construction firms"
+      ],
+      "answer": "Through affordable annual neighborhood memberships instead of high daily rentals",
+      "acceptedAnswers": [
+        "Through affordable annual neighborhood memberships instead of high daily rentals"
+      ],
+      "explanation": "Anggota membayar iuran tahunan ringan.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "sortIndex": 32
+    },
+    {
+      "id": "IELTS-G-01-Q033",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S4 Q33/40: Which safety step occurs inside every returned toolbox?",
+      "options": [
+        "Repainting handles neon green weekly",
+        "Replacing steel drill bits with plastic",
+        "Locking manuals inside downtown vaults",
+        "Inspecting cords, sharpening blades, and attaching waterproof safety guides"
+      ],
+      "answer": "Inspecting cords, sharpening blades, and attaching waterproof safety guides",
+      "acceptedAnswers": [
+        "Inspecting cords, sharpening blades, and attaching waterproof safety guides"
+      ],
+      "explanation": "Relawan mengecek kabel, mengasah gergaji, dan melampirkan kartu panduan keselamatan.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "sortIndex": 33
+    },
+    {
+      "id": "IELTS-G-01-Q034",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S4 Q34/40: Complete equipment example (ONE WORD): Libraries lend drills, ladders, and soil ___.",
+      "options": [],
+      "answer": "aerators",
+      "acceptedAnswers": [
+        "aerators"
+      ],
+      "explanation": "Salah satu alat yang disebut adalah 'soil aerators'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "maxWords": 3,
+      "sortIndex": 34
+    },
+    {
+      "id": "IELTS-G-01-Q035",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S4 Q35/40: Complete household benefit (ONE WORD): Sharing reduces cheap disposable tool waste going to ___.",
+      "options": [],
+      "answer": "landfill",
+      "acceptedAnswers": [
+        "landfill"
+      ],
+      "explanation": "Mengurangi barang sekali pakai masuk 'landfill'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "maxWords": 3,
+      "sortIndex": 35
+    },
+    {
+      "id": "IELTS-G-01-Q036",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S4 Q36/40: What Saturday community event runs alongside tool lending?",
+      "options": [
+        "Neighborhood repair ('mending') cafes pairing beginners with retired artisans",
+        "Silent chess tournaments inside garages",
+        "Competitive saw-sharpening races",
+        "Free driveway concrete pouring"
+      ],
+      "answer": "Neighborhood repair ('mending') cafes pairing beginners with retired artisans",
+      "acceptedAnswers": [
+        "Neighborhood repair ('mending') cafes pairing beginners with retired artisans"
+      ],
+      "explanation": "Warga belajar membetulkan perabot di 'Saturday mending cafes'.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "sortIndex": 36
+    },
+    {
+      "id": "IELTS-G-01-Q037",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S4 Q37/40: Complete guide material (ONE WORD): Safety cards placed inside lids are ___.",
+      "options": [],
+      "answer": "waterproof",
+      "acceptedAnswers": [
+        "waterproof"
+      ],
+      "explanation": "Kartu panduan dibuat tahan air ('waterproof').",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "maxWords": 3,
+      "sortIndex": 37
+    },
+    {
+      "id": "IELTS-G-01-Q038",
+      "section": "LISTENING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Listening S4 Q38/40: Complete membership cadence (ONE WORD): Borrowers join via modest ___ memberships.",
+      "options": [],
+      "answer": "annual",
+      "acceptedAnswers": [
+        "annual"
+      ],
+      "explanation": "Keanggotaan bersifat tahunan ('annual').",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "maxWords": 3,
+      "sortIndex": 38
+    },
+    {
+      "id": "IELTS-G-01-Q039",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S4 Q39/40: What clutter problem do shared tool banks alleviate in homes?",
+      "options": [
+        "Excess garden grass clippings",
+        "Storing bulky drills and ladders used just once every few years",
+        "Stacks of unread city newspapers",
+        "Broken refrigerator compressor coils"
+      ],
+      "answer": "Storing bulky drills and ladders used just once every few years",
+      "acceptedAnswers": [
+        "Storing bulky drills and ladders used just once every few years"
+      ],
+      "explanation": "Menghemat ruang garasi dari alat yang jarang dipakai.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "sortIndex": 39
+    },
+    {
+      "id": "IELTS-G-01-Q040",
+      "section": "LISTENING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Listening S4 Q40/40: Who assists beginners during Saturday repair cafes?",
+      "options": [
+        "Retired neighborhood craftspeople",
+        "Commercial drill factory accountants",
+        "Bus drivers on weekday shifts",
+        "Museum security clerks"
+      ],
+      "answer": "Retired neighborhood craftspeople",
+      "acceptedAnswers": [
+        "Retired neighborhood craftspeople"
+      ],
+      "explanation": "Para pengrajin pensiunan mendampingi pemula.",
+      "rationaleSource": "IELTS-GT-MOD-01",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-S4",
+      "sortIndex": 40
+    },
+    {
+      "id": "IELTS-G-01-Q041",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q1: True/False/Not Given: Day Rider pass holders may wheel full-sized unfolded bicycles up ferry ramps on weekdays.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Pass A menyatakan pengendara wajib melipat sepeda ('must fold bicycles') sebelum naik dermaga.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 41
+    },
+    {
+      "id": "IELTS-G-01-Q042",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q2: True/False/Not Given: Small saddle bags weighing 5 kg require an extra surcharge under Pass A.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Tas di bawah 8 kg gratis ('No extra charge... under 8 kg').",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 42
+    },
+    {
+      "id": "IELTS-G-01-Q043",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q3: True/False/Not Given: Weekend Family Passes operate seven days a week including Thursdays.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Pass B berlaku khusus hari Sabtu dan Minggu.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 43
+    },
+    {
+      "id": "IELTS-G-01-Q044",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q4: True/False/Not Given: Bicycle trailers are permitted on every early-morning Saturday departure.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Trailer hanya boleh di kapal siang ('wide afternoon ferries only').",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 44
+    },
+    {
+      "id": "IELTS-G-01-Q045",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q5: True/False/Not Given: Riverbend ferries serve hot espresso drinks on board.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "Not Given",
+      "acceptedAnswers": [
+        "Not Given"
+      ],
+      "explanation": "Menu minuman kapal tidak disebut di teks -> Not Given.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 45
+    },
+    {
+      "id": "IELTS-G-01-Q046",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q6: True/False/Not Given: Residents aged 65 qualify for reserved step-free cabin seats after 09:30.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "True",
+      "acceptedAnswers": [
+        "True"
+      ],
+      "explanation": "Usia 62+ memenuhi syarat Pass C.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 46
+    },
+    {
+      "id": "IELTS-G-01-Q047",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q7: Fill the blank (ONE NUMBER): Weekend Family Pass covers up to ___ adults.",
+      "options": [],
+      "answer": "2",
+      "acceptedAnswers": [
+        "2",
+        "two"
+      ],
+      "explanation": "Pass B mencakup hingga two adults.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 47
+    },
+    {
+      "id": "IELTS-G-01-Q048",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q8: Fill the blank (PRICE ONLY): Cost of Senior & Mobility Off-Peak Card = $___.",
+      "options": [],
+      "answer": "3",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "explanation": "Harga Pass C tertera $3.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 48
+    },
+    {
+      "id": "IELTS-G-01-Q049",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q9: Which pass restricts bicycle bags above 8 kg?",
+      "options": [
+        "Pass A (Day Rider)",
+        "Pass B only",
+        "Pass C only",
+        "All three passes equally"
+      ],
+      "answer": "Pass A (Day Rider)",
+      "acceptedAnswers": [
+        "Pass A (Day Rider)"
+      ],
+      "explanation": "Batas pannier <8 kg hanya tercantum pada Pass A.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 49
+    },
+    {
+      "id": "IELTS-G-01-Q050",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q10: At 08:30 a.m. Tuesday, can a Senior Card user travel on the ferry using Pass C?",
+      "options": [
+        "No, Pass C starts daily after 09:30",
+        "Yes, Pass C runs 24 hours",
+        "Only with a child under sixteen",
+        "Yes, without paying any fare"
+      ],
+      "answer": "No, Pass C starts daily after 09:30",
+      "acceptedAnswers": [
+        "No, Pass C starts daily after 09:30"
+      ],
+      "explanation": "Pass C hanya aktif sesudah pukul 09:30 setiap hari.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 50
+    },
+    {
+      "id": "IELTS-G-01-Q051",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q11: Who may board Saturday crossings with up to three children on one ticket?",
+      "options": [
+        "Weekend Family Canal Pass holders",
+        "Day Rider weekday cyclists",
+        "Senior Off-Peak solo riders",
+        "Cargo courier vans"
+      ],
+      "answer": "Weekend Family Canal Pass holders",
+      "acceptedAnswers": [
+        "Weekend Family Canal Pass holders"
+      ],
+      "explanation": "Pass B mencakup hingga 2 dewasa dan 3 anak di bawah 16 tahun.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 51
+    },
+    {
+      "id": "IELTS-G-01-Q052",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q12: Fill the blank (ONE WORD): Riders using Pass A must fold bicycles prior to wooden ___ ramps.",
+      "options": [],
+      "answer": "pier",
+      "acceptedAnswers": [
+        "pier"
+      ],
+      "explanation": "Teks menyebut 'wooden pier ramps'.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 52
+    },
+    {
+      "id": "IELTS-G-01-Q053",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P1 ('Sec 1: Riverbend Cycling & Pedestrian Pass Rules') Q13: True/False/Not Given: Ferry tickets may only be purchased using cash coins onboard.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "Not Given",
+      "acceptedAnswers": [
+        "Not Given"
+      ],
+      "explanation": "Metode pembayaran tidak disebutkan di notice -> Not Given.",
+      "rationaleSource": "IELTS-GT-MOD-02",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P1",
+      "audioAssetId": null,
+      "sortIndex": 53
+    },
+    {
+      "id": "IELTS-G-01-Q054",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q1: True/False/Not Given: Visiting safety inspectors are exempt from wearing steel-toe boots inside cutting bays.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Inspectors termasuk kelompok yang wajib memakai steel-toe boots.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 54
+    },
+    {
+      "id": "IELTS-G-01-Q055",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q2: True/False/Not Given: Carpenters must wear ear protection if saw volume climbs past 85 dB.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "True",
+      "acceptedAnswers": [
+        "True"
+      ],
+      "explanation": "Aturan mewajibkan ear defenders di atas 85 decibels.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 55
+    },
+    {
+      "id": "IELTS-G-01-Q056",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q3: True/False/Not Given: Shift supervisors hold spare master keys to unlock personal red padlocks anytime.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "False",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "explanation": "Aturan menyatakan 'supervisors keep no duplicate master key'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 56
+    },
+    {
+      "id": "IELTS-G-01-Q057",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q4: True/False/Not Given: Part-time office clerks receive identical 14 quarterly shop-floor training hours.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "Not Given",
+      "acceptedAnswers": [
+        "Not Given"
+      ],
+      "explanation": "Handbook hanya menyebut permanent technicians; clerical staff tidak dirinci -> Not Given.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 57
+    },
+    {
+      "id": "IELTS-G-01-Q058",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q5: Complete rule (ONE WORD): Clip your personal ___ padlock onto the breaker box before clearing shavings.",
+      "options": [],
+      "answer": "red",
+      "acceptedAnswers": [
+        "red"
+      ],
+      "explanation": "Warna gembok pribadi adalah 'red'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 58
+    },
+    {
+      "id": "IELTS-G-01-Q059",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q6: Complete entitlement (NUMBER ONLY): Technicians earn ___ paid training hours per quarter.",
+      "options": [],
+      "answer": "14",
+      "acceptedAnswers": [
+        "14"
+      ],
+      "explanation": "Jumlahnya tertera 14 jam per kuartal.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 59
+    },
+    {
+      "id": "IELTS-G-01-Q060",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q7: Complete eligibility threshold (ONE NUMBER AND A WORD): Six weeks family leave requires ___ uninterrupted months.",
+      "options": [],
+      "answer": "12 months",
+      "acceptedAnswers": [
+        "12 months",
+        "12"
+      ],
+      "explanation": "Syarat masa kerja yaitu '12 uninterrupted employment months'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 60
+    },
+    {
+      "id": "IELTS-G-01-Q061",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q8: What is the first mandatory step before touching jammed planer blades?",
+      "options": [
+        "Turn off the wall breaker switch and attach a personal lock",
+        "Ask a coworker to shout loudly beside saw bays",
+        "Spray lubricant oil onto wooden shavings",
+        "Wait for quarterly training certificates"
+      ],
+      "answer": "Turn off the wall breaker switch and attach a personal lock",
+      "acceptedAnswers": [
+        "Turn off the wall breaker switch and attach a personal lock"
+      ],
+      "explanation": "Prosedur Lockout-Tagout mewajibkan pemutusan sakelar dinding plus gembok pribadi.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 61
+    },
+    {
+      "id": "IELTS-G-01-Q062",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q9: Why must workers keep the sole key to their own red padlock?",
+      "options": [
+        "To guarantee nobody restores electrical power prematurely while blades are serviced.",
+        "To lock personal lunch coolers in hallways.",
+        "Because metal keys rust inside timber mills.",
+        "To open front office cabinets automatically."
+      ],
+      "answer": "To guarantee nobody restores electrical power prematurely while blades are serviced.",
+      "acceptedAnswers": [
+        "To guarantee nobody restores electrical power prematurely while blades are serviced."
+      ],
+      "explanation": "Mencegah supervisor atau rekan menyalakan daya listrik saat pisau sedang dibuka.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 62
+    },
+    {
+      "id": "IELTS-G-01-Q063",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q10: Which employee role must follow steel-toe rules alongside carpenters and inspectors?",
+      "options": [
+        "Forklift drivers",
+        "Downtown marketing interns",
+        "External newspaper couriers",
+        "Remote bookkeepers"
+      ],
+      "answer": "Forklift drivers",
+      "acceptedAnswers": [
+        "Forklift drivers"
+      ],
+      "explanation": "Teks menyebut carpenters, forklift drivers, dan visiting inspectors.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 63
+    },
+    {
+      "id": "IELTS-G-01-Q064",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q11: Complete threshold (NUMBER ONLY): Ear defenders apply above ___ decibels.",
+      "options": [],
+      "answer": "85",
+      "acceptedAnswers": [
+        "85"
+      ],
+      "explanation": "Batas kebisingan adalah 85 desibel.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 64
+    },
+    {
+      "id": "IELTS-G-01-Q065",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q12: True/False/Not Given: Mill floors close completely every Friday afternoon for cleaning.",
+      "options": [
+        "True",
+        "False",
+        "Not Given"
+      ],
+      "answer": "Not Given",
+      "acceptedAnswers": [
+        "Not Given"
+      ],
+      "explanation": "Jadwal penutupan hari Jumat tidak disebut di teks.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 65
+    },
+    {
+      "id": "IELTS-G-01-Q066",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P2 ('Sec 2: Northstar Timber Mill — Workplace Safety & Leave Handbook') Q13: Which section covers electrical isolation procedures?",
+      "options": [
+        "Section 2: Tool Lockout-Tagout Rule",
+        "Section 1 only",
+        "Section 3 only",
+        "None of the sections"
+      ],
+      "answer": "Section 2: Tool Lockout-Tagout Rule",
+      "acceptedAnswers": [
+        "Section 2: Tool Lockout-Tagout Rule"
+      ],
+      "explanation": "Bagian 2 khusus menjelaskan penguncian daya saat servis alat.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P2",
+      "audioAssetId": null,
+      "sortIndex": 66
+    },
+    {
+      "id": "IELTS-G-01-Q067",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q1: Choose the best heading for Paragraph A:",
+      "options": [
+        "Humble furniture housing local seed diversity",
+        "Industrial supermarket cold storage rules",
+        "Fungal diseases destroying public libraries",
+        "Designing wooden roofs for oak greenhouses"
+      ],
+      "answer": "Humble furniture housing local seed diversity",
+      "acceptedAnswers": [
+        "Humble furniture housing local seed diversity"
+      ],
+      "explanation": "Paragraf A memperkenalkan bentuk fisik lemari katalog berisi benih lokal.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 67
+    },
+    {
+      "id": "IELTS-G-01-Q068",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q2: Choose the best heading for Paragraph B:",
+      "options": [
+        "How open-pollinated borrowing differs from commercial hybrid seeds",
+        "Laws banning backyard tomato gardens in cities",
+        "Why librarians refuse returning autumn books",
+        "Selling heirloom packets for corporate profit"
+      ],
+      "answer": "How open-pollinated borrowing differs from commercial hybrid seeds",
+      "acceptedAnswers": [
+        "How open-pollinated borrowing differs from commercial hybrid seeds"
+      ],
+      "explanation": "Paragraf B membandingkan benih komersial satu musim vs varietas lokal berulang.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 68
+    },
+    {
+      "id": "IELTS-G-01-Q069",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q3: Choose the best heading for Paragraph C:",
+      "options": [
+        "Overcoming amateur pollination and drying skepticism",
+        "Buying expensive automated sorting lasers",
+        "Closing gardening workshops permanently",
+        "Why beans refuse rainy spring soil"
+      ],
+      "answer": "Overcoming amateur pollination and drying skepticism",
+      "acceptedAnswers": [
+        "Overcoming amateur pollination and drying skepticism"
+      ],
+      "explanation": "Paragraf C membahas keraguan awal serta cara workshop mengatasinya.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 69
+    },
+    {
+      "id": "IELTS-G-01-Q070",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q4: Choose the best heading for Paragraph D:",
+      "options": [
+        "Preserving food heritage and tracking local climate shifts",
+        "Moving public libraries out of downtown",
+        "Eliminating autumn rainfall records",
+        "Replacing neighborhood volunteers with robots"
+      ],
+      "answer": "Preserving food heritage and tracking local climate shifts",
+      "acceptedAnswers": [
+        "Preserving food heritage and tracking local climate shifts"
+      ],
+      "explanation": "Paragraf D merangkum warisan pangan serta pengamatan iklim komunitas.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 70
+    },
+    {
+      "id": "IELTS-G-01-Q071",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q5: Yes/No/Not Given: Borrowed seed packets carry an upfront ten-dollar deposit fee at checkout.",
+      "options": [
+        "Yes",
+        "No",
+        "Not Given"
+      ],
+      "answer": "No",
+      "acceptedAnswers": [
+        "No"
+      ],
+      "explanation": "Paragraf B menyatakan benih dipinjam gratis ('borrow five packets free').",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 71
+    },
+    {
+      "id": "IELTS-G-01-Q072",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q6: Yes/No/Not Given: Early skeptics doubted hobby gardeners could dry and separate seeds reliably.",
+      "options": [
+        "Yes",
+        "No",
+        "Not Given"
+      ],
+      "answer": "Yes",
+      "acceptedAnswers": [
+        "Yes"
+      ],
+      "explanation": "Paragraf C menegaskan 'Skeptics once doubted amateurs could avoid cross-pollination mix-ups or moldy harvests.'",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 72
+    },
+    {
+      "id": "IELTS-G-01-Q073",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q7: Yes/No/Not Given: Open-pollinated heirloom seeds never adapt to backyard weather patterns.",
+      "options": [
+        "Yes",
+        "No",
+        "Not Given"
+      ],
+      "answer": "No",
+      "acceptedAnswers": [
+        "No"
+      ],
+      "explanation": "Teks menyatakan varietas tersebut justru beradaptasi antar musim.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 73
+    },
+    {
+      "id": "IELTS-G-01-Q074",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q8: Yes/No/Not Given: Most seed libraries started inside European botanical universities in 1982.",
+      "options": [
+        "Yes",
+        "No",
+        "Not Given"
+      ],
+      "answer": "Not Given",
+      "acceptedAnswers": [
+        "Not Given"
+      ],
+      "explanation": "Tahun 1982 dan asal universitas Eropa tidak disebutkan.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 74
+    },
+    {
+      "id": "IELTS-G-01-Q075",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q9: Summary Completion (ONE WORD): Amateurs learn clean saving methods through volunteer ___ workshops.",
+      "options": [],
+      "answer": "winnowing",
+      "acceptedAnswers": [
+        "winnowing"
+      ],
+      "explanation": "Paragraf C menyebut 'volunteer winnowing workshops'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 75
+    },
+    {
+      "id": "IELTS-G-01-Q076",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q10: Summary Completion (ONE NUMBER): Residents initially borrow up to ___ free packets in spring.",
+      "options": [],
+      "answer": "5",
+      "acceptedAnswers": [
+        "5",
+        "five"
+      ],
+      "explanation": "Paragraf B menulis 'borrow five packets free'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 76
+    },
+    {
+      "id": "IELTS-G-01-Q077",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q11: Summary Completion (ONE WORD): Seed banks repurpose vintage wooden ___ catalogs inside libraries.",
+      "options": [],
+      "answer": "card",
+      "acceptedAnswers": [
+        "card"
+      ],
+      "explanation": "Paragraf A menyebut 'repurposed oak card catalog'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 77
+    },
+    {
+      "id": "IELTS-G-01-Q078",
+      "section": "READING",
+      "taskType": "FILL_BLANK",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q12: Summary Completion (ONE WORD): Returned autumn packets carry planting and ___ notes.",
+      "options": [],
+      "answer": "rainfall",
+      "acceptedAnswers": [
+        "rainfall"
+      ],
+      "explanation": "Paragraf B menyebut 'planting notes and rainfall remarks'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "maxWords": 3,
+      "sortIndex": 78
+    },
+    {
+      "id": "IELTS-G-01-Q079",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q13: In Paragraph A, 'tucked' is closest in meaning to:",
+      "options": [
+        "placed neatly inside a cozy spot",
+        "thrown outside carelessly",
+        "locked underground",
+        "painted red"
+      ],
+      "answer": "placed neatly inside a cozy spot",
+      "acceptedAnswers": [
+        "placed neatly inside a cozy spot"
+      ],
+      "explanation": "'Tucked beside' berarti ditempatkan rapi di sudut.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 79
+    },
+    {
+      "id": "IELTS-G-01-Q080",
+      "section": "READING",
+      "taskType": "CHOICE_SINGLE",
+      "prompt": "IELTS GT Reading P3 ('Sec 3: Why Neighborhood Seed Libraries Outlast Gardening Fads') Q14: What broader network do returning growers build unintentionally according to Paragraph D?",
+      "options": [
+        "A community climate-observation ledger across neighborhood yards",
+        "An international commercial supermarket chain",
+        "A timber shipping association",
+        "A museum of oak furniture"
+      ],
+      "answer": "A community climate-observation ledger across neighborhood yards",
+      "acceptedAnswers": [
+        "A community climate-observation ledger across neighborhood yards"
+      ],
+      "explanation": "Paragraf D menyebut 'informal climate-observation network'.",
+      "rationaleSource": "IELTS-GT-MOD-03",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": "IELTSG01-P3",
+      "audioAssetId": null,
+      "sortIndex": 80
+    },
+    {
+      "id": "IELTS-G-01-Q081",
+      "section": "WRITING",
+      "taskType": "WRITING_RESPONSE",
+      "prompt": "Writing Task 1 (Semi-Formal/Formal Letter — At least 150 words, 20 min): You recently attended a two-day neighborhood first-aid and emergency workshop organized by your local community center, where the instructors were helpful, yet the printed take-home checklist had confusing errors on page four. Write a letter to the Community Center Coordinator. In your letter: (1) thank the team for organizing the practical training, (2) explain which safety steps on page four contained errors, and (3) suggest how future printed packets could be revised cleanly.",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Checklist Band 7+: sapa dengan Dear [Name]/Sir or Madam konsisten dengan penutup Yours sincerely/faithfully, tuntaskan ketiga poin secara merata (>=150 kata), dan pisahkan paragraf jelas per poin.",
+      "rationaleSource": "IELTS-GT-MOD-04",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "minWords": 150,
+      "recommendedWords": 180,
+      "rubricCriteria": [
+        "Task Achievement",
+        "Coherence & Cohesion",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy"
+      ],
+      "sortIndex": 81
+    },
+    {
+      "id": "IELTS-G-01-Q082",
+      "section": "WRITING",
+      "taskType": "WRITING_RESPONSE",
+      "prompt": "Writing Task 2 (General Essay — At least 250 words, 40 min): Many mid-sized employers now offer four-day compressed workweeks (four 9.5-hour days) instead of traditional five-day schedules so commuters save travel time and electricity. Do the advantages of compressed workweeks for workers and cities outweigh the potential drawbacks for customer service and family routines? Give reasons and examples.",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Checklist Band 7+: nyatakan posisi tesis jelas pada intro, kembangkan 2 argumen inti dengan sebab-akibat nyata dalam body paragraphs (>=250 kata), dan tutup tanpa menambah ide baru.",
+      "rationaleSource": "IELTS-GT-MOD-06",
+      "difficulty": "B2-C1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "minWords": 250,
+      "recommendedWords": 290,
+      "rubricCriteria": [
+        "Task Response",
+        "Coherence & Cohesion",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy"
+      ],
+      "sortIndex": 82
+    },
+    {
+      "id": "IELTS-G-01-Q083",
+      "section": "SPEAKING",
+      "taskType": "SPEAKING_RESPONSE",
+      "prompt": "Speaking Part 1 (4–5 min): Let's talk about weekend markets and neighborhood errands. Do you prefer shopping at local morning markets or late-evening supermarkets, what item do you buy most regularly, and have neighborhood shops changed over recent years?",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Jawab 2–3 kalimat terstruktur per pertanyaan menggunakan detail kebiasaan nyata serta kontrast perbandingan dulu vs kini.",
+      "rationaleSource": "IELTS-GT-MOD-07",
+      "difficulty": "B1-B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-SP1",
+      "prepSeconds": 0,
+      "speakSeconds": 60,
+      "rubricCriteria": [
+        "Fluency & Coherence",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy",
+        "Pronunciation"
+      ],
+      "sortIndex": 83
+    },
+    {
+      "id": "IELTS-G-01-Q084",
+      "section": "SPEAKING",
+      "taskType": "SPEAKING_RESPONSE",
+      "prompt": "Speaking Part 2 (Cue Card — 1 min prep, 2 min talk): Describe a practical repair, craft project, or home improvement task you completed without hiring a contractor. You should say: what needed fixing, which tools or instructions you consulted, what setback slowed you halfway through, and explain why finishing it yourself felt rewarding.",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Gunakan 1 menit persiapan mencatat 4 titik alur: latar tugas, alat/panduan, kendala di tengah, serta refleksi hasil.",
+      "rationaleSource": "IELTS-GT-MOD-07",
+      "difficulty": "B2",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": null,
+      "prepSeconds": 60,
+      "speakSeconds": 120,
+      "rubricCriteria": [
+        "Fluency & Coherence",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy",
+        "Pronunciation"
+      ],
+      "sortIndex": 84
+    },
+    {
+      "id": "IELTS-G-01-Q085",
+      "section": "SPEAKING",
+      "taskType": "SPEAKING_RESPONSE",
+      "prompt": "Speaking Part 3 (Discussion — 4–5 min): Nowadays affordable disposable appliances often cost less than calling a repair technician. Why do modern households replace broken goods instead of mending them, and how could city tool banks or school shop classes restore practical repair skills?",
+      "options": [],
+      "answer": "",
+      "acceptedAnswers": [],
+      "explanation": "Part 3 menuntut pandangan analitis tingkat masyarakat dan kebijakan kota, bukan sekadar cerita pribadi.",
+      "rationaleSource": "IELTS-GT-MOD-07",
+      "difficulty": "B2-C1",
+      "points": 1,
+      "license": "Original",
+      "reviewStatus": "VERIFIED_ORIGINAL",
+      "passageId": null,
+      "audioAssetId": "IELTSG01-SP3",
+      "prepSeconds": 0,
+      "speakSeconds": 90,
+      "rubricCriteria": [
+        "Fluency & Coherence",
+        "Lexical Resource",
+        "Grammatical Range & Accuracy",
+        "Pronunciation"
+      ],
+      "sortIndex": 85
+    }
+  ],
+  "checksum": "5be557d47dd935f96126bdb6b511cbfada74e9153dde7c43a24e239d2cdc0487"
+}

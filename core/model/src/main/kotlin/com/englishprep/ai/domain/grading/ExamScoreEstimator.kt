@@ -28,8 +28,10 @@ class ExamScoreEstimator @Inject constructor() {
         val primaryLabel = "$correct dari $total benar ($pct%)"
         val note = when (examId) {
             ExamId.ITP_L1 -> "Hasil latihan TOEFL ITP. Skala resmi ETS 310–677."
+            ExamId.ITP_L2 -> "Hasil latihan TOEFL ITP Level 2. Skala resmi ETS 200–500."
             ExamId.IBT_2026 -> "Hasil latihan tetap TOEFL iBT 2026. Nilai ujian adaptif dilaporkan pada skala 1–6."
             ExamId.IELTS_ACADEMIC -> "Hasil latihan IELTS Academic. Tinjau Writing dan Speaking dengan kriteria tiap tugas."
+            ExamId.IELTS_GENERAL -> "Hasil latihan IELTS General Training. Tinjau kesesuaian register surat/esai dan Speaking."
         }
 
         return ScoreEstimate(

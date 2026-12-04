@@ -5,6 +5,7 @@ from bank_itp.listening_parts_bc import build_itp_parts_bc_items
 from bank_itp.structure_bank import build_itp_structure_items
 from bank_itp.reading_bank_1_3 import build_itp_reading_1_3
 from bank_itp.reading_bank_4_5 import build_itp_reading_4_5
+from bank_itp.pack6_mastery import build_itp_pack_6
 
 _META = {
     1: ("ITP-L1-01", "ITP Paket 1 — Campus Routines & Natural Systems", "Full 140-item TOEFL ITP simulation covering campus dialogues, marine/desert biology, inversions, and academic prose."),
@@ -40,4 +41,4 @@ def _build_pack(num: int) -> dict:
     }
 
 
-ITP_PACKS = [_build_pack(i) for i in range(1, 6)]
+ITP_PACKS = [_build_pack(i) for i in range(1, 6)] + [build_itp_pack_6()]

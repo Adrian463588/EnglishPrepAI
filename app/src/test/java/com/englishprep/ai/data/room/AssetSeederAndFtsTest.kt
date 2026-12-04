@@ -45,28 +45,55 @@ class AssetSeederAndFtsTest {
     }
 
     @Test
-    fun `seeds all 3 exams 30 modules 15 full ready packs material bank and FTS index offline`() = runTest {
+    fun `seeds all 5 exams 70 modules 18 full ready packs vocab bank and FTS index offline`() = runTest {
         seeder.seedIfNeeded()
 
+        assertEquals(5, ExamId.entries.size)
+        val expectedModuleCounts = mapOf(
+            ExamId.ITP_L1 to 36,
+            ExamId.ITP_L2 to 6,
+            ExamId.IBT_2026 to 10,
+            ExamId.IELTS_ACADEMIC to 10,
+            ExamId.IELTS_GENERAL to 8,
+        )
+        val expectedReadyPackCount = mapOf(
+            ExamId.ITP_L1 to 6,
+            ExamId.ITP_L2 to 1,
+            ExamId.IBT_2026 to 5,
+            ExamId.IELTS_ACADEMIC to 5,
+            ExamId.IELTS_GENERAL to 1,
+        )
         val expectedPackSize = mapOf(
             ExamId.ITP_L1 to 140,
+            ExamId.ITP_L2 to 95,
             ExamId.IBT_2026 to 120,
             ExamId.IELTS_ACADEMIC to 85,
+            ExamId.IELTS_GENERAL to 85,
         )
+        var totalModules = 0
+        var totalReadyPacks = 0
         var totalQuestions = 0
         for (exam in ExamId.entries) {
             val modules = catalogRepo.observeModules(exam).first()
             val packs = catalogRepo.observePacks(exam).first()
-            assertEquals("Expected 10 modules for $exam", 10, modules.size)
-            assertEquals("Expected 6 packs for $exam", 6, packs.size)
-            val supplemental = packs.single { it.isSupplementalReading }
-            assertEquals(PackStatus.SAMPLE, supplemental.status)
-            val readingQuestions = catalogRepo.loadPackBundle(supplemental.packId)!!.questions
-            assertEquals(4, readingQuestions.size)
-            assertTrue(readingQuestions.all { it.answer in it.options })
-            assertTrue(supplemental.provenance.contains("CC BY 4.0"))
+            assertEquals("Unexpected modules for $exam", expectedModuleCounts.getValue(exam), modules.size)
+            totalModules += modules.size
+
+            val supplemental = packs.filter { it.isSupplementalReading }
+            if (exam in setOf(ExamId.ITP_L1, ExamId.IBT_2026, ExamId.IELTS_ACADEMIC)) {
+                assertEquals(1, supplemental.size)
+                assertEquals(PackStatus.SAMPLE, supplemental.single().status)
+                val readingQuestions = catalogRepo.loadPackBundle(supplemental.single().packId)!!.questions
+                assertEquals(4, readingQuestions.size)
+                assertTrue(readingQuestions.all { it.answer in it.options })
+                assertTrue(supplemental.single().provenance.contains("CC BY 4.0"))
+            }
+
+            val readyPacks = packs.filterNot { it.isSupplementalReading }
+            assertEquals("Unexpected READY packs for $exam", expectedReadyPackCount.getValue(exam), readyPacks.size)
+            totalReadyPacks += readyPacks.size
             val expectedCount = expectedPackSize.getValue(exam)
-            packs.filterNot { it.isSupplementalReading }.forEach { pack ->
+            readyPacks.forEach { pack ->
                 assertEquals(PackStatus.READY, pack.status)
                 assertEquals(expectedCount, pack.availableCount)
                 val bundle = catalogRepo.loadPackBundle(pack.packId)!!
@@ -76,7 +103,14 @@ class AssetSeederAndFtsTest {
                 assertTrue("Pack ${pack.packId} failed validation: $issues", issues.isEmpty())
             }
         }
-        assertEquals(1725, totalQuestions)
+        assertEquals(70, totalModules)
+        assertEquals(18, totalReadyPacks)
+        assertEquals(2045, totalQuestions)
+
+        val vocabBank = catalogRepo.loadVocabBank()
+        assertTrue("Expected at least 215 vocab entries, got ${vocabBank.size}", vocabBank.size >= 215)
+        val vocabHits = catalogRepo.searchLocalCurriculum(ExamId.ITP_L1, "midnight oil", limit = 5)
+        assertTrue("FTS should index vocab bank entries like 'midnight oil'", vocabHits.isNotEmpty())
 
         val badPack = catalogRepo.loadPackBundle("ITP-L1-01")!!
         val brokenBundle = badPack.copy(

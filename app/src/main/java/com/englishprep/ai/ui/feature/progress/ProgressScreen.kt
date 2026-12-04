@@ -48,6 +48,7 @@ fun ProgressRoute(
     onOpenResults: (String) -> Unit,
     onOpenModule: (String) -> Unit,
     onOpenPractice: () -> Unit,
+    onOpenRetrySession: (String) -> Unit = {},
     viewModel: ProgressViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -56,6 +57,7 @@ fun ProgressRoute(
         onOpenResults = onOpenResults,
         onOpenModule = onOpenModule,
         onOpenPractice = onOpenPractice,
+        onRetryMistakes = { viewModel.retryMistakes(onOpenRetrySession) },
     )
 }
 
@@ -66,6 +68,7 @@ fun ProgressScreen(
     onOpenModule: (String) -> Unit,
     onOpenPractice: () -> Unit,
     modifier: Modifier = Modifier,
+    onRetryMistakes: () -> Unit = {},
 ) {
     if (state.isLoading) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -212,6 +215,38 @@ fun ProgressScreen(
                         },
                     )
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                }
+            }
+
+            if (state.mistakeItems.isNotEmpty()) {
+                item {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+                    Spacer(modifier = Modifier.height(AppSpacing.sm))
+                    SectionHeading(text = "Buku Kesalahan")
+                }
+                items(state.mistakeItems, key = { it.questionId }) { item ->
+                    PreferenceRow(
+                        title = item.prompt,
+                        subtitle = item.sectionLabel,
+                        onClick = { item.moduleId?.let(onOpenModule) ?: onRetryMistakes() },
+                        trailing = {
+                            Text(
+                                text = if (item.moduleId != null) "Materi" else "Ulangi",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        },
+                    )
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                }
+                item {
+                    AppButton(
+                        text = "Ulangi Soal Salah (${state.mistakeItems.size})",
+                        onClick = onRetryMistakes,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = AppSpacing.xs),
+                    )
                 }
             }
         }
