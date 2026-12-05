@@ -1587,4 +1587,33 @@ class UiAndAccessibilityTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithText("Estimasi ITP Level 1: 587 (CEFR B2)").assertIsDisplayed()
     }
+
+    @Test
+    fun `sampleBankScreen shows 48dp clear search icon and Reset Filter button when query matches nothing`() {
+        var clearedQuery = false
+        var clearedCategory = false
+        composeRule.setContent {
+            EnglishPrepTheme(reduceMotion = true) {
+                SampleBankScreen(
+                    state = SampleBankUiState(
+                        isLoading = false,
+                        searchQuery = "nonexistent-topic-xyz",
+                        selectedCategory = SampleCategory.WRITING_TASK_2,
+                        entries = persistentListOf(),
+                        totalCount = 54,
+                    ),
+                    onBack = {},
+                    onSelectCategory = { if (it == null) clearedCategory = true },
+                    onSearchChange = { if (it.isEmpty()) clearedQuery = true },
+                    onToggleExpanded = {},
+                    onAskTutor = {},
+                )
+            }
+        }
+        composeRule.onNodeWithContentDescription("Hapus pencarian").assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Reset Filter").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Reset Filter").performClick()
+        assertTrue(clearedQuery)
+        assertTrue(clearedCategory)
+    }
 }

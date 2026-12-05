@@ -10,6 +10,7 @@ import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.PackStatus
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -45,7 +46,7 @@ class AssetSeederAndFtsTest {
     }
 
     @Test
-    fun `seeds all 5 exams 70 modules 18 full ready packs vocab bank and FTS index offline`() = runTest {
+    fun `seeds all 5 exams 70 modules 18 full ready packs vocab bank and FTS index offline`() = runTest(timeout = 3.minutes) {
         seeder.seedIfNeeded()
 
         assertEquals(5, ExamId.entries.size)

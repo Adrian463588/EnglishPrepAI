@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
@@ -196,6 +197,21 @@ fun VocabFlashcardScreen(
                     onValueChange = onSearchChange,
                     placeholder = { Text("Cari kata, idiom, atau arti...") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    trailingIcon = if (state.searchQuery.isNotEmpty()) {
+                        {
+                            IconButton(
+                                onClick = { onSearchChange("") },
+                                modifier = Modifier.defaultMinSize(
+                                    minWidth = AppSpacing.minTouchTarget,
+                                    minHeight = AppSpacing.minTouchTarget,
+                                ),
+                            ) {
+                                Icon(Icons.Default.Close, contentDescription = "Hapus pencarian")
+                            }
+                        }
+                    } else {
+                        null
+                    },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -237,11 +253,26 @@ fun VocabFlashcardScreen(
                         modifier = Modifier.fillMaxSize().padding(AppSpacing.lg),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            text = "Tidak ada entri yang cocok dengan filter pencarian.",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = "Tidak ada entri yang cocok dengan filter pencarian.",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            if (state.searchQuery.isNotEmpty() || state.selectedCategory != null || state.favoritesOnly) {
+                                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                                OutlinedButton(
+                                    onClick = {
+                                        onSearchChange("")
+                                        onSelectCategory(null)
+                                        if (state.favoritesOnly) onToggleFavoritesFilter()
+                                    },
+                                    modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                                ) {
+                                    Text("Reset Filter")
+                                }
+                            }
+                        }
                     }
                 } else if (state.isFlashcardMode) {
                     val card = state.entries[state.currentCardIndex.coerceIn(0, state.entries.lastIndex)]

@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Search
@@ -166,6 +167,21 @@ fun SampleBankScreen(
                     onValueChange = onSearchChange,
                     placeholder = { Text("Cari topik esai, ide, atau cue card...") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    trailingIcon = if (state.searchQuery.isNotEmpty()) {
+                        {
+                            IconButton(
+                                onClick = { onSearchChange("") },
+                                modifier = Modifier.defaultMinSize(
+                                    minWidth = AppSpacing.minTouchTarget,
+                                    minHeight = AppSpacing.minTouchTarget,
+                                ),
+                            ) {
+                                Icon(Icons.Default.Close, contentDescription = "Hapus pencarian")
+                            }
+                        }
+                    } else {
+                        null
+                    },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -199,11 +215,25 @@ fun SampleBankScreen(
                         modifier = Modifier.fillMaxSize().padding(AppSpacing.lg),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            text = "Tidak ada sampel yang cocok dengan pencarian.",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = "Tidak ada sampel yang cocok dengan pencarian.",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            if (state.searchQuery.isNotEmpty() || state.selectedCategory != null) {
+                                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                                OutlinedButton(
+                                    onClick = {
+                                        onSearchChange("")
+                                        onSelectCategory(null)
+                                    },
+                                    modifier = Modifier.defaultMinSize(minHeight = AppSpacing.minTouchTarget),
+                                ) {
+                                    Text("Reset Filter")
+                                }
+                            }
+                        }
                     }
                 } else {
                     LazyColumn(
