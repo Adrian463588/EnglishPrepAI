@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           chmod +x gradlew
           python3 tools/devsecops_scan.py
-          python3 -m unittest scripts.test_ingest_datasets
+          python3 -m unittest scripts.test_ingest_datasets tools.test_sprint015_pipeline tools.test_sprint016_pipeline
 
       - name: Run Unit, Scoring & Compose UI Tests
         run: ./gradlew :core:scoring:test :core:model:test :app:testDebugUnitTest --console=plain

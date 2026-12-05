@@ -35,6 +35,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
@@ -165,6 +166,21 @@ fun LearnScreen(
                         onValueChange = onSearchChange,
                         placeholder = { Text("Cari topik atau aturan modul...") },
                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        trailingIcon = if (state.searchQuery.isNotEmpty()) {
+                            {
+                                IconButton(
+                                    onClick = { onSearchChange("") },
+                                    modifier = Modifier.defaultMinSize(
+                                        minWidth = AppSpacing.minTouchTarget,
+                                        minHeight = AppSpacing.minTouchTarget,
+                                    ),
+                                ) {
+                                    Icon(Icons.Default.Close, contentDescription = "Hapus pencarian")
+                                }
+                            }
+                        } else {
+                            null
+                        },
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
