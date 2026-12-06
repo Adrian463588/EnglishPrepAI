@@ -21,6 +21,8 @@ import com.englishprep.ai.scoring.ItpScoringEngine
 import com.englishprep.ai.scoring.ItpSectionRawInput
 import com.englishprep.ai.scoring.ItpSectionType
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -133,13 +135,15 @@ class ResultsViewModel @Inject constructor(
                     if (t.first + t.second + t.third <= 0) return null
                     return ItpSectionRawInput(itpType, t.first, t.second, t.third)
                 }
-                itpScoringEngine.scoreSessionIfComplete(
-                    listening = toRawInput(ExamSection.LISTENING, ItpSectionType.LISTENING),
-                    structure = toRawInput(ExamSection.STRUCTURE, ItpSectionType.STRUCTURE),
-                    reading = toRawInput(ExamSection.READING, ItpSectionType.READING),
-                    targetScore = settings.itpTargetScore,
-                    level = itpLevel,
-                )
+                withContext(Dispatchers.Default) {
+                    itpScoringEngine.scoreSessionIfComplete(
+                        listening = toRawInput(ExamSection.LISTENING, ItpSectionType.LISTENING),
+                        structure = toRawInput(ExamSection.STRUCTURE, ItpSectionType.STRUCTURE),
+                        reading = toRawInput(ExamSection.READING, ItpSectionType.READING),
+                        targetScore = settings.itpTargetScore,
+                        level = itpLevel,
+                    )
+                }
             } else null
             val itpPresetLabel = if (itpReport != null) {
                 IndonesianTargetPreset.fromKeyOrDefault(settings.itpTargetPreset).label

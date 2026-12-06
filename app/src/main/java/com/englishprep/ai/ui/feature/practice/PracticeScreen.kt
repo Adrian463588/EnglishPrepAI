@@ -13,24 +13,37 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.englishprep.ai.R
+import com.englishprep.ai.domain.models.ContentPackSummary
+import com.englishprep.ai.domain.models.IbtPracticeTask
 import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamMode
 import com.englishprep.ai.domain.models.ExamSection
@@ -62,6 +75,7 @@ fun PracticeRoute(
         onRetry = viewModel::retryBundledContent,
         onSelectSection = viewModel::selectSection,
         onStartSectionPractice = { pack, sec -> viewModel.startSectionPractice(pack, sec, onOpenSession) },
+        onStartTaskPractice = { pack, task -> viewModel.startSectionPractice(pack, task.section, onOpenSession, task) },
     )
 }
 
@@ -75,7 +89,8 @@ fun PracticeScreen(
     modifier: Modifier = Modifier,
     onRetry: () -> Unit = onImportPack,
     onSelectSection: (ExamSection?) -> Unit = {},
-    onStartSectionPractice: (com.englishprep.ai.domain.models.ContentPackSummary, ExamSection) -> Unit = { _, _ -> },
+    onStartSectionPractice: (ContentPackSummary, ExamSection) -> Unit = { _, _ -> },
+    onStartTaskPractice: (ContentPackSummary, IbtPracticeTask) -> Unit = { _, _ -> },
 ) {
     if (state.isLoading) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -86,6 +101,16 @@ fun PracticeScreen(
 
     val isExpanded = rememberIsExpandedWidth()
     val pairedPacks = remember(state.packs) { state.packs.chunked(2) }
+    val tasks = remember(state.selectedExam, state.selectedSection) {
+        if (state.selectedExam == ExamId.IBT_2026) {
+            IbtPracticeTask.entries.filter { it.section == state.selectedSection }
+        } else {
+            emptyList()
+        }
+    }
+    var selectedTask by rememberSaveable(state.selectedExam, state.selectedSection) {
+        mutableStateOf<IbtPracticeTask?>(null)
+    }
 
     ResponsiveScreenContainer(maxWidth = if (isExpanded) 1040.dp else 720.dp, modifier = modifier) {
         LazyColumn(
@@ -123,7 +148,10 @@ fun PracticeScreen(
                         ExamSection.SPEAKING,
                     )
                 }
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                LazyRow(
+                    modifier = Modifier.testTag("practice-sections"),
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                ) {
                     item {
                         FilterChip(
                             selected = state.selectedSection == null,
@@ -144,12 +172,19 @@ fun PracticeScreen(
                 }
             }
 
+            if (tasks.isNotEmpty()) {
+                item {
+                    IbtTaskSelector(tasks = tasks, selected = selectedTask, onSelect = { selectedTask = it })
+                    HorizontalDivider(Modifier.padding(top = AppSpacing.md))
+                }
+            }
+
             if (state.statusMessage != null || state.errorMessage != null) {
                 item {
                     InlineFeedback(
                         visible = true,
                         isSuccess = state.errorMessage == null,
-                        title = if (state.errorMessage == null) "Status Impor" else "Impor Ditolak",
+                        title = if (state.errorMessage == null) "Informasi" else "Tidak dapat dilanjutkan",
                         body = state.errorMessage ?: state.statusMessage.orEmpty(),
                         actionLabel = "Tutup",
                         onAction = onDismissMessage,
@@ -179,8 +214,16 @@ fun PracticeScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         AppButton(
-                            text = "Latihan ${if (activeSection == ExamSection.STRUCTURE) "Structure" else activeSection.label} • $shortTitle",
-                            onClick = { onStartSectionPractice(pack, activeSection) },
+                            text = if (selectedTask == null) {
+                                "Latihan ${if (activeSection == ExamSection.STRUCTURE) "Structure" else activeSection.label} • $shortTitle"
+                            } else {
+                                stringResource(R.string.practice_start_ibt_task)
+                            },
+                            onClick = {
+                                val task = selectedTask
+                                if (task == null) onStartSectionPractice(pack, activeSection)
+                                else onStartTaskPractice(pack, task)
+                            },
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -210,6 +253,49 @@ fun PracticeScreen(
                         pack = pack,
                         onPracticeClick = { onStartPractice(pack) },
                         onStrictClick = { onStartStrict(pack) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun IbtTaskSelector(
+    tasks: List<IbtPracticeTask>,
+    selected: IbtPracticeTask?,
+    onSelect: (IbtPracticeTask?) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val allTasks = stringResource(R.string.practice_all_tasks)
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+        Text(
+            stringResource(R.string.practice_task_type),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() },
+        )
+        Box {
+            OutlinedButton(
+                onClick = { expanded = true },
+                modifier = Modifier.fillMaxWidth().heightIn(min = AppSpacing.minTouchTarget),
+            ) {
+                Text(selected?.label ?: allTasks)
+            }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                DropdownMenuItem(
+                    text = { Text(allTasks) },
+                    onClick = {
+                        expanded = false
+                        onSelect(null)
+                    },
+                )
+                tasks.forEach { task ->
+                    DropdownMenuItem(
+                        text = { Text(task.label) },
+                        onClick = {
+                            expanded = false
+                            onSelect(task)
+                        },
                     )
                 }
             }

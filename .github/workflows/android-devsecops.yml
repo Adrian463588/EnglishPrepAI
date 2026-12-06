@@ -33,19 +33,40 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           log-accepted-android-sdk-licenses: false
-          packages: platforms;android-35 build-tools;35.0.0
+          packages: platforms;android-35 build-tools;35.0.0 ndk;28.0.13004108
+
+      - name: Set up Rust Android toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --target aarch64-linux-android --target x86_64-linux-android
+          rustup override set 1.100.0
+          cargo install cargo-ndk --version 4.1.2 --locked
 
       - name: Set up Gradle & Validate Wrapper
         uses: gradle/actions/setup-gradle@v6
         with:
           cache-provider: basic
 
+      - name: Set up Python for content verification
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/requirements-ci.txt
+
+      - name: Verify Rust formatting, lint and tests
+        working-directory: native/exam-core
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+
       - name: Secret, Signing & Offline Content Hygiene Check
         run: |
           set -euo pipefail
           chmod +x gradlew
           python3 tools/devsecops_scan.py
-          python3 -m unittest scripts.test_ingest_datasets tools.test_sprint015_pipeline tools.test_sprint016_pipeline
+          python3 -m pip install -r tools/requirements-ci.txt
+          python3 -m unittest scripts.test_ingest_datasets scripts.toefl_itp_pipeline.test_pipeline tools.test_sprint015_pipeline tools.test_sprint016_pipeline
 
       - name: Run Unit, Scoring & Compose UI Tests
         run: ./gradlew :core:scoring:test :core:model:test :app:testDebugUnitTest --console=plain
@@ -72,6 +93,9 @@ jobs:
             echo "ERROR: Compiled Release APK is marked debuggable!"
             exit 1
           fi
+          for abi in arm64-v8a x86_64; do
+            unzip -p "$APK" "lib/$abi/libenglishprep_exam.so" >/dev/null
+          done
           echo "Verified R8 Release APK hygiene on $APK"
 
       - name: Upload Verification Reports
@@ -108,7 +132,13 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           log-accepted-android-sdk-licenses: false
-          packages: platforms;android-35 build-tools;35.0.0
+          packages: platforms;android-35 build-tools;35.0.0 ndk;28.0.13004108
+
+      - name: Set up Rust Android toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --target aarch64-linux-android --target x86_64-linux-android
+          rustup override set 1.100.0
+          cargo install cargo-ndk --version 4.1.2 --locked
 
       - name: Set up Gradle Cache
         uses: gradle/actions/setup-gradle@v6
@@ -146,7 +176,9 @@ jobs:
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
           "$APKSIGNER" verify --verbose --min-sdk-version 26 "$SIGNED_APK"
           cp "$SIGNED_APK" app-release.apk
-          sha256sum app-release.apk
+          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -n 1)
+          "$AAPT2" dump badging app-release.apk | grep -F "versionName='${GITHUB_REF_NAME#v}'" >/dev/null
+          sha256sum app-release.apk > SHA256SUMS.txt
 
       - name: Clean Up Runner Keystore
         if: always()
@@ -157,10 +189,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" app-release.apk --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" app-release.apk \
-              --title "English Prep AI $GITHUB_REF_NAME" \
-              --generate-notes
-          fi
+          gh release create "$GITHUB_REF_NAME" app-release.apk SHA256SUMS.txt \
+            --verify-tag \
+            --title "English Prep AI $GITHUB_REF_NAME" \
+            --generate-notes

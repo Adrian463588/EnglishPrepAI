@@ -41,6 +41,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -645,13 +647,15 @@ class ExamViewModel @Inject constructor(
                         else -> null
                     }
                     val itpReport = if (submitItpLevel != null) {
-                        itpScoringEngine.scoreSessionIfComplete(
-                            listening = itpRawBySection[ExamSection.LISTENING],
-                            structure = itpRawBySection[ExamSection.STRUCTURE],
-                            reading = itpRawBySection[ExamSection.READING],
-                            targetScore = targetScore,
-                            level = submitItpLevel,
-                        )
+                        withContext(Dispatchers.Default) {
+                            itpScoringEngine.scoreSessionIfComplete(
+                                listening = itpRawBySection[ExamSection.LISTENING],
+                                structure = itpRawBySection[ExamSection.STRUCTURE],
+                                reading = itpRawBySection[ExamSection.READING],
+                                targetScore = targetScore,
+                                level = submitItpLevel,
+                            )
+                        }
                     } else null
 
                     if (itpReport != null) {

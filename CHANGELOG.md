@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Sprint 017
+
+- Add task-specific TOEFL iBT Reading, Writing and Speaking practice within the existing offline packs.
+- Run ITP section estimates through Rust on supported Android ABIs, with the existing Kotlin calculation as fallback.
+- Install the content test dependencies in CI and add version and checksum checks to the signed release workflow.
+
 ## 1.5.0 - 2026-12-04
 
 - **IELTS Practice Pro Clean-Room Parity (`specs/016-ielts-pro-parity`)**:

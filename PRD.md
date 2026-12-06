@@ -112,3 +112,7 @@ See the [source and license register](specs/012-exam-mate/sources.md), [design s
 - **Restorasi Sesi & Laporan Skor Non-Resmi**: Given pengguna menjawab soal, berpindah aplikasi, memutar layar, atau proses dimatikan oleh sistem, when aplikasi dibuka ulang, then jawaban, penanda ragu (`isFlagged`), bagian aktif, dan sisa waktu pulih secara deterministik. When simulasi penuh 140 soal dikumpulkan, then laporan menampilkan skor perkiraan terkalibrasi-internal (`ESTIMATE_V1`, rentang `310–677` melalui `(10 * (L + S + R) + 1) / 3`), level CEFR (`A2 343+`, `B1 433+`, `B2 543+`, `C1 620+`), selisih terhadap target pengguna, filter tinjauan termasuk `Ditandai`, dan penyangkalan bahwa hasil tersebut perkiraan latihan non-resmi ETS.
 
 Kontrak terperinci tersedia di [spesifikasi penskoran](specs/toefl-itp-scoring.md), [skema basis pengetahuan](specs/knowledge-base-schema.md), [alur UX dan gerak](specs/ux-flow-and-motion.md), dan [spesifikasi Sprint 013](specs/013-toefl-itp-indonesia/spec.md).
+
+## Sprint 017 — TOEFL iBT task practice and Rust scoring
+
+[The sprint specification](specs/017-ibt-task-practice-native-scoring/spec.md) defines the task selector, native ITP estimate parity and release constraints. Reading, Speaking and Writing practice routes reuse the five existing iBT packs, and the Room v4 history remains compatible. [Acceptance evidence](specs/017-ibt-task-practice-native-scoring/acceptance.md) records outstanding educator, model, accessibility and release gates.
