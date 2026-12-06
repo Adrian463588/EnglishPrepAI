@@ -9,6 +9,7 @@ import com.englishprep.ai.domain.models.ContentPackSummary
 import com.englishprep.ai.domain.models.ExamId
 import com.englishprep.ai.domain.models.ExamMode
 import com.englishprep.ai.domain.models.ExamSection
+import com.englishprep.ai.domain.models.IbtPracticeTask
 import com.englishprep.ai.domain.repositories.AiAndImportRepository
 import com.englishprep.ai.domain.repositories.ExamCatalogRepository
 import com.englishprep.ai.domain.repositories.SessionProgressRepository
@@ -80,22 +81,31 @@ class PracticeViewModel @Inject constructor(
         pack: ContentPackSummary,
         section: ExamSection,
         onOpenSession: (String) -> Unit,
+        task: IbtPracticeTask? = null,
     ) {
+        if (task != null && (pack.examId != ExamId.IBT_2026 || task.section != section)) return
+        val label = task?.label ?: section.label
         viewModelScope.launch {
-            val bundle = catalogRepository.loadPackBundle(pack.packId)
-            val ids = bundle?.questions.orEmpty()
-                .filter { it.section == section }
-                .map { it.id }
-            if (ids.isEmpty()) {
-                feedback.value = null to "Tidak ada soal ${section.label} pada paket ini."
-                return@launch
+            try {
+                val bundle = catalogRepository.loadPackBundle(pack.packId)
+                val ids = bundle?.questions.orEmpty()
+                    .filter { it.section == section && (task == null || task.matches(it)) }
+                    .map { it.id }
+                if (ids.isEmpty()) {
+                    feedback.value = null to "Paket ini belum memiliki latihan $label. Pilih paket atau jenis soal lain."
+                    return@launch
+                }
+                val session = sessionRepository.createMistakeRetrySession(
+                    examId = pack.examId,
+                    questionIds = ids,
+                    title = "${pack.title} • $label (${ids.size} soal)",
+                )
+                onOpenSession(session.id)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                feedback.value = null to "Latihan belum dapat dibuka. Coba lagi."
             }
-            val session = sessionRepository.createMistakeRetrySession(
-                examId = pack.examId,
-                questionIds = ids,
-                title = "${pack.title} • ${section.label} (${ids.size} soal)",
-            )
-            onOpenSession(session.id)
         }
     }
 

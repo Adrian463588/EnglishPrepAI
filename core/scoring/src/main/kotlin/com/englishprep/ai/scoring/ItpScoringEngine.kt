@@ -1,5 +1,7 @@
 package com.englishprep.ai.scoring
 
+import com.englishprep.ai.exam.SectionScoreRequest
+import com.englishprep.ai.exam.SectionScoringPort
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -37,7 +39,9 @@ object ItpConversionTable {
 }
 
 @Singleton
-class ItpScoringEngine @Inject constructor() {
+class ItpScoringEngine @Inject constructor(private val sectionScorer: SectionScoringPort) {
+    constructor() : this(SectionScoringPort { null })
+
 
     fun scoreFullForm(
         level: ItpLevel = ItpLevel.LEVEL_1,
@@ -160,11 +164,10 @@ class ItpScoringEngine @Inject constructor() {
     ): Int? = when (mode) {
         ItpScoringMode.RAW_ONLY -> null
         ItpScoringMode.AUTHORIZED_FORM_TABLE -> authorizedMap?.getValue(input.correct)
-        ItpScoringMode.ESTIMATE_V1 -> ItpConversionTable.estimateSectionScaled(
-            rawCorrect = input.correct,
-            sectionSize = input.total,
-            minScaled = range.first,
-            maxScaled = range.last,
-        )
+        ItpScoringMode.ESTIMATE_V1 -> {
+            val request = SectionScoreRequest(input.correct, input.total, range.first, range.last)
+            sectionScorer.estimate(request)?.takeIf { it in range }
+                ?: ItpConversionTable.estimateSectionScaled(input.correct, input.total, range.first, range.last)
+        }
     }
 }

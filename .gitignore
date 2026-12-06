@@ -35,3 +35,5 @@ tools/.tts_cache/
 
 # Local sprint prompt attachments
 /docsPRDPROMPT/
+
+/native/*/target/

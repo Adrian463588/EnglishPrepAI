@@ -45,9 +45,31 @@ val expectedReleaseSha256: String = (
 val releaseSigningValues = loadReleaseSigningValues(keystoreProps)
 val isolatedQa = providers.gradleProperty("isolatedQa").map(String::toBoolean).orElse(false)
 
+val nativeProject = rootProject.layout.projectDirectory.dir("native/exam-core")
+val nativeLibraries = layout.buildDirectory.dir("generated/examNative/jniLibs")
+val nativeTarget = layout.buildDirectory.dir("intermediates/examNative/cargo")
+val sdk = androidComponents.sdkComponents.sdkDirectory
+val buildExamNative = tasks.register<Exec>("buildExamNative") {
+    inputs.files(nativeProject.file("Cargo.toml"), nativeProject.file("Cargo.lock"))
+    inputs.dir(nativeProject.dir("src"))
+    outputs.dir(nativeLibraries)
+    workingDir(nativeProject)
+    commandLine(
+        "cargo", "ndk", "-t", "arm64-v8a", "-t", "x86_64", "-P", "26",
+        "-o", nativeLibraries.get().asFile.absolutePath, "build", "--release", "--locked",
+    )
+    doFirst {
+        environment("ANDROID_NDK_HOME", sdk.get().dir("ndk/28.0.13004108").asFile.absolutePath)
+        environment("CARGO_TARGET_DIR", nativeTarget.get().asFile.absolutePath)
+    }
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(buildExamNative) }
+
 android {
     namespace = "com.englishprep.ai"
     compileSdk = 35
+    ndkVersion = "28.0.13004108"
 
     defaultConfig {
         applicationId = "com.englishprep.ai"
@@ -119,6 +141,7 @@ android {
         }
     }
 
+    sourceSets.getByName("main").jniLibs.srcDir(nativeLibraries)
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 
     roborazzi {
@@ -140,6 +163,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":core:exam-contract"))
     implementation(project(":core:model"))
     implementation(project(":core:scoring"))
     implementation(project(":core:database"))

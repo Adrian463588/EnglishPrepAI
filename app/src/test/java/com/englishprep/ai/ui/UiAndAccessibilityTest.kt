@@ -29,6 +29,7 @@ import com.englishprep.ai.data.datastore.UserSettings
 import com.englishprep.ai.data.room.ChatMessageEntity
 import com.englishprep.ai.data.room.ModelInstallEntity
 import com.englishprep.ai.domain.engines.LlmModelState
+import com.englishprep.ai.domain.models.IbtPracticeTask
 import com.englishprep.ai.domain.models.ContentPackSummary
 import com.englishprep.ai.domain.models.CourseModuleItem
 import com.englishprep.ai.domain.models.ExamId
@@ -1315,6 +1316,49 @@ class UiAndAccessibilityTest {
         composeRule.onNodeWithText("Konten & Cadangan Offline").assertIsDisplayed()
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Zona Berbahaya"))
         composeRule.onNodeWithText("Zona Berbahaya").assertIsDisplayed()
+    }
+
+    @Test
+    fun ibtTaskSelectorKeepsTheLongOptionReachableAtTwoHundredPercentText() {
+        val pack = ContentPackSummary(
+            packId = "IBT26-01",
+            examId = ExamId.IBT_2026,
+            edition = "2026.2",
+            title = "iBT 2026 Paket 1 — Campus Operations",
+            theme = "Campus Operations",
+            status = PackStatus.READY,
+            blueprintCount = 120,
+            availableCount = 120,
+            durationMinutes = 90,
+            blueprintDurationMinutes = 90,
+            license = "Original",
+            provenance = "EnglishPrepAI-Original-2026",
+            audioBytes = 0L,
+        )
+        var chosen: IbtPracticeTask? = null
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
+                EnglishPrepTheme(reduceMotion = true) {
+                    PracticeScreen(
+                        state = PracticeUiState(
+                            isLoading = false,
+                            selectedExam = ExamId.IBT_2026,
+                            selectedSection = ExamSection.WRITING,
+                            packs = persistentListOf(pack),
+                        ),
+                        onStartPractice = {},
+                        onStartStrict = {},
+                        onDismissMessage = {},
+                        onStartTaskPractice = { _, type -> chosen = type },
+                    )
+                }
+            }
+        }
+        composeRule.onNodeWithText("Semua jenis soal").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.onNodeWithText("Write for an Academic Discussion").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Mulai latihan").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(IbtPracticeTask.DISCUSSION, chosen)
     }
 
     @Test

@@ -1,0 +1,13 @@
+[package]
+name = "englishprep-exam-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "englishprep_exam"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+panic = "abort"
+strip = true

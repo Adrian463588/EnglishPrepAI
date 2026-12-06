@@ -115,6 +115,48 @@ class ExamMateJourneyTest {
         compose.onNodeWithText("Lanjut").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
     }
 
+    @Test fun ibtReadingTaskUsesOnlyTheMatchingBundledQuestions() {
+        startIbtTask("Reading", "Complete the Words", 20)
+        compose.activityRule.scenario.recreate()
+        waitForText("Soal 1 dari 20")
+    }
+
+    @Test fun ibtSpeakingTaskOpensRealAudioPrompts() {
+        startIbtTask("Speaking", "Listen and Repeat", 7)
+        compose.onAllNodesWithText("Listen and Repeat", substring = true).onFirst().assertIsDisplayed()
+    }
+
+    @Test fun ibtWritingTaskOpensTheSentenceBuilder() {
+        startIbtTask("Writing", "Build a Sentence", 10)
+        compose.onAllNodesWithText("Build a Sentence", substring = true).onFirst().assertIsDisplayed()
+    }
+
+    private fun startIbtTask(section: String, task: String, count: Int) {
+        val exam = "TOEFL iBT (2026)"
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithContentDescription("Ganti jenis ujian", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        if (compose.onAllNodesWithContentDescription("Ganti jenis ujian ($exam)").fetchSemanticsNodes().isEmpty()) {
+            compose.onNodeWithContentDescription("Ganti jenis ujian", substring = true).performClick()
+            compose.onNodeWithText(exam).performClick()
+        }
+        compose.onAllNodesWithText("Latihan").onFirst().performClick()
+        compose.onNodeWithTag("practice-sections").performScrollToKey(section.uppercase())
+        compose.onNodeWithText(section).performClick()
+        compose.onNodeWithText("Semua jenis soal").assertHeightIsAtLeast(48.dp).performClick()
+        compose.onNodeWithText(task).performClick()
+        compose.onNodeWithTag("practice-packs").performScrollToKey("sec_IBT26-01")
+        compose.onAllNodesWithText("Mulai latihan").onFirst().performClick()
+        waitForText("Soal 1 dari $count")
+    }
+
+    private fun waitForText(text: String) {
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText(text).assertIsDisplayed()
+    }
+
     private fun completeReadingPractice(
         exam: String,
         packKey: String,

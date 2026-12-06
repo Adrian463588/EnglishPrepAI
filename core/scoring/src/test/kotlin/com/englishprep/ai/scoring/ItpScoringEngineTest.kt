@@ -13,6 +13,21 @@ class ItpScoringEngineTest {
 
     private val engine = ItpScoringEngine()
 
+    @Test
+    fun keepsExistingEstimateWhenNativeSectionScoreIsUnavailableOrOutOfRange() {
+        val listening = ItpSectionRawInput(ItpSectionType.LISTENING, 30, 20, 0)
+        val structure = ItpSectionRawInput(ItpSectionType.STRUCTURE, 25, 15, 0)
+        val reading = ItpSectionRawInput(ItpSectionType.READING, 35, 15, 0)
+        val expected = engine.scoreFullForm(listening = listening, structure = structure, reading = reading)
+        var calls = 0
+        val withUnavailable = ItpScoringEngine {
+            calls += 1
+            if (calls == 1) null else Int.MAX_VALUE
+        }
+        assertEquals(expected, withUnavailable.scoreFullForm(listening = listening, structure = structure, reading = reading))
+        assertEquals(3, calls)
+    }
+
     @ParameterizedTest
     @CsvSource(
         "31, 31, 31, 310",

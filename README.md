@@ -44,7 +44,7 @@ Preparing for TOEFL or IELTS often means juggling noisy web apps, subscriptions,
 | **Interactive Modules** | **82 bilingual lessons** | Grammar rules, listening tactics, reading strategies, worked examples, common pitfalls, and 3+ quick drills per module (`Materi`). |
 | **Full Mock Exams** | **19 `READY` packs (`2,130` items)** | Realistic timed simulations plus instant-feedback **Practice Mode** and single-section drills (`Listening`, `Reading`, `Structure`, `Writing`, `Speaking`). |
 | **Listening Audio** | **458 offline WAV tracks (`66.79 MB`)** | Bundled MS IMA-ADPCM audio via Media3 ExoPlayer (`0.85x-1.25x` playback speed in Practice mode; strict replay enforcement in Exam simulation). |
-| **Writing & Speaking Studio** | **54 Band 8+ original samples** | Academic & GT Task 1 models, Task 2 essays, Topic Ideas, and IELTS Speaking Cue Cards with built-in **60s prep / 120s speak** timer & TTS. |
+| **Writing & Speaking Studio** | **54 original practice samples** | Academic & GT Task 1 models, Task 2 essays, Topic Ideas, and IELTS Speaking Cue Cards with built-in **60s prep / 120s speak** timer & TTS. |
 | **Vocabulary & Flashcards** | **260 categorized entries + SM-2** | `ACADEMIC`, `IDIOM`, `PHRASAL_VERB`, `IRREGULAR_VERB`, and `SLANG` terms with saved star filters (`Tersimpan`), FTS4 search, and `TextToSpeech`. |
 | **Score Calculator & Review** | **Band 0-9 & ITP 310-677 (`ESTIMATE_V1`)** | Unofficial practice score estimator, CEFR level (`B1-C2`), target delta (`LPDP` / custom), Mistake Notebook (`Buku Kesalahan`), and JSON backup/restore. |
 
@@ -53,6 +53,8 @@ Preparing for TOEFL or IELTS often means juggling noisy web apps, subscriptions,
 ---
 
 ## Supported Exam Tracks
+
+For TOEFL iBT, open **Latihan**, choose **Reading**, **Writing** or **Speaking**, then select **Jenis soal** to practise one format from a bundled pack.
 
 You can switch exam tracks anytime from the pill selector on **Beranda** (`Home`):
 
@@ -70,11 +72,13 @@ In addition, **3 supplemental QuALITY reading packs** (`12` CC BY 4.0 items) are
 
 ## Download & Install
 
-- **Latest Release APK (Signed R8 Build):** [Download `app-release.apk`](https://github.com/Adrian463588/EnglishPrepAI/releases/latest/download/app-release.apk)
+The release page lists the latest published APK. Feature descriptions here apply to the source branch. [Sprint 017](specs/017-ibt-task-practice-native-scoring/spec.md) is a development candidate.
+
+- **Published Android build:** [v1.2.0 universal debug APK](https://github.com/Adrian463588/EnglishPrepAI/releases/download/v1.2.0/EnglishPrepAI-v1.2.0-universal-debug.apk)
 - **All Releases:** [GitHub Releases](https://github.com/Adrian463588/EnglishPrepAI/releases)
 
 ### 3-Step Installation on Android (`8.0+` / API `26-35`)
-1. Download [`app-release.apk`](https://github.com/Adrian463588/EnglishPrepAI/releases/latest/download/app-release.apk) on your Android device.
+1. Download the APK listed on the [release page](https://github.com/Adrian463588/EnglishPrepAI/releases/latest) on your Android device.
 2. Open the `.apk` file and allow **Install from unknown sources** for your browser or file manager if prompted.
 3. Tap **Install** and open **English Prep AI** with no sign-up or internet connection required.
 
@@ -174,6 +178,9 @@ flowchart TD
 ---
 
 ## Developer Setup & Verification
+
+The Android build uses NDK 28.0.13004108, Rust Android targets for arm64 and x86_64, and cargo-ndk 4.1.2. CI uses Rust 1.100.0. See the [architecture](ARSITEKTUR.md#rust-itp-section-estimation) and [Sprint 017 acceptance record](specs/017-ibt-task-practice-native-scoring/acceptance.md).
+
 
 ### Prerequisites
 - **JDK 17**

@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">English Prep</string>
+    <string name="practice_task_type">Jenis soal</string>
+    <string name="practice_all_tasks">Semua jenis soal</string>
+    <string name="practice_start_ibt_task">Mulai latihan</string>
 </resources>
